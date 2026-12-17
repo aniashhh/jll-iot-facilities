@@ -1,0 +1,71 @@
+%% Fonte editável do Diagrama de Blocos da Arquitetura da Solução (Seção 3.3.5 - Card #121)
+%% Projeto IoT de Monitoramento Predial — JLL x Inteli (Grupo 05 - 2026-2B)
+flowchart TB
+    subgraph C1["CAMADA 1 — CAMPO: SENSORIAMENTO FÍSICO E CONDICIONAMENTO ELÉTRICO (COM FIO)"]
+        direction TB
+        S3["<b>YF-S201 (S3) — Vazão de Água</b><br/>Efeito Hall | 1 a 30 L/min | 450 pulsos/L<br/>Saída: Pulsos 5 V DC → Divisor 10 kΩ / 20 kΩ (3,3 V)"]
+        S2["<b>SCT-013-030 (S2) — Corrente AC</b><br/>TC Bipartido | 0 a 30 A AC → 0 a 1 V RMS<br/>Plugue P2 → Malha DC 1,65 V (2×10 kΩ + 10 µF)"]
+        S5["<b>ZMPT101B + LM358 (S5) — Tensão AC</b><br/>Transformador Isolado | 0 a 250 V AC<br/>Saída: Senoide com offset 1,65 V (VCC 3,3 V)"]
+        S1["<b>BME280 (S1) — Clima / Ambiente</b><br/>Temp: -40 a 85 °C (±1 °C) | Umid: 0 a 100% UR (±3%)<br/>Alimentação: 3,3 V DC | Endereço I²C: 0x76 | Previsto (não montado)"]
+        S4["<b>GY-521 / MPU-6050 (S4) — Vibração</b><br/>Acelerômetro 3 eixos (±2 a ±16 g, 16 bits)<br/>Alimentação: 3,3 V DC | Endereço I²C: 0x68 | Previsto (não montado)"]
+    end
+
+    subgraph C2["CAMADA 2 — NÓ IoT DE BORDA: PROCESSAMENTO, INTERFACE LOCAL E BUFFER (COM FIO)"]
+        direction TB
+        PS1["<b>Fonte 5 V / 2 A (PS1)</b><br/>Alimentação via Micro-USB (RNF24)"]
+        MCU["<b>Microcontrolador ESP32-WROOM-32U DevKitC V4 (U1 — ESP32-T26-G05)</b><br/>Dual-Core 240 MHz | SRAM 520 KB | ADC 12 bits | Wi-Fi 802.11 b/g/n 2,4 GHz + Antena 3 dBi (ANT1)<br/>• Contínuo: interrupção de pulsos hídricos (GPIO 25)<br/>• A cada 1 s: janela de 1.000 amostras/s (Welford RMS) + gravação CSV no MicroSD<br/>• A cada ciclo (meta de 350 ms; cerca de 1 s no protótipo): validação de qualidade (RF003), severidade (RF037) e atualização de LCD/LEDs<br/>• A cada 5 s (config. 1..60 s): publicação de telemetria JSON via MQTT e reenvio de pendentes"]
+        SW1["<b>Botão de Modo (SW1) + Debounce RC</b><br/>Filtro Passa-Baixas 10 kΩ + 2,2 µF (τ = 22 ms)<br/>Alterna as 4 telas do LCD e avança boot (RF039 / RNF03)"]
+        LCD1["<b>Display LCD 16x2 I²C (LCD1 — 0x27) + Conversor LS1 (3,3 V ↔ 5 V)</b><br/>Apresentador Local: Checklist de Boot (RF042) e 4 Telas Estáticas (RF039):<br/>0: Wi-Fi (RSSI) + Status MQTT | 1: Água (L/min, L) | 2: Energia (V, A, W, Wh) | 3: Cartão SD / RAM"]
+        LED1["<b>LED RGB Difuso (LED1 — Atuador Local)</b><br/>Severidade Geral (RF038 / RN23):<br/>Verde (Normal) | Amarelo (Atenção) | Vermelho Piscando (Crítico)"]
+        LED2["<b>LED de Conectividade (LED2 — Atuador Local)</b><br/>Estado de Rede/Broker (RF041):<br/>Apagado (Sem Wi-Fi) | Piscando (Só Wi-Fi) | Aceso (MQTT OK)"]
+        SD1["<b>Módulo e Cartão MicroSD 32 GB (SD1/SD2)</b><br/>Grava /dados_sensores.csv a 1 Hz (RF040 / RN26)<br/>Guarda leituras pendentes para reenvio offline (RF024 / RN17)"]
+    end
+
+    subgraph C3["CAMADA 3 — REDE DO EDIFÍCIO E SERVIÇOS DE HORÁRIO (SEM FIO)"]
+        direction LR
+        WIFI["<b>Ponto de Acesso Wi-Fi do Edifício</b><br/>IEEE 802.11 b/g/n (2,4 GHz) | WPA2<br/>Sinal mínimo: RSSI ≥ -85 dBm (RNF22)"]
+        NTP["<b>Servidor NTP (pool.ntp.org / time.google.com)</b><br/>Sincronização de Relógio UTC (RFC 5905)<br/>Carimbo ISO 8601 confiável (RF002 / RN02)"]
+    end
+
+    subgraph C4["CAMADA 4 — PLATAFORMA EM NUVEM: BROKER MQTT E SERVIÇOS DE BACKEND"]
+        direction TB
+        BROKER["<b>Broker MQTT (MQTT 3.1.1 sobre TLS 1.2+ — Porta 8883) — protótipo: EMQX Cloud</b><br/>• Telemetria JSON (Pub; QoS 1 alvo, QoS 0 no protótipo + SD a 1 Hz): jll/{propriedade}/{device_id}/{grandeza}<br/>• Status e Last Will (Pub/LWT QoS 1 Retain): jll/{propriedade}/{device_id}/status<br/>• Comandos Remotos (Sub QoS 1 — RF030/RF031): jll/{propriedade}/{device_id}/cmd"]
+        INGEST["<b>Serviço de Ingestão e Validação</b><br/>Assina jll/# | Valida schema JSON, cadastro e qualidade (RF007, RF008)"]
+        DB["<b>Banco de Dados Central</b><br/>Séries temporais (6 meses), cadastros, regras, alertas e auditoria (RF009, RF023)"]
+        RULES["<b>Motor de Regras e Alertas</b><br/>Avalia limiares (3 leituras consecutivas — RN07/RN15) e timeout de comunicação (RF043)"]
+        API["<b>API de Aplicação (REST + WebSocket)</b><br/>Autenticação, controle de acesso por perfil/escopo (RN18) e push em tempo real (RF014)"]
+    end
+
+    subgraph C5["CAMADA 5 — USUÁRIOS: INTERFACES DE VISUALIZAÇÃO E GESTÃO (SEM FIO / HTTPS)"]
+        direction LR
+        DASH["<b>Dashboard Web (Gestor e Sustentabilidade)</b><br/>Panorama D-1 (RN27), séries temporais, EUI/WUI,<br/>comparação entre prédios, regras e exportação CSV"]
+        MOB["<b>Interface Móvel (Técnico de Campo)</b><br/>Alertas ativos do escopo e estado dos ativos<br/>sem gráficos (RF018) + registro de ciência (RF031)"]
+        ADM["<b>Área de Administração (Admin)</b><br/>Cadastro de propriedades, ativos, nós,<br/>sensores e perfis de usuários (RF010, RF029)"]
+    end
+
+    S3 -- "Fio: Pulso 3,3 V | GPIO 25 (ISR)" --> MCU
+    S2 -- "Fio: 0..1 V AC + 1,65 V DC | GPIO 34 (ADC1)" --> MCU
+    S5 -- "Fio: Offset 1,65 V | GPIO 35 (ADC1)" --> MCU
+    S1 <-- "Fio: I²C (GPIO 21 SDA / 22 SCL) @ 350 ms" --> MCU
+    S4 <-- "Fio: I²C (GPIO 21 SDA / 22 SCL) @ 350 ms" --> MCU
+
+    PS1 -- "Fio: USB 5 V DC" --> MCU
+    SW1 -- "Fio: Sinal filtrado RC | GPIO 32" --> MCU
+    MCU -- "Fio: I²C 3,3 V → LS1 5 V (GPIO 21/22)" --> LCD1
+    MCU -- "Fio: PWM 3×220 Ω (GPIOs 4, 16, 17)" --> LED1
+    MCU -- "Fio: Digital 220 Ω (GPIO 26)" --> LED2
+    MCU <-- "Fio: SPI 4 MHz (GPIOs 5, 18, 19, 23) @ 1 s" --> SD1
+
+    MCU <-- "Sem fio: Wi-Fi 2,4 GHz (IEEE 802.11)" --> WIFI
+    WIFI <-- "Sem fio / Internet: UDP Porta 123 (UTC)" --> NTP
+    WIFI <-- "Sem fio / Internet: MQTT sobre TLS 1.2+ (Porta 8883) @ 5 s" --> BROKER
+
+    BROKER -- "Assinatura jll/# (JSON + LWT)" --> INGEST
+    INGEST -- "Gravação de leituras e eventos" --> DB
+    DB <-- "Consulta e persistência de alertas" --> RULES
+    DB <-- "Consultas por período/escopo e cadastros" --> API
+    RULES -- "Disparo de alertas ativos" --> API
+
+    API <-- "Sem fio: HTTPS + WebSocket (TLS)" --> DASH
+    API <-- "Sem fio: HTTPS + WebSocket (TLS)" --> MOB
+    API <-- "Sem fio: HTTPS (TLS)" --> ADM

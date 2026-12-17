@@ -1,0 +1,331 @@
+/* Título em linha própria e filtros numa barra logo abaixo: o gráfico ganha a largura toda e os filtros
+   ficam agrupados na ordem de uso (grandeza, janela rápida, período personalizado). */
+.historico-cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.historico-cabecalho .titulo-secao {
+  margin-bottom: 0;
+  align-self: flex-start;
+}
+
+.historico-controles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--painel-2);
+  border: 1px solid var(--borda);
+}
+
+.historico-controles .campo {
+  min-width: 170px;
+}
+
+/* Intervalo de datas: De, Até e Aplicar na mesma linha, quebrando no celular. */
+.historico-intervalo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.historico-intervalo .botao {
+  min-height: 40px;
+}
+
+.historico-segmentado {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+}
+
+.historico-segmentado-indicador {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 3);
+  border-radius: 4px;
+  background: var(--painel);
+  box-shadow: var(--sombra);
+  transition: transform var(--dur) var(--ease-mola);
+  pointer-events: none;
+}
+
+.historico-segmento {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--discreto);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur);
+}
+
+.historico-segmento:hover:not(.ativo) {
+  color: var(--texto);
+}
+
+.historico-segmento.ativo {
+  color: var(--marca-texto);
+}
+
+.historico-segmento:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: -2px;
+}
+
+.historico-erro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.historico-skeleton {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 320px;
+  margin-top: 12px;
+  border-radius: 8px;
+  background: var(--fundo);
+  border: 1px solid var(--borda);
+}
+
+.historico-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--brilho), transparent);
+  transform: translateX(-100%);
+  animation: historico-shimmer 1.3s var(--ease-saida) infinite;
+}
+
+.historico-conteudo {
+  transition: opacity var(--dur) var(--ease-saida);
+}
+
+.historico-conteudo.carregando {
+  opacity: .45;
+  pointer-events: none;
+}
+
+.historico-resumo-simples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--painel-2);
+  border: 1px solid var(--borda);
+}
+
+.historico-resumo-metricas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: baseline;
+  font-size: 0.875rem;
+  color: var(--discreto);
+  font-variant-numeric: tabular-nums;
+}
+
+.historico-resumo-metricas strong {
+  color: var(--texto);
+  font-size: 1.125rem;
+}
+
+.historico-separador {
+  color: var(--borda);
+}
+
+.historico-numero-vivo {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 0 4px;
+  margin: 0 -4px;
+  animation: brilho-valor 900ms var(--ease-saida);
+}
+
+.historico-lacunas {
+  font-variant-numeric: tabular-nums;
+}
+
+.historico-grafico {
+  width: 100%;
+  height: 360px;
+  margin-top: 12px;
+}
+
+.historico-vazio {
+  margin-top: 12px;
+  padding: 40px 16px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px dashed var(--borda);
+  background: var(--painel-2);
+  color: var(--discreto);
+}
+
+.historico-resumo {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--borda);
+  display: grid;
+  gap: 4px;
+}
+
+.historico-numeros {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.historico-tooltip {
+  background: var(--painel-2);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.875rem;
+  color: var(--texto);
+}
+
+.historico-tooltip-hora {
+  color: var(--discreto);
+  font-size: 0.8125rem;
+  margin-bottom: 2px;
+}
+
+.historico-tooltip-valor {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes historico-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 640px) {
+  /* No celular o botão do período ocupa a largura toda, como os campos acima dele. */
+  .historico-intervalo .botao {
+    width: 100%;
+  }
+
+  .historico-cabecalho {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .historico-cabecalho .titulo-secao {
+    align-self: flex-start;
+  }
+
+  .historico-controles {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .historico-controles .campo {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .historico-controles select {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .historico-segmentado {
+    width: 100%;
+  }
+
+  .historico-segmento {
+    min-height: 44px;
+    padding: 6px 8px;
+  }
+
+  .historico-erro {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .historico-erro .botao {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .historico-resumo-simples {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .historico-resumo-metricas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: start;
+  }
+
+  .historico-resumo-metricas > span:not(.historico-separador) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .historico-resumo-metricas strong {
+    overflow-wrap: anywhere;
+  }
+
+  .historico-separador {
+    display: none;
+  }
+
+  .historico-lacunas {
+    padding-top: 6px;
+    border-top: 1px solid var(--borda);
+  }
+
+  .historico-grafico,
+  .historico-skeleton {
+    height: 240px;
+  }
+}
+
+@media (max-width: 400px) {
+  .historico-resumo-simples {
+    padding: 8px;
+  }
+
+  .historico-resumo-metricas {
+    gap: 6px;
+    font-size: 0.8125rem;
+  }
+}

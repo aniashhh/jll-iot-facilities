@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 730" width="1360" height="730" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <title>Esquema de pinagem do ESP32-WROOM-32U (T26-G5) no nó de monitoramento</title>
+  <desc>Os 38 pinos do ESP32 na orientação da protoboard, com a coluna 19 do lado da antena e a coluna 1 do lado do conector micro-USB. A fileira superior de pinos fica na fileira i da protoboard e a inferior na fileira b. Cada pino indica o componente ligado a ele, com cores por tipo de sinal.</desc>
+  <style>
+    .silk { fill: #ffffff; font-size: 11px; font-weight: 700; text-anchor: middle; }
+    .col  { fill: #9fb3c8; font-size: 10px; text-anchor: middle; }
+    .lbl  { font-size: 12.5px; font-weight: 600; dominant-baseline: middle; }
+    .nao  { font-size: 12.5px; font-style: italic; fill: #8a959c; dominant-baseline: middle; }
+    .side { fill: #34495e; font-size: 12px; font-weight: 600; text-anchor: end; dominant-baseline: middle; }
+    .leg  { fill: #2c3e50; font-size: 12.5px; dominant-baseline: middle; }
+    .lead { stroke-width: 1.6; }
+  </style>
+
+  <rect x="0" y="0" width="1360" height="730" fill="#ffffff"/>
+
+  <!-- Placa -->
+  <rect x="104" y="246" width="1176" height="168" rx="10" fill="#1b2631" stroke="#0b1116" stroke-width="2"/>
+  <rect x="112" y="300" width="34" height="60" rx="4" fill="#5d6d7e"/>
+  <text x="129" y="376" class="col">antena</text>
+  <rect x="1270" y="303" width="52" height="54" rx="5" fill="#aab7b8" stroke="#7f8c8d" stroke-width="1.5"/>
+  <text x="1300" y="436" class="col" style="fill:#5d6d7e">micro-USB</text>
+  <text x="692" y="350" class="silk" style="font-size:14px">ESP32-WROOM-32U · T26-G5 · 38 pinos</text>
+
+  <!-- Rótulos laterais -->
+  <text x="96" y="262" class="side">fileira i</text>
+  <text x="96" y="398" class="side">fileira b</text>
+  <text x="96" y="312" class="side" style="font-weight:400;fill:#7f8c8d">coluna</text>
+
+  <!-- Números das colunas (19 do lado da antena, 1 do lado do USB) -->
+  <g class="col">
+    <text x="170" y="316">19</text><text x="228" y="316">18</text><text x="286" y="316">17</text><text x="344" y="316">16</text>
+    <text x="402" y="316">15</text><text x="460" y="316">14</text><text x="518" y="316">13</text><text x="576" y="316">12</text>
+    <text x="634" y="316">11</text><text x="692" y="316">10</text><text x="750" y="316">9</text><text x="808" y="316">8</text>
+    <text x="866" y="316">7</text><text x="924" y="316">6</text><text x="982" y="316">5</text><text x="1040" y="316">4</text>
+    <text x="1098" y="316">3</text><text x="1156" y="316">2</text><text x="1214" y="316">1</text>
+  </g>
+
+  <!-- ===== Fileira superior (fileira i da protoboard) ===== -->
+  <!-- col 19 GND -->
+  <rect x="163" y="255" width="14" height="14" fill="#34495e" stroke="#fff"/><text x="170" y="287" class="silk">GND</text>
+  <line x1="170" y1="246" x2="170" y2="236" class="lead" stroke="#34495e"/>
+  <text x="170" y="230" transform="rotate(-90 170 230)" class="lbl" fill="#34495e">GND → barramentos azuis</text>
+  <!-- col 18 GPIO 23 -->
+  <rect x="221" y="255" width="14" height="14" fill="#1f5fbf" stroke="#fff"/><text x="228" y="287" class="silk">23</text>
+  <line x1="228" y1="246" x2="228" y2="236" class="lead" stroke="#1f5fbf"/>
+  <text x="228" y="230" transform="rotate(-90 228 230)" class="lbl" fill="#1f5fbf">MicroSD · MOSI</text>
+  <!-- col 17 GPIO 22 -->
+  <rect x="279" y="255" width="14" height="14" fill="#1e8449" stroke="#fff"/><text x="286" y="287" class="silk">22</text>
+  <line x1="286" y1="246" x2="286" y2="236" class="lead" stroke="#1e8449"/>
+  <text x="286" y="230" transform="rotate(-90 286 230)" class="lbl" fill="#1e8449">I²C SCL · LCD e BMP280</text>
+  <!-- col 16 TX -->
+  <rect x="337" y="255" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="344" y="287" class="silk">TX</text>
+  <line x1="344" y1="246" x2="344" y2="236" class="lead" stroke="#b0b7bb"/>
+  <text x="344" y="230" transform="rotate(-90 344 230)" class="nao">não usar (serial USB)</text>
+  <!-- col 15 RX -->
+  <rect x="395" y="255" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="402" y="287" class="silk">RX</text>
+  <line x1="402" y1="246" x2="402" y2="236" class="lead" stroke="#b0b7bb"/>
+  <text x="402" y="230" transform="rotate(-90 402 230)" class="nao">não usar (serial USB)</text>
+  <!-- col 14 GPIO 21 -->
+  <rect x="453" y="255" width="14" height="14" fill="#1e8449" stroke="#fff"/><text x="460" y="287" class="silk">21</text>
+  <line x1="460" y1="246" x2="460" y2="236" class="lead" stroke="#1e8449"/>
+  <text x="460" y="230" transform="rotate(-90 460 230)" class="lbl" fill="#1e8449">I²C SDA · LCD e BMP280</text>
+  <!-- col 13 GND -->
+  <rect x="511" y="255" width="14" height="14" fill="#34495e" stroke="#fff"/><text x="518" y="287" class="silk">GND</text>
+  <line x1="518" y1="246" x2="518" y2="236" class="lead" stroke="#34495e"/>
+  <text x="518" y="230" transform="rotate(-90 518 230)" class="lbl" fill="#34495e">GND · MicroSD</text>
+  <!-- col 12 GPIO 19 -->
+  <rect x="569" y="255" width="14" height="14" fill="#1f5fbf" stroke="#fff"/><text x="576" y="287" class="silk">19</text>
+  <line x1="576" y1="246" x2="576" y2="236" class="lead" stroke="#1f5fbf"/>
+  <text x="576" y="230" transform="rotate(-90 576 230)" class="lbl" fill="#1f5fbf">MicroSD · MISO</text>
+  <!-- col 11 GPIO 18 -->
+  <rect x="627" y="255" width="14" height="14" fill="#1f5fbf" stroke="#fff"/><text x="634" y="287" class="silk">18</text>
+  <line x1="634" y1="246" x2="634" y2="236" class="lead" stroke="#1f5fbf"/>
+  <text x="634" y="230" transform="rotate(-90 634 230)" class="lbl" fill="#1f5fbf">MicroSD · SCK</text>
+  <!-- col 10 GPIO 5 -->
+  <rect x="685" y="255" width="14" height="14" fill="#1f5fbf" stroke="#fff"/><text x="692" y="287" class="silk">5</text>
+  <line x1="692" y1="246" x2="692" y2="236" class="lead" stroke="#1f5fbf"/>
+  <text x="692" y="230" transform="rotate(-90 692 230)" class="lbl" fill="#1f5fbf">MicroSD · CS</text>
+  <!-- col 9 GPIO 17 -->
+  <rect x="743" y="255" width="14" height="14" fill="#c2185b" stroke="#fff"/><text x="750" y="287" class="silk">17</text>
+  <line x1="750" y1="246" x2="750" y2="236" class="lead" stroke="#c2185b"/>
+  <text x="750" y="230" transform="rotate(-90 750 230)" class="lbl" fill="#c2185b">LED RGB · azul (B)</text>
+  <!-- col 8 GPIO 16 -->
+  <rect x="801" y="255" width="14" height="14" fill="#c2185b" stroke="#fff"/><text x="808" y="287" class="silk">16</text>
+  <line x1="808" y1="246" x2="808" y2="236" class="lead" stroke="#c2185b"/>
+  <text x="808" y="230" transform="rotate(-90 808 230)" class="lbl" fill="#c2185b">LED RGB · verde (G)</text>
+  <!-- col 7 GPIO 4 -->
+  <rect x="859" y="255" width="14" height="14" fill="#c2185b" stroke="#fff"/><text x="866" y="287" class="silk">4</text>
+  <line x1="866" y1="246" x2="866" y2="236" class="lead" stroke="#c2185b"/>
+  <text x="866" y="230" transform="rotate(-90 866 230)" class="lbl" fill="#c2185b">LED RGB · vermelho (R)</text>
+  <!-- col 6 GPIO 0 -->
+  <rect x="917" y="255" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="924" y="287" class="silk">0</text>
+  <line x1="924" y1="246" x2="924" y2="236" class="lead" stroke="#b0b7bb"/>
+  <text x="924" y="230" transform="rotate(-90 924 230)" class="nao">não usar (inicialização)</text>
+  <!-- col 5 GPIO 2 -->
+  <rect x="975" y="255" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="982" y="287" class="silk">2</text>
+  <line x1="982" y1="246" x2="982" y2="236" class="lead" stroke="#b0b7bb"/>
+  <text x="982" y="230" transform="rotate(-90 982 230)" class="nao">não usar (inicialização)</text>
+  <!-- col 4 GPIO 15 -->
+  <rect x="1033" y="255" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="1040" y="287" class="silk">15</text>
+  <line x1="1040" y1="246" x2="1040" y2="236" class="lead" stroke="#b0b7bb"/>
+  <text x="1040" y="230" transform="rotate(-90 1040 230)" class="nao">não usar (inicialização)</text>
+  <!-- col 3 D1 -->
+  <rect x="1091" y="255" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="1098" y="287" class="silk">D1</text>
+  <line x1="1098" y1="246" x2="1098" y2="236" class="lead" stroke="#b0b7bb"/>
+  <text x="1098" y="230" transform="rotate(-90 1098 230)" class="nao">não usar (memória flash)</text>
+  <!-- col 2 D0 -->
+  <rect x="1149" y="255" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="1156" y="287" class="silk">D0</text>
+  <line x1="1156" y1="246" x2="1156" y2="236" class="lead" stroke="#b0b7bb"/>
+  <text x="1156" y="230" transform="rotate(-90 1156 230)" class="nao">não usar (memória flash)</text>
+  <!-- col 1 CLK -->
+  <rect x="1207" y="255" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="1214" y="287" class="silk">CLK</text>
+  <line x1="1214" y1="246" x2="1214" y2="236" class="lead" stroke="#b0b7bb"/>
+  <text x="1214" y="230" transform="rotate(-90 1214 230)" class="nao">não usar (memória flash)</text>
+
+  <!-- ===== Fileira inferior (fileira b da protoboard) ===== -->
+  <!-- col 19 3V3 -->
+  <rect x="163" y="391" width="14" height="14" fill="#d35400" stroke="#fff"/><text x="170" y="382" class="silk">3V3</text>
+  <line x1="170" y1="414" x2="170" y2="424" class="lead" stroke="#d35400"/>
+  <text x="170" y="430" transform="rotate(-90 170 430)" class="lbl" fill="#d35400" text-anchor="end">3,3 V → barramento central</text>
+  <!-- col 18 EN -->
+  <rect x="221" y="391" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="228" y="382" class="silk">EN</text>
+  <line x1="228" y1="414" x2="228" y2="424" class="lead" stroke="#b0b7bb"/>
+  <text x="228" y="430" transform="rotate(-90 228 430)" class="nao" text-anchor="end">não usar (reset)</text>
+  <!-- col 17 VP / 36 -->
+  <rect x="279" y="391" width="14" height="14" fill="#7f8c8d" stroke="#fff"/><text x="286" y="382" class="silk">VP</text>
+  <line x1="286" y1="414" x2="286" y2="424" class="lead" stroke="#7f8c8d"/>
+  <text x="286" y="430" transform="rotate(-90 286 430)" class="lbl" fill="#7f8c8d" text-anchor="end">livre · GPIO 36 (só entrada)</text>
+  <!-- col 16 VN / 39 -->
+  <rect x="337" y="391" width="14" height="14" fill="#7f8c8d" stroke="#fff"/><text x="344" y="382" class="silk">VN</text>
+  <line x1="344" y1="414" x2="344" y2="424" class="lead" stroke="#7f8c8d"/>
+  <text x="344" y="430" transform="rotate(-90 344 430)" class="lbl" fill="#7f8c8d" text-anchor="end">livre · GPIO 39 (só entrada)</text>
+  <!-- col 15 GPIO 34 -->
+  <rect x="395" y="391" width="14" height="14" fill="#8e44ad" stroke="#fff"/><text x="402" y="382" class="silk">34</text>
+  <line x1="402" y1="414" x2="402" y2="424" class="lead" stroke="#8e44ad"/>
+  <text x="402" y="430" transform="rotate(-90 402 430)" class="lbl" fill="#8e44ad" text-anchor="end">SCT-013-030 · corrente</text>
+  <!-- col 14 GPIO 35 -->
+  <rect x="453" y="391" width="14" height="14" fill="#8e44ad" stroke="#fff"/><text x="460" y="382" class="silk">35</text>
+  <line x1="460" y1="414" x2="460" y2="424" class="lead" stroke="#8e44ad"/>
+  <text x="460" y="430" transform="rotate(-90 460 430)" class="lbl" fill="#8e44ad" text-anchor="end">ZMPT101B · tensão</text>
+  <!-- col 13 GPIO 32 -->
+  <rect x="511" y="391" width="14" height="14" fill="#0e7c86" stroke="#fff"/><text x="518" y="382" class="silk">32</text>
+  <line x1="518" y1="414" x2="518" y2="424" class="lead" stroke="#0e7c86"/>
+  <text x="518" y="430" transform="rotate(-90 518 430)" class="lbl" fill="#0e7c86" text-anchor="end">botão · filtro RC</text>
+  <!-- col 12 GPIO 33 -->
+  <rect x="569" y="391" width="14" height="14" fill="#7f8c8d" stroke="#fff"/><text x="576" y="382" class="silk">33</text>
+  <line x1="576" y1="414" x2="576" y2="424" class="lead" stroke="#7f8c8d"/>
+  <text x="576" y="430" transform="rotate(-90 576 430)" class="lbl" fill="#7f8c8d" text-anchor="end">livre</text>
+  <!-- col 11 GPIO 25 -->
+  <rect x="627" y="391" width="14" height="14" fill="#0e7c86" stroke="#fff"/><text x="634" y="382" class="silk">25</text>
+  <line x1="634" y1="414" x2="634" y2="424" class="lead" stroke="#0e7c86"/>
+  <text x="634" y="430" transform="rotate(-90 634 430)" class="lbl" fill="#0e7c86" text-anchor="end">YF-S201 · água (divisor)</text>
+  <!-- col 10 GPIO 26 -->
+  <rect x="685" y="391" width="14" height="14" fill="#c2185b" stroke="#fff"/><text x="692" y="382" class="silk">26</text>
+  <line x1="692" y1="414" x2="692" y2="424" class="lead" stroke="#c2185b"/>
+  <text x="692" y="430" transform="rotate(-90 692 430)" class="lbl" fill="#c2185b" text-anchor="end">LED de conectividade</text>
+  <!-- col 9 GPIO 27 -->
+  <rect x="743" y="391" width="14" height="14" fill="#0e7c86" stroke="#fff"/><text x="750" y="382" class="silk">27</text>
+  <line x1="750" y1="414" x2="750" y2="424" class="lead" stroke="#0e7c86"/>
+  <text x="750" y="430" transform="rotate(-90 750 430)" class="lbl" fill="#0e7c86" text-anchor="end">HW-072 · vibração</text>
+  <!-- col 8 GPIO 14 -->
+  <rect x="801" y="391" width="14" height="14" fill="#7f8c8d" stroke="#fff"/><text x="808" y="382" class="silk">14</text>
+  <line x1="808" y1="414" x2="808" y2="424" class="lead" stroke="#7f8c8d"/>
+  <text x="808" y="430" transform="rotate(-90 808 430)" class="lbl" fill="#7f8c8d" text-anchor="end">livre</text>
+  <!-- col 7 GPIO 12 -->
+  <rect x="859" y="391" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="866" y="382" class="silk">12</text>
+  <line x1="866" y1="414" x2="866" y2="424" class="lead" stroke="#b0b7bb"/>
+  <text x="866" y="430" transform="rotate(-90 866 430)" class="nao" text-anchor="end">não usar (inicialização)</text>
+  <!-- col 6 GND -->
+  <rect x="917" y="391" width="14" height="14" fill="#34495e" stroke="#fff"/><text x="924" y="382" class="silk">GND</text>
+  <line x1="924" y1="414" x2="924" y2="424" class="lead" stroke="#34495e"/>
+  <text x="924" y="430" transform="rotate(-90 924 430)" class="lbl" fill="#34495e" text-anchor="end">GND adicional</text>
+  <!-- col 5 GPIO 13 -->
+  <rect x="975" y="391" width="14" height="14" fill="#7f8c8d" stroke="#fff"/><text x="982" y="382" class="silk">13</text>
+  <line x1="982" y1="414" x2="982" y2="424" class="lead" stroke="#7f8c8d"/>
+  <text x="982" y="430" transform="rotate(-90 982 430)" class="lbl" fill="#7f8c8d" text-anchor="end">livre</text>
+  <!-- col 4 D2 -->
+  <rect x="1033" y="391" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="1040" y="382" class="silk">D2</text>
+  <line x1="1040" y1="414" x2="1040" y2="424" class="lead" stroke="#b0b7bb"/>
+  <text x="1040" y="430" transform="rotate(-90 1040 430)" class="nao" text-anchor="end">não usar (memória flash)</text>
+  <!-- col 3 D3 -->
+  <rect x="1091" y="391" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="1098" y="382" class="silk">D3</text>
+  <line x1="1098" y1="414" x2="1098" y2="424" class="lead" stroke="#b0b7bb"/>
+  <text x="1098" y="430" transform="rotate(-90 1098 430)" class="nao" text-anchor="end">não usar (memória flash)</text>
+  <!-- col 2 CMD -->
+  <rect x="1149" y="391" width="14" height="14" fill="#b0b7bb" stroke="#fff"/><text x="1156" y="382" class="silk">CMD</text>
+  <line x1="1156" y1="414" x2="1156" y2="424" class="lead" stroke="#b0b7bb"/>
+  <text x="1156" y="430" transform="rotate(-90 1156 430)" class="nao" text-anchor="end">não usar (memória flash)</text>
+  <!-- col 1 5V -->
+  <rect x="1207" y="391" width="14" height="14" fill="#c0392b" stroke="#fff"/><text x="1214" y="382" class="silk">5V</text>
+  <line x1="1214" y1="414" x2="1214" y2="424" class="lead" stroke="#c0392b"/>
+  <text x="1214" y="430" transform="rotate(-90 1214 430)" class="lbl" fill="#c0392b" text-anchor="end">5 V → barramento superior</text>
+
+  <!-- ===== Legenda ===== -->
+  <line x1="40" y1="632" x2="1320" y2="632" stroke="#d5dbdf" stroke-width="1"/>
+  <g>
+    <rect x="60"   y="652" width="14" height="14" fill="#c0392b"/><text x="82"   y="660" class="leg">Alimentação 5 V</text>
+    <rect x="300"  y="652" width="14" height="14" fill="#d35400"/><text x="322"  y="660" class="leg">Alimentação 3,3 V</text>
+    <rect x="540"  y="652" width="14" height="14" fill="#34495e"/><text x="562"  y="660" class="leg">Terra (GND)</text>
+    <rect x="780"  y="652" width="14" height="14" fill="#8e44ad"/><text x="802"  y="660" class="leg">Entrada analógica (ADC1)</text>
+    <rect x="1040" y="652" width="14" height="14" fill="#0e7c86"/><text x="1062" y="660" class="leg">Entrada digital</text>
+    <rect x="60"   y="688" width="14" height="14" fill="#1e8449"/><text x="82"   y="696" class="leg">Barramento I²C</text>
+    <rect x="300"  y="688" width="14" height="14" fill="#1f5fbf"/><text x="322"  y="696" class="leg">Barramento SPI (MicroSD)</text>
+    <rect x="540"  y="688" width="14" height="14" fill="#c2185b"/><text x="562"  y="696" class="leg">Saída para LED</text>
+    <rect x="780"  y="688" width="14" height="14" fill="#7f8c8d"/><text x="802"  y="696" class="leg">Livre (sem ligação)</text>
+    <rect x="1040" y="688" width="14" height="14" fill="#b0b7bb"/><text x="1062" y="696" class="leg">Não usar</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+/* Relatório de sustentabilidade: indicadores, consumo diário e comparação entre prédios. */
+.sust { display: grid; gap: 16px; }
+/* Itens da grade podem encolher: a tabela larga rola dentro do próprio quadro, sem empurrar a página. */
+.sust > * { min-width: 0; }
+.sust-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.sust-topo .titulo-secao { margin-bottom: 6px; }
+.sust-acoes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.sust-acoes .botao { min-height: 44px; }
+.sust-intervalo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; }
+
+.sust-indicadores { margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.sust-indicador { display: grid; gap: 2px; padding: 12px 14px; border-radius: 8px; background: var(--painel-2); border: 1px solid var(--borda); }
+.sust-indicador dt { font-size: 0.8125rem; font-weight: 700; color: var(--discreto); text-transform: uppercase; letter-spacing: .03em; }
+.sust-indicador dd { margin: 0; }
+.sust-valor { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sust-indicador .unidade { margin-left: 4px; font-size: 0.875rem; color: var(--discreto); }
+
+.sust-graficos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.sust-grafico { margin: 0; padding: 12px; border-radius: 8px; background: var(--painel-2); border: 1px solid var(--borda); }
+.sust-grafico figcaption { font-weight: 700; margin-bottom: 6px; }
+.sust-grafico-area { height: 220px; }
+
+.sust h3 { font-size: 1rem; font-weight: 700; }
+.sust-tabela-rolagem { overflow-x: auto; }
+.sust-tabela { width: 100%; border-collapse: collapse; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.sust-tabela th, .sust-tabela td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--borda); white-space: nowrap; }
+.sust-tabela th[scope="row"], .sust-tabela thead th:first-child { text-align: left; }
+.sust-tabela thead th { font-size: 0.8125rem; color: var(--discreto); text-transform: uppercase; letter-spacing: .03em; }
+.sust-tabela tr.atual { background: var(--marca-clara); }
+/* Nome do prédio fica parado enquanto as colunas rolam para o lado (fundo sólido para não sobrepor os números). */
+.sust-tabela th[scope="row"], .sust-tabela thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--painel); }
+.sust-tabela tr.atual th[scope="row"] { background: var(--marca-clara); }
+.sust-tabela td.maior { color: var(--atencao); font-weight: 700; }
+
+@media (max-width: 640px) {
+  .sust-graficos { grid-template-columns: 1fr; }
+  .sust-indicadores { grid-template-columns: 1fr 1fr; }
+  .sust-valor { font-size: 1.25rem; }
+}

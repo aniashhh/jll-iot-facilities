@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1170" width="100%" height="100%" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<style>
+.bg{fill:#0b1120}.grid{stroke:#1e293b;stroke-width:1}
+.header-box{fill:#1e293b;stroke:#475569;stroke-width:1.8}
+.layer-box{fill:#0f172a;stroke-width:2;rx:10px}
+.card{fill:#172033;stroke-width:1.8;rx:7px}
+.card-mcu{fill:#1e293b;stroke-width:2.8;rx:9px}
+.card-cloud{fill:#1e1b4b;stroke-width:2.4;rx:8px}
+.title-main{fill:#f8fafc;font-family:monospace;font-size:19px;font-weight:bold}
+.title-sub{fill:#94a3b8;font-family:monospace;font-size:12.5px}
+.layer-title{font-family:monospace;font-size:13.5px;font-weight:bold}
+.blk-title{fill:#f8fafc;font-family:monospace;font-size:13px;font-weight:bold}
+.tech{fill:#38bdf8;font-family:monospace;font-size:11.5px;font-weight:bold}
+.txt{fill:#cbd5e1;font-family:monospace;font-size:11.5px}
+.pin{fill:#fbbf24;font-family:monospace;font-size:11.5px;font-weight:bold}
+.tag{font-family:monospace;font-size:10.5px;font-weight:bold}
+.badge{font-family:monospace;font-size:10.5px;font-weight:bold}
+.leg-title{fill:#f8fafc;font-family:monospace;font-size:13px;font-weight:bold}
+.leg{fill:#cbd5e1;font-family:monospace;font-size:11.5px}
+.code{fill:#a7f3d0;font-family:monospace;font-size:11px}
+</style>
+<pattern id="engGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" class="grid" fill="none"/></pattern>
+<marker id="aCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#22d3ee"/></marker>
+<marker id="aGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#10b981"/></marker>
+<marker id="aPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#c084fc"/></marker>
+<marker id="aAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f59e0b"/></marker>
+<marker id="aPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#f472b6"/></marker>
+</defs>
+<rect width="1600" height="1170" class="bg"/><rect width="1600" height="1170" fill="url(#engGrid)"/>
+<rect x="14" y="14" width="1572" height="1142" fill="none" stroke="#475569" stroke-width="2" rx="10"/>
+<rect x="26" y="24" width="1548" height="60" rx="8" class="header-box"/>
+<text x="44" y="50" class="title-main">ARQUITETURA DO PROTÓTIPO (SPRINT 4) — VISÃO DE TECNOLOGIA DO RM-ODP</text>
+<text x="44" y="72" class="title-sub">JLL | Inteli — Grupo 05 | Seção 3.3.6 | Cinco camadas da Seção 3.3.5 com as tecnologias adotadas: Campo → Borda → Rede → Nuvem → Usuários</text>
+<rect x="26" y="96" width="312" height="770" class="layer-box" stroke="#0ea5e9"/>
+<rect x="26" y="96" width="312" height="32" fill="#0369a1" rx="8"/>
+<text x="182.0" y="117" class="layer-title" text-anchor="middle" fill="#f8fafc">1. CAMPO: SENSORES</text>
+<rect x="38" y="140" width="288" height="134" class="card" stroke="#22d3ee"/>
+<text x="50" y="161" class="blk-title">S3: YF-S201 — vazão de água</text>
+<text x="50" y="184" class="tech">Hall · 1 a 30 L/min · 450 pulsos/L</text>
+<text x="50" y="205" class="txt">Saída: vazão (L/min) e volume (L)</text>
+<text x="50" y="226" class="txt">Divisor 10 kΩ / 20 kΩ (5 V → 3,3 V)</text>
+<text x="50" y="247" class="pin">Fio: pulso digital → GPIO 25 (ISR)</text>
+<rect x="38" y="284" width="288" height="134" class="card" stroke="#f472b6"/>
+<text x="50" y="305" class="blk-title">S2: SCT-013-030 — corrente AC</text>
+<text x="50" y="328" class="tech">TC bipartido · 0 a 30 A → 0 a 1 V</text>
+<text x="50" y="349" class="txt">Saída: corrente (A) → potência e kWh</text>
+<text x="50" y="370" class="txt">Offset de 1,65 V (2×10 kΩ + 10 µF)</text>
+<text x="50" y="391" class="pin">Fio: analógico → GPIO 34 (ADC1)</text>
+<rect x="38" y="428" width="288" height="134" class="card" stroke="#f472b6"/>
+<text x="50" y="449" class="blk-title">S5: ZMPT101B + LM358 — tensão AC</text>
+<text x="50" y="472" class="tech">Trafo isolado · 0 a 250 V AC</text>
+<text x="50" y="493" class="txt">Saída: tensão eficaz (V)</text>
+<text x="50" y="514" class="txt">Alimentado em 3,3 V, offset 1,65 V</text>
+<text x="50" y="535" class="pin">Fio: analógico → GPIO 35 (ADC1)</text>
+<rect x="38" y="572" width="288" height="134" class="card" stroke="#34d399"/>
+<text x="50" y="593" class="blk-title">S1: BME280 / BMP280</text>
+<rect x="268" y="580" width="37.2" height="17" rx="4" fill="#065f46"/>
+<text x="286.6" y="592.5" class="tag" text-anchor="middle" fill="#a7f3d0">NOVO</text>
+<text x="50" y="616" class="tech">Digital · −40 a 85 °C · 0 a 100 % UR</text>
+<text x="50" y="637" class="txt">Saída: °C e % UR (umidade só no BME280)</text>
+<text x="50" y="658" class="txt">Alimentação 3,3 V (RNF21)</text>
+<text x="50" y="679" class="pin">Fio: I²C GPIO 21/22 · end. 0x76</text>
+<rect x="38" y="716" width="288" height="134" class="card" stroke="#34d399"/>
+<text x="50" y="737" class="blk-title">S4: HW-072</text>
+<rect x="268" y="724" width="37.2" height="17" rx="4" fill="#065f46"/>
+<text x="286.6" y="736.5" class="tag" text-anchor="middle" fill="#a7f3d0">NOVO</text>
+<text x="50" y="760" class="tech">Chave de mola + comparador · digital</text>
+<text x="50" y="781" class="txt">Saída: disparos de vibração (pulsos/s)</text>
+<text x="50" y="802" class="txt">Alimentação 3,3 V (RNF21)</text>
+<text x="50" y="823" class="pin">Fio: digital DO → GPIO 27</text>
+<rect x="354" y="96" width="400" height="770" class="layer-box" stroke="#f59e0b"/>
+<rect x="354" y="96" width="400" height="32" fill="#b45309" rx="8"/>
+<text x="554.0" y="117" class="layer-title" text-anchor="middle" fill="#f8fafc">2. BORDA: NÓ IoT (ESP32)</text>
+<rect x="366" y="140" width="376" height="346" class="card-mcu" stroke="#f59e0b"/>
+<text x="378" y="162" class="blk-title">U1: ESP32-WROOM-32U (device_id ESP32-T26-G05)</text>
+<text x="378" y="184" class="tech">Dual-core 240 MHz · Wi-Fi 2,4 GHz · antena 3 dBi</text>
+<text x="378" y="205" class="tech">Firmware C++ no Arduino core para ESP32:</text>
+<text x="378" y="226" class="txt">WiFiClientSecure (TLS) · PubSubClient (MQTT)</text>
+<text x="378" y="247" class="txt">Wire (I²C) · LiquidCrystal_I2C · SD/SPI · Ticker</text>
+<text x="378" y="268" class="pin">O que faz e quando:</text>
+<text x="378" y="289" class="txt">• Contínuo: conta pulsos do YF-S201 (ISR)</text>
+<text x="378" y="310" class="txt">• 1 s: 1.000 amostras/s de corrente e tensão (RMS)</text>
+<text x="378" y="331" class="txt">• ~1 s: lê sensores, classifica qualidade e</text>
+<text x="378" y="352" class="txt">  severidade, atualiza LCD e LEDs, grava no SD</text>
+<text x="378" y="373" class="txt">• 5 s (1 a 60 s, RF030): publica cada grandeza</text>
+<text x="378" y="394" class="txt">  em JSON (RN04) com hora UTC do NTP (RN02)</text>
+<text x="378" y="415" class="txt">• Ao conectar: assina .../cmd e publica &quot;online&quot;</text>
+<text x="378" y="436" class="txt">  (Last Will &quot;offline&quot; com retain)</text>
+<text x="378" y="457" class="pin">Alimentação: 5 V USB · lógica em 3,3 V</text>
+<rect x="366" y="498" width="376" height="80" class="card" stroke="#a78bfa"/>
+<text x="378" y="519" class="blk-title">LCD1: LCD 16x2 I²C (0x27)</text>
+<text x="378" y="542" class="txt">Telas: rede, água, energia e SD</text>
+<text x="378" y="563" class="pin">Fio: I²C GPIO 21/22 (conversor LS1)</text>
+<rect x="366" y="586" width="376" height="80" class="card" stroke="#34d399"/>
+<text x="378" y="607" class="blk-title">LED1 RGB e LED2 (conectividade)</text>
+<text x="378" y="630" class="txt">RGB = severidade · LED2 = Wi-Fi/MQTT</text>
+<text x="378" y="651" class="pin">Fio: GPIO 4/16/17 (PWM) e GPIO 26</text>
+<rect x="366" y="674" width="376" height="80" class="card" stroke="#fbbf24"/>
+<text x="378" y="695" class="blk-title">SW1: botão + filtro RC</text>
+<text x="378" y="718" class="txt">Troca as telas · 10 kΩ + 2,2 µF (22 ms)</text>
+<text x="378" y="739" class="pin">Fio: GPIO 32</text>
+<rect x="366" y="762" width="376" height="80" class="card" stroke="#94a3b8"/>
+<text x="378" y="783" class="blk-title">SD1: MicroSD (SPI 4 MHz)</text>
+<text x="378" y="806" class="txt">CSV a 1 Hz e buffer sem rede (RF040)</text>
+<text x="378" y="827" class="pin">Fio: GPIO 5/18/19/23</text>
+<path d="M 326 207 L 330 207 L 330 200 L 364 200" fill="none" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#aCyan)"/>
+<path d="M 326 351 L 335 351 L 335 260 L 364 260" fill="none" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#aCyan)"/>
+<path d="M 326 495 L 340 495 L 340 320 L 364 320" fill="none" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#aCyan)"/>
+<path d="M 326 639 L 345 639 L 345 380 L 364 380" fill="none" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#aCyan)"/>
+<path d="M 326 783 L 350 783 L 350 440 L 364 440" fill="none" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#aCyan)"/>
+<rect x="770" y="96" width="196" height="770" class="layer-box" stroke="#10b981"/>
+<rect x="770" y="96" width="196" height="32" fill="#047857" rx="8"/>
+<text x="868.0" y="117" class="layer-title" text-anchor="middle" fill="#f8fafc">3. REDE E HORÁRIO</text>
+<rect x="782" y="140" width="172" height="196" class="card" stroke="#10b981"/>
+<text x="794" y="161" class="blk-title">Ponto de acesso</text>
+<text x="794" y="180" class="tech">Wi-Fi 802.11 b/g/n</text>
+<text x="794" y="196" class="tech">2,4 GHz · WPA2</text>
+<text x="794" y="212" class="txt">Reconexão automática</text>
+<text x="794" y="228" class="txt">(RF004)</text>
+<text x="794" y="244" class="txt">RSSI medido no nó</text>
+<text x="794" y="260" class="txt">(RF041, RNF22)</text>
+<text x="794" y="276" class="pin">Saída à internet:</text>
+<text x="794" y="292" class="pin">MQTT/TLS 8883</text>
+<rect x="782" y="520" width="172" height="150" class="card" stroke="#10b981"/>
+<text x="794" y="541" class="blk-title">Servidor NTP</text>
+<text x="794" y="560" class="tech">pool.ntp.org</text>
+<text x="794" y="576" class="tech">UDP 123</text>
+<text x="794" y="592" class="txt">Hora UTC nas</text>
+<text x="794" y="608" class="txt">leituras (RN02)</text>
+<rect x="982" y="96" width="344" height="770" class="layer-box" stroke="#a855f7"/>
+<rect x="982" y="96" width="344" height="32" fill="#6b21a8" rx="8"/>
+<text x="1154.0" y="117" class="layer-title" text-anchor="middle" fill="#f8fafc">4. NUVEM E SERVIDOR</text>
+<rect x="994" y="140" width="320" height="246" class="card-cloud" stroke="#a855f7"/>
+<text x="1006" y="161" class="blk-title">Broker: EMQX Cloud Serverless</text>
+<text x="1006" y="180" class="tech">MQTT 3.1.1 · TLS 1.2+</text>
+<text x="1006" y="196" class="pin">Porta 8883: ESP32 e backend</text>
+<text x="1006" y="212" class="pin">Porta 8084 (WSS): painel de bancada</text>
+<text x="1006" y="228" class="txt">Usuário e senha por cliente (RN19)</text>
+<text x="1006" y="244" class="txt">Tópicos jll/prop-01/ESP32-T26-G05/…</text>
+<text x="1006" y="260" class="code">  /{grandeza}  telemetria JSON, QoS 0</text>
+<text x="1006" y="276" class="code">  /status      Last Will, QoS 1, retain</text>
+<text x="1006" y="292" class="code">  /cmd         comandos, QoS 1</text>
+<text x="1006" y="308" class="txt">Assinatura do backend: jll/#</text>
+<rect x="994" y="400" width="320" height="232" class="card-cloud" stroke="#c084fc"/>
+<text x="1006" y="421" class="blk-title">Backend: Node.js 22 (src/backend)</text>
+<text x="1006" y="440" class="tech">node:http · API REST JSON · porta 3001</text>
+<text x="1006" y="456" class="txt">Cliente MQTT/TLS: assina jll/# e</text>
+<text x="1006" y="472" class="txt">publica comandos em .../cmd</text>
+<text x="1006" y="488" class="txt">Valida o JSON (RN04, RN12) e o cadastro</text>
+<text x="1006" y="504" class="txt">(RN01); deduplica (RF024); guarda as</text>
+<text x="1006" y="520" class="txt">mensagens rejeitadas (RF008)</text>
+<text x="1006" y="536" class="txt">Alertas: ativo → ciente → encerrado</text>
+<text x="1006" y="552" class="txt">(RF020, RF031, RN16)</text>
+<text x="1006" y="568" class="pin">Credenciais só no .env (RNF12)</text>
+<rect x="994" y="646" width="320" height="206" class="card" stroke="#f59e0b"/>
+<text x="1006" y="667" class="blk-title">Banco: SQLite 3 (modo WAL)</text>
+<text x="1006" y="686" class="tech">node:sqlite · arquivo iot_jll.sqlite</text>
+<text x="1006" y="702" class="txt">12 tabelas: leituras, sensores,</text>
+<text x="1006" y="718" class="txt">dispositivos, alertas, regras_alerta,</text>
+<text x="1006" y="734" class="txt">comandos_dispositivo, mensagens_</text>
+<text x="1006" y="750" class="txt">rejeitadas, usuários e outras</text>
+<text x="1006" y="766" class="txt">Valor nulo nunca vira zero (RN12)</text>
+<text x="1006" y="782" class="pin">Evolução: PostgreSQL + TimescaleDB</text>
+<rect x="1342" y="96" width="232" height="770" class="layer-box" stroke="#ec4899"/>
+<rect x="1342" y="96" width="232" height="32" fill="#9d174d" rx="8"/>
+<text x="1458.0" y="117" class="layer-title" text-anchor="middle" fill="#f8fafc">5. USUÁRIOS (WEB)</text>
+<rect x="1354" y="140" width="208" height="486" class="card" stroke="#f472b6"/>
+<text x="1366" y="161" class="blk-title">Frontend web</text>
+<text x="1366" y="180" class="tech">React 19 + Vite 6</text>
+<text x="1366" y="196" class="txt">(src/frontend)</text>
+<text x="1366" y="212" class="pin">Bibliotecas:</text>
+<text x="1366" y="228" class="txt">• Recharts: histórico</text>
+<text x="1366" y="244" class="txt">  (RF015)</text>
+<text x="1366" y="260" class="txt">• Three.js / React</text>
+<text x="1366" y="276" class="txt">  Three Fiber: 3D</text>
+<text x="1366" y="292" class="txt">• Marked + DOMPurify:</text>
+<text x="1366" y="308" class="txt">  manual</text>
+<text x="1366" y="324" class="pin">Dados: HTTP/JSON (REST)</text>
+<text x="1366" y="340" class="txt">porta 3001, a cada</text>
+<text x="1366" y="356" class="txt">intervalo de publicação</text>
+<text x="1366" y="372" class="txt">(RF014)</text>
+<text x="1366" y="388" class="pin">Perfis (RN18):</text>
+<text x="1366" y="404" class="txt">técnico, gestor e</text>
+<text x="1366" y="420" class="txt">analista</text>
+<text x="1366" y="436" class="pin">Seções:</text>
+<text x="1366" y="452" class="txt">tempo real, histórico,</text>
+<text x="1366" y="468" class="txt">alertas, comandos,</text>
+<text x="1366" y="484" class="txt">sustentabilidade, prédio</text>
+<text x="1366" y="500" class="txt">chamados, chat, manual</text>
+<rect x="1354" y="640" width="208" height="212" class="card" stroke="#94a3b8"/>
+<text x="1366" y="661" class="blk-title">Painel de bancada</text>
+<text x="1366" y="680" class="tech">HTML + MQTT.js</text>
+<text x="1366" y="696" class="txt">(src/dashboard)</text>
+<text x="1366" y="712" class="txt">Liga direto no EMQX</text>
+<text x="1366" y="728" class="txt">por WSS 8084</text>
+<text x="1366" y="744" class="txt">Ferramenta de teste</text>
+<text x="1366" y="760" class="txt">da Sprint 3 (não</text>
+<text x="1366" y="776" class="txt">grava nada)</text>
+<path d="M 742 220 L 780 220" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="7,5" marker-start="url(#aGreen)" marker-end="url(#aGreen)"/>
+<path d="M 868.0 336 L 868.0 518" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="7,5" marker-start="url(#aGreen)" marker-end="url(#aGreen)"/>
+<rect x="840.3" y="408" width="55.4" height="18" rx="4" fill="#0b1120" stroke="#10b981" stroke-width="1.2"/>
+<text x="868.0" y="421.5" class="badge" text-anchor="middle" fill="#10b981">UDP 123</text>
+<path d="M 954 220 L 992 220" fill="none" stroke="#c084fc" stroke-width="2.5" stroke-dasharray="7,5" marker-start="url(#aPurple)" marker-end="url(#aPurple)"/>
+<path d="M 1154.0 386 L 1154.0 398" fill="none" stroke="#c084fc" stroke-width="2.5" marker-start="url(#aPurple)" marker-end="url(#aPurple)"/>
+<path d="M 1284 386 L 1284 398" fill="none" stroke="#c084fc" stroke-width="0"/>
+<path d="M 1154.0 632 L 1154.0 644" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-start="url(#aAmber)" marker-end="url(#aAmber)"/>
+<path d="M 1314 500 L 1352 500" fill="none" stroke="#f472b6" stroke-width="2.5" marker-start="url(#aPink)" marker-end="url(#aPink)"/>
+<path d="M 1314 300 L 1322 300 L 1322 740 L 1352 740" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#aCyan)"/>
+<rect x="26" y="880" width="1548" height="264" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.8"/>
+<text x="44" y="904" class="leg-title">LEGENDA DAS LIGAÇÕES</text>
+<line x1="44" y1="924" x2="88" y2="924" stroke="#22d3ee" stroke-width="2.5"/>
+<text x="98" y="928" class="leg">Com fio: GPIO, ADC e I²C (sensores → ESP32)</text>
+<line x1="44" y1="946" x2="88" y2="946" stroke="#10b981" stroke-width="2.5" stroke-dasharray="7,5"/>
+<text x="98" y="950" class="leg">Sem fio: Wi-Fi 2,4 GHz (WPA2) e NTP (UDP 123)</text>
+<line x1="44" y1="968" x2="88" y2="968" stroke="#c084fc" stroke-width="2.5" stroke-dasharray="7,5"/>
+<text x="98" y="972" class="leg">MQTT 3.1.1 sobre TLS, porta 8883 (RNF15, RNF23)</text>
+<line x1="44" y1="990" x2="88" y2="990" stroke="#c084fc" stroke-width="2.5"/>
+<text x="98" y="994" class="leg">Backend ↔ broker: MQTT/TLS 8883 (assina jll/#)</text>
+<line x1="44" y1="1012" x2="88" y2="1012" stroke="#f59e0b" stroke-width="2.5"/>
+<text x="98" y="1016" class="leg">Backend ↔ banco: node:sqlite, no mesmo processo</text>
+<line x1="44" y1="1034" x2="88" y2="1034" stroke="#f472b6" stroke-width="2.5"/>
+<text x="98" y="1038" class="leg">Frontend ↔ backend: HTTP/JSON (REST), porta 3001</text>
+<line x1="44" y1="1056" x2="88" y2="1056" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7,5"/>
+<text x="98" y="1060" class="leg">Painel de bancada: MQTT por WebSocket seguro (8084)</text>
+<text x="44" y="1090" class="leg">NOVO = sensor incluído na Sprint 4</text>
+<line x1="458" y1="894" x2="458" y2="1130" stroke="#334155" stroke-width="1.5"/>
+<text x="470" y="904" class="leg-title">EXEMPLOS DE FLUXOS DE MENSAGENS</text>
+<text x="470" y="930" class="pin">① Telemetria (RF001, RF006, RF007, RF009, RF014): ESP32 → EMQX → backend → SQLite → frontend</text>
+<text x="470" y="952" class="code">   PUB jll/prop-01/ESP32-T26-G05/vazao  {&quot;device_id&quot;:&quot;ESP32-T26-G05&quot;,&quot;sensor_id&quot;:&quot;S3&quot;,&quot;grandeza&quot;:&quot;vazao&quot;,&quot;valor&quot;:6.4,</text>
+<text x="470" y="974" class="code">   &quot;unidade&quot;:&quot;L/min&quot;,&quot;timestamp&quot;:&quot;2026-11-26T18:00:05Z&quot;,&quot;ts_confiavel&quot;:true,&quot;qualidade&quot;:&quot;valida&quot;,&quot;origem&quot;:&quot;bancada_fisica&quot;,...}</text>
+<text x="470" y="996" class="leg">   O backend valida e grava em leituras; o frontend busca a última leitura de cada grandeza pela API.</text>
+<text x="470" y="1018" class="pin">② Comando (RF030): frontend → backend → EMQX → ESP32</text>
+<text x="470" y="1040" class="code">   POST /dispositivos/ESP32-T26-G05/comandos  {&quot;comando&quot;:&quot;intervalo_publicacao&quot;,&quot;valor&quot;:10}</text>
+<text x="470" y="1062" class="leg">   O backend registra em comandos_dispositivo e publica em .../cmd (QoS 1); o nó aplica sem reiniciar.</text>
+<text x="470" y="1084" class="pin">③ Queda do nó (RF043, RN11): o EMQX publica o Last Will &quot;offline&quot; (retain) em .../status;</text>
+<text x="470" y="1106" class="leg">   o backend atualiza o status do dispositivo e o frontend mostra o nó offline.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkNDQzN2ZjYy1jNDE0LTQ2NTItODI0ZC1jZDIzNThjODc5MzkAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHS+f0o+U/sU8KrjDGJpZUkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiNjA1MjMxZC0wZTM3LTQzZTQtODA3OC02NzM2ODQ0YWFkYTlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNomXs7sg+g0EblKkHiURfKNQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggYMN+stnJiHFMgj3riocB0tfOWIFpsUYEypowMIb6UASkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPi0ztT80KhUGhhkT+5/dNwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIJDMFEg5sVSSjDGi9zETyY11U2viAvm4WFKfjl1nUnMpZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GU0MZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ0NDM3ZmNjLWM0MTQtNDY1Mi04MjRkLWNkMjM1OGM4NzkzOS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjVhNWJhY2FhLTc2OTUtNDAzNy1hMjVkLWY4YzhmMmY1YTc1MnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBgw36y2cmIcUyCPeuKhwHS185YgWmxRgTKmjAwhvpQBKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggUP1WfuQ6EgRIZoivd5cFo0/B3FuLt6zvj+cE3bSqhtSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggZonawwRNA5aQQ9jlvMHDkdFx1pQwp96eUQFwIw9gtDx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHLmq0lA0bsJYn5Ur0P+LX8nrmBca21XyXsZf39HP5sD1UEhteVn9QNgDELzhHdw9yChQmjh9EtDi5vWpn1UcD8=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,48 @@
+/* Tutorial guiado por aba: botão "Como usar", escurecimento, destaque do alvo e cartão do passo. */
+.tutorial-botao { display: inline-flex; align-items: center; gap: 8px; font-weight: 700;
+  animation: tutorial-pulso 1.6s var(--ease-saida) 3; }
+.tutorial-botao-icone { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--sobre-marca); color: var(--marca); font-size: .8125rem; }
+@keyframes tutorial-pulso {
+  0% { box-shadow: 0 0 0 0 rgba(227, 6, 19, .55); }
+  100% { box-shadow: 0 0 0 12px rgba(227, 6, 19, 0); }
+}
+
+.tutorial-camada { position: fixed; inset: 0; z-index: 1000; }
+.tutorial-foco { position: fixed; z-index: 1001; pointer-events: none; border-radius: 8px;
+  outline: 3px solid var(--marca); box-shadow: 0 0 0 9999px rgba(0, 0, 0, .55);
+  transition: top var(--dur) var(--ease-saida), left var(--dur) var(--ease-saida),
+    width var(--dur) var(--ease-saida), height var(--dur) var(--ease-saida); }
+.tutorial-cartao { position: fixed; z-index: 1002; max-width: calc(100vw - 16px); padding: 14px 16px;
+  background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-radius: 8px;
+  box-shadow: var(--sombra-elevada); animation: surgir var(--dur) var(--ease-saida); }
+.tutorial-cartao:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+.tutorial-cartao h2 { margin: 6px 0 4px; font-size: 1rem; color: var(--destaque); }
+.tutorial-cartao p { margin: 0; line-height: 1.45; }
+.tutorial-topo { display: flex; justify-content: space-between; align-items: center; }
+.tutorial-passo { color: var(--marca-texto); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.tutorial-fechar { border: 0; background: none; color: var(--discreto); font-size: 1rem; cursor: pointer; padding: 4px; }
+.tutorial-fechar:focus-visible { outline: 2px solid var(--marca); }
+.tutorial-pontos { display: flex; gap: 6px; margin: 12px 0; }
+.tutorial-pontos span { width: 8px; height: 8px; border-radius: 50%; background: var(--borda-forte); }
+.tutorial-pontos span.ativo { background: var(--marca); }
+.tutorial-acoes { display: flex; justify-content: flex-end; gap: 8px; }
+
+[data-tour] { scroll-margin-top: 16px; }
+
+/* Celular: a faixa do topo já está cheia, então o botão vira um "?" flutuante no canto inferior direito
+   (o texto continua para leitores de tela) e o conteúdo ganha folga para não ficar escondido atrás dele. */
+@media (max-width: 640px) {
+  .barra-usuario .tutorial-botao { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 52px; height: 52px; padding: 0;
+    justify-content: center; border-radius: 50%; box-shadow: var(--sombra-elevada); }
+  .tutorial-botao-icone { width: auto; height: auto; background: none; color: var(--sobre-marca); font-size: 1.5rem; }
+  .tutorial-botao-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  main { padding-bottom: 84px; }
+  .tutorial-cartao { max-height: 45vh; overflow-y: auto; }
+  .tutorial-acoes .botao { flex: 1; min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-botao, .tutorial-cartao { animation: none; }
+  .tutorial-foco { transition: none; }
+}

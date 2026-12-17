@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 620" width="100%" role="img" aria-labelledby="t d">
+<title id="t">Arquitetura refinada da solução em blocos</title>
+<desc id="d">Sensores ligados ao ESP32 por pulso, ADC e I²C; ESP32 ligado ao LCD por I²C, ao MicroSD por SPI e aos LEDs e botão por GPIO; ESP32 ligado ao broker por Wi-Fi e MQTT sobre TLS; broker ligado ao backend por MQTT sobre TLS; backend ligado ao SQLite por SQL e ao frontend por REST sobre HTTPS e SSE.</desc>
+<defs>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#1f2937}
+.camada{stroke-width:2}
+.cab{font-size:18px;font-weight:bold;text-anchor:middle}
+.bloco{fill:#fff;stroke-width:2}
+.nome{font-size:18px;font-weight:bold;text-anchor:middle}
+.func{font-size:15px;text-anchor:middle}
+.prot{font-size:15px;font-weight:bold}
+.obs{font-size:14px}
+.m{text-anchor:middle}
+.fio{stroke:#374151;stroke-width:2.5;fill:none}
+.ar{stroke:#2563eb;stroke-width:2.5;fill:none;stroke-dasharray:8 5}
+</style>
+<marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+</defs>
+<rect width="1380" height="620" fill="#fff"/>
+
+<!-- Camadas -->
+<rect class="camada" x="20" y="20" width="190" height="390" rx="10" fill="#ecfeff" stroke="#0891b2"/>
+<rect class="camada" x="290" y="20" width="230" height="580" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+<rect class="camada" x="590" y="20" width="120" height="390" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+<rect class="camada" x="860" y="20" width="220" height="580" rx="10" fill="#f5f3ff" stroke="#7c3aed"/>
+<rect class="camada" x="1190" y="20" width="170" height="580" rx="10" fill="#fdf2f8" stroke="#db2777"/>
+<text class="cab" x="115" y="50">1. Campo</text>
+<text class="cab" x="405" y="50">2. Borda</text>
+<text class="cab" x="650" y="50">3. Rede</text>
+<text class="cab" x="970" y="50">4. Nuvem</text>
+<text class="cab" x="1275" y="50">5. Usuários</text>
+
+<!-- Campo -->
+<rect class="bloco" x="34" y="80" width="162" height="90" rx="8" stroke="#0891b2"/>
+<text class="nome" x="115" y="108">Água e vibração</text><text class="func" x="115" y="132">YF-S201</text><text class="func" x="115" y="153">HW-072</text>
+<rect class="bloco" x="34" y="190" width="162" height="90" rx="8" stroke="#0891b2"/>
+<text class="nome" x="115" y="218">Energia</text><text class="func" x="115" y="242">SCT-013-030</text><text class="func" x="115" y="263">ZMPT101B</text>
+<rect class="bloco" x="34" y="300" width="162" height="90" rx="8" stroke="#0891b2"/>
+<text class="nome" x="115" y="334">Ambiente</text><text class="func" x="115" y="360">BME280</text>
+
+<!-- Borda -->
+<rect class="bloco" x="304" y="80" width="202" height="310" rx="8" stroke="#ea580c"/>
+<text class="nome" x="405" y="205">ESP32</text><text class="func" x="405" y="232">Mede e classifica</text><text class="func" x="405" y="254">Alerta no local</text><text class="func" x="405" y="276">Publica as leituras</text>
+<rect class="bloco" x="384" y="428" width="122" height="46" rx="8" stroke="#ea580c"/><text class="func" x="445" y="456">LCD 16x2</text>
+<rect class="bloco" x="384" y="484" width="122" height="46" rx="8" stroke="#ea580c"/><text class="func" x="445" y="512">MicroSD</text>
+<rect class="bloco" x="384" y="540" width="122" height="46" rx="8" stroke="#ea580c"/><text class="func" x="445" y="568">LEDs e botão</text>
+
+<!-- Rede -->
+<rect class="bloco" x="602" y="90" width="96" height="90" rx="8" stroke="#16a34a"/>
+<text class="nome" x="650" y="128">Wi-Fi</text><text class="func" x="650" y="153">do prédio</text>
+
+<!-- Nuvem -->
+<rect class="bloco" x="874" y="80" width="192" height="110" rx="8" stroke="#7c3aed"/>
+<text class="nome" x="970" y="112">Broker EMQX</text><text class="func" x="970" y="140">Distribui mensagens</text><text class="func" x="970" y="162">Avisa queda do nó</text>
+<rect class="bloco" x="874" y="270" width="192" height="130" rx="8" stroke="#7c3aed"/>
+<text class="nome" x="970" y="300">Backend Node.js</text><text class="func" x="970" y="328">Valida as leituras</text><text class="func" x="970" y="350">Gera os alertas</text><text class="func" x="970" y="372">Vigia a comunicação</text>
+<rect class="bloco" x="874" y="490" width="192" height="90" rx="8" stroke="#7c3aed"/>
+<text class="nome" x="970" y="528">Banco SQLite</text><text class="func" x="970" y="554">Guarda o histórico</text>
+
+<!-- Usuários -->
+<rect class="bloco" x="1204" y="270" width="142" height="130" rx="8" stroke="#db2777"/>
+<text class="nome" x="1275" y="300">Painel web</text><text class="func" x="1275" y="328">Leituras</text><text class="func" x="1275" y="350">Alertas</text><text class="func" x="1275" y="372">Comandos</text>
+<rect class="bloco" x="1204" y="490" width="142" height="90" rx="8" stroke="#db2777"/>
+<text class="func" x="1275" y="518">Técnico</text><text class="func" x="1275" y="540">Gestor</text><text class="func" x="1275" y="562">Analista</text>
+
+<!-- Ligações com fio -->
+<path class="fio" d="M196 125H302" marker-end="url(#f)"/><text class="prot m" x="250" y="116">Pulso</text>
+<path class="fio" d="M196 235H302" marker-end="url(#f)"/><text class="prot m" x="250" y="226">ADC</text>
+<path class="fio" d="M196 345H302" marker-end="url(#f)"/><text class="prot m" x="250" y="336">I²C</text>
+<path class="fio" d="M322 390V563H382" marker-end="url(#f)"/>
+<path class="fio" d="M322 451H382" marker-end="url(#f)"/><path class="fio" d="M322 507H382" marker-end="url(#f)"/>
+<text class="prot m" x="350" y="443">I²C</text><text class="prot m" x="350" y="499">SPI</text><text class="prot m" x="350" y="555">GPIO</text>
+
+<!-- Ligações por rede -->
+<path class="ar" d="M508 135H600" marker-start="url(#a)" marker-end="url(#a)"/><text class="prot m" x="554" y="124">Wi-Fi</text>
+<path class="ar" d="M700 135H872" marker-start="url(#a)" marker-end="url(#a)"/><text class="prot m" x="785" y="124">MQTT/TLS</text>
+<text class="obs m" x="785" y="160">Leituras: QoS 0</text><text class="obs m" x="785" y="180">Status: QoS 1</text><text class="obs m" x="785" y="200">Comandos: QoS 1</text>
+<path class="ar" d="M920 192V268" marker-start="url(#a)" marker-end="url(#a)"/><text class="prot" x="936" y="235">MQTT/TLS</text>
+<path class="fio" d="M920 402V488" marker-start="url(#f)" marker-end="url(#f)"/><text class="prot" x="936" y="450">SQL</text>
+<path class="ar" d="M1068 310H1202" marker-start="url(#a)" marker-end="url(#a)"/><text class="prot m" x="1135" y="299">REST/HTTPS</text>
+<path class="ar" d="M1068 365H1202" marker-end="url(#a)"/><text class="prot m" x="1135" y="354">SSE</text>
+<path class="fio" d="M1275 488V402" marker-start="url(#f)" marker-end="url(#f)"/>
+
+<!-- Legenda -->
+<path class="fio" d="M30 470H80" marker-end="url(#f)"/><text class="obs" x="92" y="475">Ligação local</text>
+<path class="ar" d="M30 505H80" marker-end="url(#a)"/><text class="obs" x="92" y="510">Ligação por rede</text>
+</svg>

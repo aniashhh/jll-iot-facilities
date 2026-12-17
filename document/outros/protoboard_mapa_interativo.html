@@ -1,0 +1,2378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bancada Guiada 1:1 · Tutorial Passo a Passo (Caixinha Rígida + M-F) · G05 JLL</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0b0e14;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .app-shell {
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 10px 12px 18px;
+    }
+
+    /* Top Header & Mode Switcher */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(180deg, #161b26 0%, #11151e 100%);
+      border: 1px solid #283244;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.42);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: #04131a;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      letter-spacing: 0.4px;
+      font-family: monospace;
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .brand-text p {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      transition: all 0.16s ease;
+    }
+    .tab-btn {
+      background: #1b2232;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    .tab-btn:hover { background: #263147; color: #fff; }
+    .tab-btn.active {
+      background: #059669;
+      color: #ffffff;
+      border-color: #34d399;
+      box-shadow: 0 0 0 2px rgba(52,211,153,0.28);
+    }
+    .tab-btn.active-sky {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56,189,248,0.28);
+    }
+    .tab-btn.active-amber {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 2px rgba(251,191,36,0.28);
+    }
+
+    /* Progress Meter in Header */
+    .prog-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0d1119;
+      border: 1px solid #283244;
+      border-radius: 10px;
+      padding: 6px 11px;
+    }
+    .prog-bar-outer {
+      width: 120px;
+      height: 8px;
+      background: #1e293b;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .prog-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #38bdf8);
+      transition: width 0.25s ease;
+    }
+    .prog-label {
+      font-size: 12px;
+      font-weight: 700;
+      font-family: monospace;
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .btn-mini-reset {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+    .btn-mini-reset:hover { color: #fca5a5; border-color: #ef4444; }
+
+    /* Stepper Strip */
+    .stepper-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      background: #131823;
+      border: 1px solid #263042;
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .step-pill {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #1b2232;
+      color: #94a3b8;
+      border: 1px solid #2d3a50;
+      white-space: nowrap;
+    }
+    .step-pill:hover { background: #242f44; color: #e2e8f0; }
+    .step-pill.current {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 2px rgba(96,165,250,0.35);
+    }
+    .step-pill.done:not(.current) {
+      background: rgba(6,78,59,0.65);
+      color: #6ee7b7;
+      border-color: #10b981;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 99px;
+      background: rgba(15,23,42,0.55);
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    /* Main Workbench Grid (Sidebar Tutorial + Interactive Protoboard) */
+    .workbench {
+      display: grid;
+      grid-template-columns: 410px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .workbench { grid-template-columns: 1fr; }
+    }
+
+    /* Left Tutorial Sidebar */
+    .tutorial-pane {
+      background: #141924;
+      border: 1px solid #283244;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+    }
+    .tag-rigid { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
+    .tag-mf { background: #3b0764; color: #e9d5ff; border: 1px solid #a855f7; }
+    .tag-prep { background: #78350f; color: #fde68a; border: 1px solid #f59e0b; }
+
+    .step-title {
+      margin: 4px 0 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.28;
+    }
+    .step-desc {
+      margin: 4px 0 0;
+      font-size: 12.8px;
+      color: #cbd5e1;
+      line-height: 1.48;
+    }
+
+    /* Navigation Prev / Next Buttons */
+    .wizard-nav {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+    }
+    .btn-prev {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #334155;
+      padding: 9px 12px;
+    }
+    .btn-prev:hover:not(:disabled) { background: #334155; }
+    .btn-prev:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-next {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      border-color: #60a5fa;
+      padding: 9px 12px;
+    }
+    .btn-next:hover { filter: brightness(1.1); }
+
+    /* Build Mode Selector (Acumulativo / Isolar / Completo) */
+    .mode-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: #0d1119;
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid #243044;
+    }
+    .mode-pill {
+      font-size: 11.5px;
+      padding: 6px 6px;
+      border-radius: 7px;
+      background: transparent;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .mode-pill:hover { color: #e2e8f0; }
+    .mode-pill.active {
+      background: #1e293b;
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    /* Mini-Map of User's Exact 5-Compartment Jumper Box */
+    .box-widget {
+      background: #0e131d;
+      border: 1px solid #293548;
+      border-radius: 11px;
+      padding: 10px;
+    }
+    .box-widget-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 6px;
+    }
+    .box-hint {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    /* Interactive Checklist Items */
+    .checklist-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .chk-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #1a2130;
+      border: 1px solid #2d3a50;
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .chk-card:hover, .chk-card.hovered {
+      background: #222d42;
+      border-color: #38bdf8;
+      transform: translateX(2px);
+    }
+    .chk-card.checked {
+      background: rgba(6,78,59,0.28);
+      border-color: rgba(16,185,129,0.55);
+    }
+    .chk-box {
+      flex: 0 0 auto;
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 2px solid #64748b;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      font-size: 12px;
+      font-weight: 900;
+      color: transparent;
+    }
+    .chk-card.checked .chk-box {
+      background: #10b981;
+      border-color: #34d399;
+      color: #022c22;
+    }
+    .chk-body { flex: 1 1 auto; min-width: 0; }
+    .chk-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .chk-card.checked .chk-title { color: #a7f3d0; }
+    .chk-coords {
+      margin-top: 3px;
+      font-size: 11.8px;
+      font-family: monospace;
+      color: #7dd3fc;
+    }
+    .chk-sub {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .btn-check-step {
+      background: #064e3b;
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+      padding: 7px 10px;
+      font-size: 12px;
+      width: 100%;
+    }
+    .btn-check-step:hover { background: #047857; color: #fff; }
+
+    /* Bench Verification Tip Box */
+    .tip-box {
+      background: rgba(120,53,15,0.22);
+      border: 1px solid rgba(245,158,11,0.45);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: #fde68a;
+      line-height: 1.42;
+    }
+    .tip-box b { color: #fbbf24; }
+
+    /* Right Stage: Breadboard Canvas + Toolbar + Inspector */
+    .stage-pane {
+      background: #141924;
+      border: 1px solid #283244;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+      min-width: 0;
+    }
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #242f42;
+    }
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .tbtn {
+      background: #1d2536;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .tbtn:hover { background: #29354d; color: #fff; }
+    .tbtn.on {
+      background: rgba(14,165,233,0.2);
+      color: #7dd3fc;
+      border-color: #0ea5e9;
+    }
+
+    .viewport-box {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #1a2130 0%, #0e121a 100%);
+      border: 1px solid #253044;
+      border-radius: 12px;
+      cursor: grab;
+      user-select: none;
+    }
+    .viewport-box.grabbing { cursor: grabbing; }
+    svg.board-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: 0 0;
+    }
+
+    /* Live Hole & Net Inspector Bar */
+    .inspector-bar {
+      margin-top: 8px;
+      background: #0d1119;
+      border: 1px solid #283347;
+      border-radius: 10px;
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .insp-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .insp-hole {
+      background: #1e293b;
+      color: #fde047;
+      border: 1px solid #475569;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-weight: 800;
+    }
+    .insp-net {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    .insp-detail {
+      color: #cbd5e1;
+    }
+    .drc-ok {
+      font-size: 11.5px;
+      font-family: monospace;
+      color: #34d399;
+      background: rgba(6,78,59,0.35);
+      border: 1px solid rgba(16,185,129,0.45);
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+
+    /* Pulsing animations for active step holes */
+    @keyframes pulseRing {
+      0%   { r: 6.5; opacity: 1; stroke-width: 2.6; }
+      70%  { r: 13.5; opacity: 0.15; stroke-width: 1.2; }
+      100% { r: 6.5; opacity: 1; stroke-width: 2.6; }
+    }
+    .pulse-target {
+      animation: pulseRing 1.6s infinite ease-out;
+    }
+
+    /* Views 2 & 3 */
+    .panel-full {
+      background: #141924;
+      border: 1px solid #283244;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+    }
+    .hidden { display: none !important; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .info-card {
+      background: #1a2130;
+      border: 1px solid #2d3a50;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .info-card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #38bdf8;
+    }
+    .info-card p {
+      margin: 0 0 10px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    table.clean-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.clean-tbl th, table.clean-tbl td {
+      border-bottom: 1px solid #283347;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.clean-tbl th {
+      background: #0f1520;
+      color: #fde047;
+      font-weight: 700;
+    }
+    table.clean-tbl tr:hover td { background: rgba(56,189,248,0.07); }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: monospace;
+    }
+    .p-c1 { background: #431407; color: #fdba74; border: 1px solid #f97316; }
+    .p-c2 { background: #052e16; color: #86efac; border: 1px solid #22c55e; }
+    .p-c3 { background: #1e293b; color: #f8fafc; border: 1px solid #cbd5e1; }
+    .p-c4 { background: #172554; color: #93c5fd; border: 1px solid #3b82f6; }
+    .p-mf { background: #3b0764; color: #e9d5ff; border: 1px solid #a855f7; }
+    .p-tag { background: #78350f; color: #fde68a; border: 1px solid #f59e0b; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">G05 · JLL</div>
+        <div class="brand-text">
+          <h1>Bancada Interativa 1:1 · Guia de Montagem Passo a Passo</h1>
+          <p>Calibrado para a caixinha de jumpers rígidos do grupo (8 peças retas) e cabos macho-fêmea · Card #198</p>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <button id="tab-wizard" class="tab-btn active" onclick="switchView('wizard')">🛠️ 1. Montagem Guiada (Etapas 0 → 11)</button>
+        <button id="tab-box" class="tab-btn" onclick="switchView('box')">📦 2. Peças da Sua Caixinha + Etiquetas S1..S5</button>
+        <button id="tab-schem" class="tab-btn" onclick="switchView('schem')">📐 3. Esquema Elétrico Completo</button>
+      </div>
+
+      <div class="prog-box">
+        <div class="prog-bar-outer"><div id="prog-fill" class="prog-bar-inner"></div></div>
+        <span id="prog-text" class="prog-label">0 itens (0%)</span>
+        <button class="btn-mini-reset" onclick="resetProgress()" title="Zerar marcações salvas">Resetar</button>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: INTERACTIVE STEP-BY-STEP ASSEMBLY WORKBENCH                 -->
+    <!-- =================================================================== -->
+    <section id="view-wizard">
+      <!-- Horizontal Stepper Strip -->
+      <div id="stepper-bar" class="stepper-bar"></div>
+
+      <div class="workbench">
+        <!-- LEFT SIDEBAR: ACTIVE STEP TUTORIAL + JUMPER BOX MAP + CHECKLIST -->
+        <aside class="tutorial-pane">
+          <div>
+            <div class="step-header-top">
+              <span id="step-badge" class="step-tag tag-rigid">ETAPA 1 DE 11</span>
+              <span style="font-size:11.5px;color:#94a3b8;">Teclas: <b>←</b> / <b>→</b></span>
+            </div>
+            <h2 id="step-title" class="step-title">Carregando...</h2>
+            <p id="step-desc" class="step-desc"></p>
+          </div>
+
+          <div class="wizard-nav">
+            <button id="btn-prev" class="btn-prev" onclick="changeStep(-1)">← Etapa Anterior</button>
+            <button id="btn-next" class="btn-next" onclick="changeStep(1)">Próxima Etapa →</button>
+          </div>
+
+          <!-- Build Visualization Mode -->
+          <div class="mode-strip" role="group" aria-label="Modo de visualização da placa">
+            <button id="mode-cum" class="mode-pill active" onclick="setBuildMode('cumulative')" title="Mantém o que já foi montado e destaca a etapa atual">🧱 Ir Montando</button>
+            <button id="mode-iso" class="mode-pill" onclick="setBuildMode('isolated')" title="Apaga o resto e foca só nas peças desta etapa">🎯 Só Esta Etapa</button>
+            <button id="mode-all" class="mode-pill" onclick="setBuildMode('all')" title="Mostra todos os 11 subsistemas completos">👁️ Ver Tudo</button>
+          </div>
+
+          <!-- SVG Mini-Map of Pedro's Exact 5-Compartment Jumper Box -->
+          <div id="box-widget" class="box-widget">
+            <div class="box-widget-head">
+              <span>📏 Régua da caixinha (furos entre as pernas)</span>
+              <span id="box-active-label" style="color:#6ee7b7;font-family:monospace;"></span>
+            </div>
+            <svg id="box-svg" viewBox="0 0 370 166" style="width:100%;max-width:440px;height:auto;display:block;border-radius:8px;"></svg>
+            <div id="box-hint" class="box-hint">Passe o mouse em um item abaixo para ver qual jumper pegar e onde espetar na protoboard.</div>
+          </div>
+
+          <!-- Step Checklist -->
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <span style="font-size:12px;font-weight:800;color:#e2e8f0;">Checklist desta etapa (clique ao encaixar):</span>
+              <span id="step-counter" style="font-size:11.5px;font-family:monospace;color:#38bdf8;">0/0</span>
+            </div>
+            <div id="checklist-wrap" class="checklist-wrap"></div>
+          </div>
+
+          <button id="btn-mark-all-step" class="btn-check-step" onclick="toggleAllCurrentStep()">✔ Marcar toda esta etapa como montada</button>
+
+          <div id="step-tip" class="tip-box"></div>
+        </aside>
+
+        <!-- RIGHT STAGE: ZOOMABLE / PANNABLE 1:1 PROTOBOARD + LIVE INSPECTOR -->
+        <div class="stage-pane">
+          <div class="stage-toolbar">
+            <div class="tool-group">
+              <button id="btn-filter-rigid" class="tbtn" onclick="quickFilterKind('rigid')">📏 Destacar Rígidos</button>
+              <button id="btn-filter-mf" class="tbtn" onclick="quickFilterKind('mf')">🔌 Destacar M-F</button>
+              <button id="btn-toggle-badges" class="tbtn on" onclick="toggleOpt('badges')">🏷️ Rótulos</button>
+              <button id="btn-toggle-trails" class="tbtn" onclick="toggleOpt('trails')">🔦 Trilhas de Cobre Internas</button>
+              <button id="btn-toggle-ghost" class="tbtn" onclick="toggleOpt('ghost')">👻 Fantasma Próximas Etapas</button>
+            </div>
+            <div class="tool-group">
+              <span style="font-size:11.5px;color:#94a3b8;">Roda do mouse = Zoom · Arrastar = Mover</span>
+              <button class="tbtn" onclick="zoomBy(0.85)">−</button>
+              <button class="tbtn" onclick="resetZoom()">100%</button>
+              <button class="tbtn" onclick="zoomBy(1.18)">+</button>
+            </div>
+          </div>
+
+          <div id="viewport-box" class="viewport-box">
+            <svg id="board-svg" viewBox="0 0 1520 1125" class="board-svg">
+              <defs>
+                <linearGradient id="boardGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f8fafc"/>
+                  <stop offset="100%" stop-color="#e2e8f0"/>
+                </linearGradient>
+                <linearGradient id="trenchGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#cbd5e1"/>
+                  <stop offset="50%" stop-color="#dde3ec"/>
+                  <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+                <linearGradient id="resBody" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#d6b88c"/>
+                  <stop offset="50%" stop-color="#f1dcc0"/>
+                  <stop offset="100%" stop-color="#b89768"/>
+                </linearGradient>
+                <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.55"/>
+                </filter>
+              </defs>
+
+              <!-- Camadas dinâmicas renderizadas via JS -->
+              <g id="scene-root">
+                <g id="modules-layer"></g>
+                <g id="board-base-layer"></g>
+                <g id="copper-trails-layer"></g>
+                <g id="holes-layer"></g>
+                <g id="esp32-layer"></g>
+                <g id="components-layer"></g>
+                <g id="wires-rigid-layer"></g>
+                <g id="wires-mf-layer"></g>
+                <g id="highlights-layer"></g>
+                <g id="badges-layer"></g>
+                <g id="hitboxes-layer"></g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Live Hole & Electrical Node Inspector -->
+          <div class="inspector-bar">
+            <div class="insp-main" id="inspector-content">
+              <span class="insp-hole">Passe o mouse em qualquer furo</span>
+              <span class="insp-net">Inspetor Furo a Furo Ativo</span>
+              <span class="insp-detail">Mostra a tira elétrica conectada, o pino do ESP32 e qual fio entra naquele furo.</span>
+            </div>
+            <span id="drc-status" class="drc-ok">✔ Verificando malha...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: INVENTORY OF USER'S JUMPER BOX + M-F CABLES + LABELS (#198) -->
+    <!-- =================================================================== -->
+    <section id="view-box" class="panel-full hidden">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #283347;padding-bottom:10px;">
+        <div>
+          <h2 style="margin:0;font-size:17px;color:#f8fafc;">📦 Lista Completa Calibrada pela Foto da Sua Caixinha + Etiquetas Finais (#198)</h2>
+          <p style="margin:3px 0 0;font-size:12.5px;color:#94a3b8;">Todo jumper rígido do guia é reto e tem um dos 11 tamanhos da caixinha (<code>3</code>, <code>4</code>, <code>5</code>, <code>7</code>, <code>8</code>, <code>10</code>, <code>12</code>, <code>21</code>, <code>30</code>, <code>40</code> e <code>50</code> furos). As tabelas abaixo saem da mesma lista que desenha a protoboard.</p>
+        </div>
+        <button class="tab-btn active" onclick="switchView('wizard'); goToStep(0);">Ir para Etapa 0 (Separar Peças) →</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="info-card">
+          <h3>1. Jumpers rígidos para separar da caixinha</h3>
+          <p>Todos ficam retos e deitados. O tamanho é a distância entre as duas pernas, em furos:</p>
+          <table class="clean-tbl">
+            <thead>
+              <tr><th>ID</th><th>Jumper</th><th>De → Até</th><th>Etapa</th></tr>
+            </thead>
+            <tbody id="tbl-rigid-body"></tbody>
+          </table>
+        </div>
+
+        <div class="info-card">
+          <h3>2. Mapa Oficial das Etiquetas Físicas (Card #198)</h3>
+          <p>Códigos conferidos diretamente no JSON MQTT do firmware <code>teste_agua_lcd_rgb.ino</code> e no banco de dados (atenção: <b>S2 é Corrente</b> e <b>S3 é Água</b>):</p>
+          <table class="clean-tbl">
+            <thead>
+              <tr><th>Etiqueta</th><th>Componente Físico</th><th>Pino ESP32 / Grandeza</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="pill p-tag">S1</span></td><td>Módulo <b>GY-BME/BMP280</b> (I²C <code>0x76</code>)</td><td><code>GPIO 21/22</code> · Temperatura (°C)</td></tr>
+              <tr><td><span class="pill p-tag">S2</span></td><td>Garra azul <b>SCT-013-030</b> (cabo P2)</td><td><code>GPIO 34</code> · Corrente AC (A)</td></tr>
+              <tr><td><span class="pill p-tag">S3</span></td><td>Turbina preta <b>YF-S201</b> (Água)</td><td><code>GPIO 25</code> · Vazão (L/min) e Volume (L)</td></tr>
+              <tr><td><span class="pill p-tag">S4</span></td><td>Módulo <b>HW-072</b> (Vibração)</td><td><code>GPIO 27</code> · Vibração (pulsos/s)</td></tr>
+              <tr><td><span class="pill p-tag">S5</span></td><td>Módulo azul <b>ZMPT101B / LM358_V3</b></td><td><code>GPIO 35</code> · Tensão AC (V)</td></tr>
+              <tr><td><span class="pill p-tag">SW1</span></td><td>Botão tátil 6x6 mm (colunas 23 e 25, bloco de baixo)</td><td><code>GPIO 32</code> · Troca tela / Luz de fundo</td></tr>
+              <tr><td><span class="pill p-tag">LED1</span></td><td>LED RGB 5 mm (b6 a b9, bloco de cima)</td><td><code>GPIOs 4, 16, 17</code> · Status e Ciência</td></tr>
+              <tr><td><span class="pill p-tag">LED2</span></td><td>LED Vermelho 5 mm (j10, bloco de baixo)</td><td><code>GPIO 26</code> · Status Wi-Fi / MQTT</td></tr>
+              <tr><td><span class="pill p-tag">GRUPO 05</span></td><td>Placa na <b>Base Rígida</b> (colunas 48 a 60 livres)</td><td>Identificação p/ entrega no Mezanino 2</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-card">
+          <h3>3. Resistores, capacitores, LEDs e botão</h3>
+          <p>Sempre que dá, a própria perna do componente vai até o trilho de baixo (linha vermelha = <code>3,3V</code>, linha azul = <code>GND</code>), o que economiza jumpers:</p>
+          <table class="clean-tbl">
+            <thead>
+              <tr><th>ID</th><th>Peça</th><th>Onde encaixar</th></tr>
+            </thead>
+            <tbody id="tbl-comp-body"></tbody>
+          </table>
+        </div>
+
+        <div class="info-card">
+          <h3>4. Cabos macho-fêmea (Etapas 5 a 11)</h3>
+          <p>Entram depois que a parte rígida da etapa já está firme. Confira o nome impresso em cada pino do módulo:</p>
+          <table class="clean-tbl">
+            <thead>
+              <tr><th>Módulo Externo</th><th>Qtd.</th><th>Furos de Destino na Protoboard</th></tr>
+            </thead>
+            <tbody id="tbl-mf-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: COMPLETE ELECTRONIC SCHEMATIC (10 SUBSYSTEMS)               -->
+    <!-- =================================================================== -->
+    <section id="view-schem" class="panel-full hidden">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <span style="font-size:14px;font-weight:800;color:#7dd3fc;">📐 Esquema Elétrico Completo da PoC (Sprint 5 · 10 Subsistemas · JLL x Inteli G05)</span>
+        <span style="font-size:12px;color:#94a3b8;">Alinhado com <code>teste_agua_lcd_rgb.ino</code> e com o mapa da protoboard (aba 1)</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <svg viewBox="0 0 1440 1020" style="width:100%;height:auto;min-width:1060px;border-radius:10px;border:1px solid #243044;display:block;">
+          <defs>
+            <pattern id="sGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" stroke="#182234" stroke-width="1" fill="none"/>
+            </pattern>
+          </defs>
+          <rect width="1440" height="1020" fill="#0d1320"/>
+          <rect width="1440" height="1020" fill="url(#sGrid)"/>
+          <rect x="16" y="16" width="1408" height="988" rx="8" fill="none" stroke="#475569" stroke-width="2"/>
+
+          <rect x="28" y="26" width="1384" height="52" rx="6" fill="#172033" stroke="#334155"/>
+          <text x="44" y="49" fill="#f8fafc" font-family="monospace" font-size="16.5" font-weight="bold">ESQUEMA ELÉTRICO COMPLETO DA PoC: NÓ IoT DE MONITORAMENTO PREDIAL (GRUPO 05 · JLL)</text>
+          <text x="44" y="67" fill="#94a3b8" font-family="monospace" font-size="11.5">U1: ESP32-WROOM-32U (T26-G5) | S1: BMP280 (0x76) | S2: SCT-013-030 | S3: YF-S201 | S4: HW-072 | S5: ZMPT101B | LCD I²C (0x27) | LED1 RGB | LED2 | MicroSD</text>
+
+          <!-- MCU -->
+          <rect x="540" y="125" width="340" height="655" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/>
+          <rect x="615" y="143" width="190" height="54" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+          <text x="710" y="168" text-anchor="middle" fill="#0f172a" font-family="monospace" font-size="15.5" font-weight="bold">U1 · ESP32-WROOM-32U</text>
+          <text x="710" y="187" text-anchor="middle" fill="#334155" font-family="monospace" font-size="12" font-weight="bold">T26-G5 · Cols 19..1</text>
+
+          <g font-family="monospace" font-size="11.5" font-weight="bold" fill="#fbbf24">
+            <text x="555" y="240">3V3 (b19 Inf)</text>
+            <text x="555" y="320">GPIO 25 / S3 ÁGUA (b11 Inf)</text>
+            <text x="555" y="470">GPIO 34 / S2 CORRENTE (b15 Inf)</text>
+            <text x="555" y="605">GPIO 35 / S5 TENSÃO (b14 Inf)</text>
+            <text x="555" y="660">GPIO 27 / S4 VIBRAÇÃO (b9 Inf)</text>
+            <text x="555" y="712">GPIO 32 / SW1 BOTÃO (b13 Inf)</text>
+            <text x="555" y="754">GPIO 26 / LED2 CONEXÃO (b10 Inf)</text>
+
+            <text x="865" y="240" text-anchor="end">5V (b1 Inf)</text>
+            <text x="865" y="305" text-anchor="end">GPIO 21 / I²C SDA (i14 Sup)</text>
+            <text x="865" y="340" text-anchor="end">GPIO 22 / I²C SCL (i17 Sup)</text>
+            <text x="865" y="450" text-anchor="end">GPIO 4 / LED1_R (i7 Sup)</text>
+            <text x="865" y="490" text-anchor="end">GPIO 16 / LED1_G (i8 Sup)</text>
+            <text x="865" y="530" text-anchor="end">GPIO 17 / LED1_B (i9 Sup)</text>
+            <text x="865" y="620" text-anchor="end">GPIO 5 / SD_CS (i10 Sup)</text>
+            <text x="865" y="650" text-anchor="end">GPIO 23 / SD_MOSI (i18 Sup)</text>
+            <text x="865" y="680" text-anchor="end">GPIO 18 / SD_CLK (i11 Sup)</text>
+            <text x="865" y="710" text-anchor="end">GPIO 19 / SD_MISO (i12 Sup)</text>
+            <text x="865" y="754" text-anchor="end">GND (i19, i13 Sup / b6 Inf)</text>
+          </g>
+
+          <!-- S3 YF-S201 -->
+          <rect x="40" y="98" width="430" height="192" rx="8" fill="#152033" stroke="#22d3ee" stroke-width="2"/>
+          <text x="56" y="122" fill="#22d3ee" font-family="monospace" font-size="13.5" font-weight="bold">1. [S3] ÁGUA: YF-S201 + Divisor 3x 10kΩ (5V → 3,3V)</text>
+          <circle cx="102" cy="195" r="33" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+          <text x="102" y="192" text-anchor="middle" fill="#22d3ee" font-family="monospace" font-size="12" font-weight="bold">YF-S201</text>
+          <text x="102" y="208" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">450 p/L</text>
+          <path d="M 102 162 L 102 142 L 200 142" stroke="#ef4444" stroke-width="2.5" fill="none"/>
+          <text x="206" y="146" fill="#fca5a5" font-family="monospace" font-size="11" font-weight="bold">5V (furo e1)</text>
+          <path d="M 102 228 L 102 268 L 200 268" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+          <text x="165" y="283" fill="#93c5fd" font-family="monospace" font-size="11" font-weight="bold">GND (trilho de baixo)</text>
+          <line x1="135" y1="195" x2="210" y2="195" stroke="#eab308" stroke-width="2.5"/>
+          <rect x="210" y="185" width="56" height="20" rx="3" fill="#7c2d12" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="238" y="199" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="11" font-weight="bold">R1 10k</text>
+          <path d="M 266 195 L 496 195 L 496 316 L 540 316" stroke="#22d3ee" stroke-width="2.5" fill="none"/>
+          <text x="398" y="187" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="10.5" font-weight="bold">J08 (3 furos): e11→f11</text>
+          <line x1="330" y1="195" x2="330" y2="212" stroke="#e2e8f0" stroke-width="2"/>
+          <rect x="308" y="212" width="44" height="19" rx="3" fill="#7c2d12" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="330" y="225" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="10.5" font-weight="bold">R2 10k</text>
+          <line x1="330" y1="231" x2="330" y2="241" stroke="#e2e8f0" stroke-width="2"/>
+          <rect x="308" y="241" width="44" height="19" rx="3" fill="#7c2d12" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="330" y="254" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="10.5" font-weight="bold">R3 10k</text>
+          <path d="M 330 260 L 330 268 L 200 268" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+
+          <!-- S2 SCT-013 -->
+          <rect x="40" y="306" width="430" height="232" rx="8" fill="#172033" stroke="#a855f7" stroke-width="2"/>
+          <text x="56" y="330" fill="#e9d5ff" font-family="monospace" font-size="13.5" font-weight="bold">2. [S2] CORRENTE AC: SCT-013-030 (Polarização 1,65V)</text>
+          <rect x="62" y="396" width="66" height="80" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2.5"/>
+          <text x="95" y="434" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11.5" font-weight="bold">SCT-013</text>
+          <text x="95" y="450" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="10">30A:1V</text>
+          <text x="232" y="355" text-anchor="middle" fill="#fb923c" font-family="monospace" font-size="10.5" font-weight="bold">3,3V (trilho de baixo)</text>
+          <line x1="232" y1="360" x2="232" y2="375" stroke="#f97316" stroke-width="2.5"/>
+          <rect x="207" y="375" width="50" height="20" rx="3" fill="#7c2d12" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="232" y="389" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="10.5" font-weight="bold">R4 10k</text>
+          <line x1="232" y1="395" x2="232" y2="458" stroke="#f97316" stroke-width="2.5"/>
+          <circle cx="232" cy="458" r="5" fill="#fbbf24"/>
+          <path d="M 128 458 L 232 458" stroke="#22c55e" stroke-width="3"/>
+          <text x="178" y="473" text-anchor="middle" fill="#86efac" font-family="monospace" font-size="10" font-weight="bold">Comum P2 (f26)</text>
+          <line x1="232" y1="458" x2="232" y2="482" stroke="#e2e8f0" stroke-width="2"/>
+          <rect x="207" y="482" width="50" height="20" rx="3" fill="#7c2d12" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="232" y="496" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="10.5" font-weight="bold">R5 10k</text>
+          <line x1="232" y1="502" x2="232" y2="520" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="232" y="532" text-anchor="middle" fill="#60a5fa" font-family="monospace" font-size="10.5" font-weight="bold">GND (coluna 25)</text>
+          <path d="M 232 466 L 312 466 L 312 486" stroke="#38bdf8" stroke-width="2" fill="none"/>
+          <line x1="298" y1="486" x2="326" y2="486" stroke="#22d3ee" stroke-width="3"/>
+          <line x1="298" y1="494" x2="326" y2="494" stroke="#f8fafc" stroke-width="3"/>
+          <path d="M 312 494 L 312 520 L 232 520" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+          <text x="372" y="493" fill="#fde047" font-family="monospace" font-size="10.5" font-weight="bold">C1 10µF (+i26)</text>
+          <path d="M 128 415 L 320 415" stroke="#3b82f6" stroke-width="3"/>
+          <rect x="320" y="405" width="58" height="20" rx="3" fill="#7c2d12" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="349" y="419" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="10.5" font-weight="bold">R6 220Ω</text>
+          <path d="M 378 415 L 502 415 L 502 466 L 540 466" stroke="#f97316" stroke-width="2.5" fill="none"/>
+          <text x="442" y="407" text-anchor="middle" fill="#fed7aa" font-family="monospace" font-size="10" font-weight="bold">R6 220Ω: f15→e15</text>
+
+          <!-- S5 ZMPT + S4 HW-072 -->
+          <rect x="40" y="554" width="430" height="186" rx="8" fill="#1f172a" stroke="#f472b6" stroke-width="2"/>
+          <text x="56" y="578" fill="#fbcfe8" font-family="monospace" font-size="13.5" font-weight="bold">3. [S5] TENSÃO LM358_V3 e 4. [S4] VIBRAÇÃO HW-072</text>
+          <rect x="58" y="592" width="142" height="68" rx="6" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+          <text x="129" y="616" text-anchor="middle" fill="#fff" font-family="monospace" font-size="11.5" font-weight="bold">S5 · ZMPT101B</text>
+          <text x="129" y="634" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="10">3,3V (trilho de baixo)</text>
+          <path d="M 200 618 L 504 618 L 504 602 L 540 602" stroke="#ec4899" stroke-width="2.5" fill="none"/>
+          <text x="355" y="611" text-anchor="middle" fill="#f9a8d4" font-family="monospace" font-size="10.5" font-weight="bold">OUT (M-F) → e14 Inf (P35)</text>
+
+          <rect x="58" y="672" width="142" height="54" rx="6" fill="#1c2a10" stroke="#84cc16" stroke-width="2"/>
+          <text x="129" y="695" text-anchor="middle" fill="#bef264" font-family="monospace" font-size="11.5" font-weight="bold">S4 · HW-072</text>
+          <text x="129" y="712" text-anchor="middle" fill="#d9f99d" font-family="monospace" font-size="10">3,3V (trilho de baixo)</text>
+          <path d="M 200 698 L 512 698 L 512 656 L 540 656" stroke="#84cc16" stroke-width="2.5" fill="none"/>
+          <text x="355" y="691" text-anchor="middle" fill="#d9f99d" font-family="monospace" font-size="10.5" font-weight="bold">DO (M-F) → e9 Inf (P27)</text>
+
+          <!-- SW1 Botao + RC -->
+          <rect x="40" y="756" width="430" height="162" rx="8" fill="#172033" stroke="#6366f1" stroke-width="2"/>
+          <text x="56" y="780" fill="#a5b4fc" font-family="monospace" font-size="13.5" font-weight="bold">5. [SW1] BOTÃO + DEBOUNCE RC (Cols 25 e 23 Inf)</text>
+          <line x1="88" y1="852" x2="148" y2="852" stroke="#3b82f6" stroke-width="2.5"/>
+          <circle cx="152" cy="852" r="4" fill="#e2e8f0"/>
+          <line x1="152" y1="837" x2="212" y2="837" stroke="#e2e8f0" stroke-width="3"/>
+          <circle cx="212" cy="852" r="4" fill="#e2e8f0"/>
+          <path d="M 216 852 L 520 852 L 520 708 L 540 708" stroke="#818cf8" stroke-width="2.5" fill="none"/>
+          <text x="410" y="844" text-anchor="middle" fill="#c7d2fe" font-family="monospace" font-size="10.5" font-weight="bold">J06 (10 furos): d13 → d23 (P32)</text>
+          <text x="220" y="895" fill="#fde047" font-family="monospace" font-size="10.5" font-weight="bold">R10 10k (j23→3,3V) | C2 2,2µF (+h23, −h25) | J07 (j25→GND)</text>
+
+          <!-- I2C LCD + BMP280 -->
+          <rect x="955" y="105" width="445" height="270" rx="8" fill="#18241c" stroke="#10b981" stroke-width="2"/>
+          <text x="972" y="130" fill="#6ee7b7" font-family="monospace" font-size="13.5" font-weight="bold">6. BARRAMENTO I²C: LCD (0x27) + [S1] BMP280 (0x76)</text>
+          <rect x="1115" y="148" width="265" height="100" rx="8" fill="#06392c" stroke="#10b981" stroke-width="2"/>
+          <text x="1247" y="182" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="16" font-weight="bold">LCD 16x2 I²C (0x27)</text>
+          <text x="1247" y="206" text-anchor="middle" fill="#a7f3d0" font-family="monospace" font-size="11">VCC 5V (d1) | GND (a19)</text>
+          <text x="1247" y="228" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="10.5">SDA → g14 | SCL → g17</text>
+          <rect x="1115" y="264" width="265" height="94" rx="8" fill="#2a1a10" stroke="#f97316" stroke-width="2"/>
+          <text x="1247" y="292" text-anchor="middle" fill="#fdba74" font-family="monospace" font-size="15" font-weight="bold">[S1] GY-BME/BMP280</text>
+          <text x="1247" y="314" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="11">VCC 3,3V | GND (trilho de baixo)</text>
+          <text x="1247" y="336" text-anchor="middle" fill="#86efac" font-family="monospace" font-size="10.5">SDA → f14 | SCL → f17</text>
+          <path d="M 880 301 L 1115 301" stroke="#10b981" stroke-width="2.5" fill="none"/>
+          <path d="M 1030 301 L 1030 194 L 1115 194" stroke="#10b981" stroke-width="2.5" fill="none"/>
+          <path d="M 880 336 L 1115 336" stroke="#10b981" stroke-width="2.5" fill="none"/>
+          <path d="M 1060 336 L 1060 216 L 1115 216" stroke="#10b981" stroke-width="2.5" fill="none"/>
+
+          <!-- LED1 RGB -->
+          <rect x="955" y="392" width="445" height="168" rx="8" fill="#172033" stroke="#22c55e" stroke-width="2"/>
+          <text x="972" y="416" fill="#86efac" font-family="monospace" font-size="13.5" font-weight="bold">7. [LED1] RGB CÁTODO COMUM (Cols 29..26 Sup)</text>
+          <line x1="880" y1="446" x2="1225" y2="446" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="1080" y="439" text-anchor="middle" fill="#fca5a5" font-family="monospace" font-size="10.5">R7 220Ω: f7↔e6 · LED b6</text>
+          <line x1="880" y1="486" x2="1225" y2="486" stroke="#22c55e" stroke-width="2.5"/>
+          <text x="1080" y="479" text-anchor="middle" fill="#86efac" font-family="monospace" font-size="10.5">R8 220Ω: f8↔e8 · LED b8</text>
+          <line x1="880" y1="526" x2="1225" y2="526" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="1080" y="519" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="10.5">R9 220Ω: f9↔e9 · LED b9</text>
+          <circle cx="1265" cy="486" r="34" fill="#182b29" stroke="#4ade80" stroke-width="3"/>
+          <text x="1265" y="490" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="13" font-weight="bold">LED1 RGB</text>
+
+          <!-- MicroSD -->
+          <rect x="955" y="576" width="445" height="240" rx="8" fill="#172033" stroke="#38bdf8" stroke-width="2"/>
+          <text x="972" y="600" fill="#7dd3fc" font-family="monospace" font-size="13.5" font-weight="bold">8. MICROSD SPI (6x Cabos M-F Flexíveis)</text>
+          <rect x="1180" y="618" width="200" height="180" rx="8" fill="#0f293d" stroke="#0ea5e9" stroke-width="2"/>
+          <text x="1280" y="655" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="15" font-weight="bold">MICROSD FAT32</text>
+          <text x="1280" y="682" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="11">3V3 → trilho | GND → f13</text>
+          <text x="1280" y="706" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">CS f10 (P5) | SCK f11 (P18)</text>
+          <text x="1280" y="726" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">MISO f12 (P19) | MOSI f18 (P23)</text>
+          <line x1="880" y1="618" x2="1180" y2="618" stroke="#a855f7" stroke-width="2.5"/>
+          <line x1="880" y1="648" x2="1180" y2="648" stroke="#a855f7" stroke-width="2.5"/>
+          <line x1="880" y1="678" x2="1180" y2="678" stroke="#a855f7" stroke-width="2.5"/>
+          <line x1="880" y1="708" x2="1180" y2="708" stroke="#a855f7" stroke-width="2.5"/>
+
+          <!-- LED2 -->
+          <rect x="540" y="796" width="340" height="122" rx="8" fill="#172033" stroke="#fb7185" stroke-width="2"/>
+          <text x="556" y="820" fill="#fda4af" font-family="monospace" font-size="13.5" font-weight="bold">9. [LED2] CONECTIVIDADE (GPIO 26)</text>
+          <text x="710" y="858" text-anchor="middle" fill="#fde047" font-family="monospace" font-size="11.5" font-weight="bold">R11 220Ω: e10 ↔ f10 Inf</text>
+          <text x="710" y="882" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="11">LED2: (+) j10 → (−) GND do trilho de baixo</text>
+
+          <!-- Footer Note -->
+          <rect x="40" y="932" width="1360" height="54" rx="6" fill="#172033" stroke="#334155"/>
+          <text x="720" y="955" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="12" font-weight="bold">VERIFICAÇÃO RNF21 E RNF24: Nenhum GPIO recebe mais de 3,30 V (limite 3,6 V) | Ponte em curto antiga do SCT-013 eliminada</text>
+          <text x="720" y="974" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="11">Total na placa: 13 Jumpers Rígidos da caixinha + 11 Resistores/Capacitores + 20 Cabos M-F flexíveis</text>
+        </svg>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GEOMETRIA 1:1 DA PROTOBOARD DE 830 PONTOS (COLUNAS 60..1)
+    // =========================================================================
+    function colX(col) {
+      return 135 + (60 - col) * 21;
+    }
+
+    const ROW_Y = {
+      top_gnd: 206,
+      top_5v:  226,
+      sup_a:   266,
+      sup_b:   284,
+      sup_c:   302,
+      sup_d:   320,
+      sup_e:   338,
+      sup_f:   388,
+      sup_g:   406,
+      sup_h:   424,
+      sup_i:   442, // ESP32 Pinos Superiores (i19..i1)
+      sup_j:   460,
+      mid_gnd: 498,
+      mid_3v3: 518,
+      inf_a:   558,
+      inf_b:   576, // ESP32 Pinos Inferiores (b19..b1)
+      inf_c:   594,
+      inf_d:   612,
+      inf_e:   630,
+      inf_f:   680,
+      inf_g:   698,
+      inf_h:   716,
+      inf_i:   734,
+      inf_j:   752,
+      bot_gnd: 788,
+      bot_3v3: 808
+    };
+
+    const ESP_SUP_PINS = {
+      19:'GND', 18:'GPIO 23 (MOSI)', 17:'GPIO 22 (SCL)', 16:'TX', 15:'RX',
+      14:'GPIO 21 (SDA)', 13:'GND', 12:'GPIO 19 (MISO)', 11:'GPIO 18 (CLK)', 10:'GPIO 5 (CS)',
+      9:'GPIO 17 (RGB B)', 8:'GPIO 16 (RGB G)', 7:'GPIO 4 (RGB R)', 6:'GPIO 0 (Boot)',
+      5:'GPIO 2', 4:'GPIO 15', 3:'D1 (Flash)', 2:'D0 (Flash)', 1:'CLK (Flash)'
+    };
+    const ESP_INF_PINS = {
+      19:'3V3 (Saída 3,3V)', 18:'EN (Reset)', 17:'VP (GPIO 36)', 16:'VN (GPIO 39)',
+      15:'GPIO 34 (ADC1 SCT-013)', 14:'GPIO 35 (ADC1 LM358)', 13:'GPIO 32 (Botão SW1)',
+      12:'GPIO 33', 11:'GPIO 25 (Pulso Água)', 10:'GPIO 26 (LED2 Conexão)',
+      9:'GPIO 27 (Vibração HW-072)', 8:'GPIO 14', 7:'GPIO 12', 6:'GND',
+      5:'GPIO 13', 4:'D2 (Flash)', 3:'D3 (Flash)', 2:'CMD (Flash)', 1:'5V (Alimentação USB)'
+    };
+
+    // Converte endereço textual ("sup.f19", "inf.c13", "top.5v.1", "mid.gnd.20") em [x, y]
+    function holeXY(addr) {
+      if (!addr || addr.startsWith('mod:')) return null;
+      const parts = addr.split('.');
+      if (parts[0] === 'sup' || parts[0] === 'inf') {
+        const rowLetter = parts[1][0];
+        const col = parseInt(parts[1].slice(1), 10);
+        return [colX(col), ROW_Y[parts[0] + '_' + rowLetter]];
+      }
+      if (parts[0] === 'top' || parts[0] === 'mid' || parts[0] === 'bot') {
+        const key = parts[0] + '_' + parts[1];
+        const col = parseInt(parts[2], 10);
+        return [colX(col), ROW_Y[key]];
+      }
+      return null;
+    }
+
+    function formatHoleLabel(addr) {
+      if (!addr) return '';
+      if (addr.startsWith('mod:')) return addr.replace('mod:', 'Módulo ');
+      const p = addr.split('.');
+      if (p[0] === 'sup') return `${p[1]} Sup`;
+      if (p[0] === 'inf') return `${p[1]} Inf`;
+      if (p[0] === 'bot') return `${p[1] === '3v3' ? '3,3V' : 'GND'} trilho de baixo (col. ${p[2]})`;
+      if (p[0] === 'top') return `trilho de cima (não usar) col. ${p[2]}`;
+      if (p[0] === 'mid') return `trilho do meio (não usar) col. ${p[2]}`;
+      return addr;
+    }
+
+    // Identifica a tira elétrica (rede física da protoboard) de qualquer furo
+    function stripKeyOf(addr) {
+      if (!addr || addr.startsWith('mod:')) return addr;
+      const p = addr.split('.');
+      if (p[0] === 'top' || p[0] === 'mid' || p[0] === 'bot') return `${p[0]}.${p[1]}`;
+      const r = p[1][0];
+      const c = p[1].slice(1);
+      const half = ('abcde'.includes(r)) ? 'ae' : 'fj';
+      return `${p[0]}.${half}.${c}`;
+    }
+
+    // =========================================================================
+    // 2. CAIXINHA DE JUMPERS RÍGIDOS (MEDIDA PELO PEDRO EM 15/12/2026)
+    // =========================================================================
+    // Chave = distância entre as duas pernas, em furos (ex.: c13 até c23 = 10).
+    const KIT = {
+      3:  { nome: 'Preto pequeno',  cor: '#52525b' },
+      4:  { nome: 'Amarelo',        cor: '#eab308' },
+      5:  { nome: 'Verde curto',    cor: '#16a34a' },
+      7:  { nome: 'Preto',          cor: '#3f3f46' },
+      8:  { nome: 'Branco curto',   cor: '#f1f5f9' },
+      10: { nome: 'Laranja',        cor: '#f97316' },
+      12: { nome: 'Vermelho curto', cor: '#dc2626' },
+      21: { nome: 'Branco longo',   cor: '#e2e8f0' },
+      30: { nome: 'Verde longo',    cor: '#15803d' },
+      40: { nome: 'Azul',           cor: '#2563eb' },
+      50: { nome: 'Vermelho longo', cor: '#b91c1c' }
+    };
+
+    // =========================================================================
+    // 3. ETAPAS DO TUTORIAL GUIADO (0 A 11)
+    // =========================================================================
+    const STEPS = [
+      {
+        num: 0, short: '0. Preparar', badge: 'PREPARAÇÃO', badgeClass: 'tag-prep',
+        title: 'Etapa 0: Separar as peças e conferir a protoboard',
+        desc: 'Tudo desligado do USB. Separe os 8 jumpers rígidos da lista (4 pretos pequenos, 2 laranjas, 1 amarelo e 1 vermelho curto). Para conferir a medida, encaixe um laranja de c40 até c50: as duas pernas precisam entrar sem forçar.',
+        tip: '<b>Como ler o guia:</b> cada jumper rígido é dito pelo número de furos entre as pernas (ex.: <code>d13 → d23</code> = 10 furos = laranja). <b>Trilhos:</b> só o trilho de baixo é usado (linha azul = GND, linha vermelha = 3,3 V). Nos trilhos não existe furo nas colunas 2, 8, 14, 20, 26, 32 e 38; o guia nunca usa essas colunas. <b>Multímetro (modo bipe):</b> encoste nas duas pontas de cada linha do trilho de baixo (coluna 3 e coluna 60). Se não bipar, o trilho é dividido no meio e precisa de um jumper ligando as duas metades.'
+      },
+      {
+        num: 1, short: '1. ESP32 + Energia', badge: 'ETAPA 1 DE 11 · 4 JUMPERS RÍGIDOS', badgeClass: 'tag-rigid',
+        title: 'Etapa 1: Encaixar o ESP32 e ligar o trilho de baixo',
+        desc: 'Encaixe o ESP32 nas colunas 1 (lado do USB) a 19 (lado da antena), pinos de cima na fileira i do bloco de cima e pinos de baixo na fileira b do bloco de baixo. Depois coloque os 4 jumpers: eles levam o GND e o 3,3 V do ESP32 para o trilho de baixo e o GND para o lado de cima da coluna 19.',
+        tip: '<b>Confira antes de seguir:</b> em cima de cada pino de cima precisam sobrar pelo menos os furos <code>f</code> e <code>g</code>; embaixo de cada pino de baixo, pelo menos <code>d</code> e <code>e</code>. O guia só usa esses furos, então ele vale mesmo que o ESP32 caia uma fileira acima ou abaixo. <b>5 V:</b> não vai para trilho nenhum; o LCD e o sensor de água ligam direto em <code>d1</code> e <code>e1</code> (Etapas 6 e 10).'
+      },
+      {
+        num: 2, short: '2. LED2 Conexão', badge: 'ETAPA 2 DE 11 · SEM JUMPER', badgeClass: 'tag-rigid',
+        title: 'Etapa 2: LED vermelho de conexão (LED2)',
+        desc: 'O resistor de 220 Ω atravessa o canal do meio na coluna 10 (e10 até f10). O LED fica na mesma coluna: perna comprida em j10 e perna curta direto na linha azul do trilho de baixo.',
+        tip: '<b>Polaridade:</b> perna comprida (+) em <code>j10</code>, perna curta (−, lado chanfrado do LED) no trilho azul. Se ficar ao contrário o LED só não acende; nada queima.'
+      },
+      {
+        num: 3, short: '3. Botão SW1', badge: 'ETAPA 3 DE 11 · 2 JUMPERS RÍGIDOS', badgeClass: 'tag-rigid',
+        title: 'Etapa 3: Botão de troca de tela (SW1) com filtro',
+        desc: 'O botão fica sobre o canal do meio nas colunas 23 e 25. Um laranja deitado na fileira d leva o GPIO 32 (coluna 13) até o botão. O resistor de 10 kΩ vai da coluna 23 até a linha vermelha; o capacitor de 2,2 µF liga a coluna 23 à coluna 25; um preto pequeno liga a coluna 25 à linha azul.',
+        tip: '<b>Capacitor:</b> a faixa clara (−) vai em <code>h25</code>. <b>Botão:</b> as pernas que atravessam o canal já são ligadas por dentro; o clique liga a coluna 23 à coluna 25. Se o botão não encaixar, gire 90° e tente de novo.'
+      },
+      {
+        num: 4, short: '4. LED1 RGB', badge: 'ETAPA 4 DE 11 · 1 JUMPER RÍGIDO', badgeClass: 'tag-rigid',
+        title: 'Etapa 4: LED RGB de status (LED1)',
+        desc: 'Os 3 resistores de 220 Ω atravessam o canal do bloco de cima, saindo dos pinos 4, 16 e 17 (colunas 7, 8 e 9). O LED RGB fica na fileira b, colunas 6 a 9. Um vermelho curto deitado na fileira d leva o GND da coluna 19 até a perna comprida do LED.',
+        tip: '<b>Pernas do LED RGB:</b> a mais comprida (GND) vai em <code>b7</code>; a perna sozinha ao lado dela (vermelho) vai em <code>b6</code>, do lado do USB; as outras duas ficam em <code>b8</code> (verde) e <code>b9</code> (azul). O resistor do vermelho vai na diagonal, de <code>f7</code> até <code>e6</code>.'
+      },
+      {
+        num: 5, short: '5. S2 Corrente', badge: 'ETAPA 5 DE 11 · SEM JUMPER', badgeClass: 'tag-rigid',
+        title: 'Etapa 5: Sensor de corrente SCT-013 (S2)',
+        desc: 'O resistor de 220 Ω atravessa o canal na coluna 15 (GPIO 34). A coluna 26 vira o ponto de 1,65 V: um 10 kΩ até a linha vermelha, um 10 kΩ em pé até a coluna 25 (GND) e o capacitor de 10 µF entre as colunas 26 e 25. Os dois fios do plugue P2 entram em h15 (sinal) e f26 (comum).',
+        tip: '<b>Capacitor de 10 µF:</b> faixa clara (−) em <code>i25</code>. <b>Resistor em pé:</b> o 10 kΩ de <code>g26</code> até <code>g25</code> fica de pé, com uma perna dobrada por cima do corpo. Nunca ligue a garra do SCT em fio com tensão enquanto mexe na protoboard.'
+      },
+      {
+        num: 6, short: '6. S3 Água', badge: 'ETAPA 6 DE 11 · 1 JUMPER + 3 CABOS', badgeClass: 'tag-rigid',
+        title: 'Etapa 6: Sensor de água YF-S201 (S3) com divisor 5 V → 3,3 V',
+        desc: 'Um preto pequeno leva o GPIO 25 (coluna 11) para o outro lado do canal. Três resistores de 10 kΩ deitados baixam o pulso de 5 V do sensor: um de g11 até g7, um de h11 até h8 e um de j8 até a linha azul. O fio de sinal do sensor entra em j7.',
+        tip: '<b>Nunca ligue o fio de sinal direto no ESP32:</b> ele sai com 5 V e precisa entrar em <code>j7</code>, antes do resistor. O vermelho do sensor vai em <code>e1</code> (5 V) e o GND (preto no sensor) na linha azul. Se o sensor tiver extensão, siga a cor até o fio original antes de encaixar.'
+      },
+      {
+        num: 7, short: '7. S5 Tensão', badge: 'ETAPA 7 DE 11 · 3 CABOS M-F', badgeClass: 'tag-mf',
+        title: 'Etapa 7: Módulo de tensão AC ZMPT101B (S5)',
+        desc: 'Toda a parte rígida está pronta. Agora os cabos macho-fêmea: VCC na linha vermelha, GND na linha azul (coluna 30) e OUT em e14 (GPIO 35). Leia o nome impresso ao lado de cada pino do módulo antes de encaixar.',
+        tip: '<b>Segurança:</b> alimente em 3,3 V, nunca em 5 V, e mexa nos bornes de entrada AC sempre com o cabo fora da tomada.'
+      },
+      {
+        num: 8, short: '8. S1 Temperatura', badge: 'ETAPA 8 DE 11 · 4 CABOS M-F', badgeClass: 'tag-mf',
+        title: 'Etapa 8: Sensor de temperatura BMP280 (S1)',
+        desc: 'VCC na linha vermelha e GND na linha azul (coluna 33). SDA em f14 (GPIO 21) e SCL em f17 (GPIO 22). Os pinos CSB e SDO ficam sem fio.',
+        tip: '<b>Só 3,3 V:</b> nunca ligue esse módulo em 5 V. Deixe a plaquinha longe do ESP32 para o calor dele não mudar a temperatura medida.'
+      },
+      {
+        num: 9, short: '9. S4 Vibração', badge: 'ETAPA 9 DE 11 · 3 CABOS M-F', badgeClass: 'tag-mf',
+        title: 'Etapa 9: Sensor de vibração HW-072 (S4)',
+        desc: 'O módulo tem 3 pinos com nome impresso: VCC na linha vermelha, o pino com o símbolo de terra (⏚) na linha azul (coluna 36) e DO em e9 (GPIO 27).',
+        tip: '<b>Ajuste:</b> o parafuso azul muda a sensibilidade. Gire até o LED do módulo apagar com a mesa parada e piscar quando você bate de leve nela.'
+      },
+      {
+        num: 10, short: '10. LCD + conversor', badge: 'ETAPA 10 DE 11 · LCD + CONVERSOR DE NÍVEL', badgeClass: 'tag-mf',
+        title: 'Etapa 10: Visor LCD 16x2 com módulo I²C e conversor de nível',
+        desc: 'O LCD funciona em 5 V e os pinos do ESP32 aguentam no máximo 3,6 V (RNF21), então SDA e SCL passam pelo conversor de nível, como na Etapa 7 do Manual. Conversor: lado HV no 5 V (c1) e no GND, lado LV na linha vermelha (3,3 V) e na linha azul. LCD: VCC em d1 (5 V), GND em a19, SDA no HV1 e SCL no HV2 do conversor. Do lado LV, LV1 vai em g14 (GPIO 21) e LV2 em g17 (GPIO 22), logo abaixo dos fios do BMP280.',
+        tip: '<b>Confira as letras impressas no conversor:</b> trocar HV com LV coloca 5 V no ESP32. Com o USB ligado, g14 e g17 precisam marcar no máximo 3,6 V. <b>Tela acesa e sem letras?</b> Gire o parafuso azul de trás do módulo (contraste).'
+      },
+      {
+        num: 11, short: '11. MicroSD + Conferência', badge: 'ETAPA 11 DE 11 · 6 CABOS M-F', badgeClass: 'tag-mf',
+        title: 'Etapa 11: Leitor MicroSD, etiquetas e conferência final',
+        desc: 'O leitor MicroSD tem 6 pinos com o nome impresso do lado. Ligue um cabo por pino, conferindo o nome: (1) 3V3 na linha vermelha, coluna 39 (energia); (2) GND em f13 do bloco de cima (terra); (3) CS em f10, GPIO 5 (avisa o cartão que o ESP32 vai falar com ele); (4) SCK em f11, GPIO 18 (o relógio que marca o ritmo dos dados); (5) MISO em f12, GPIO 19 (dados que saem do cartão para o ESP32); (6) MOSI em f18, GPIO 23 (dados que saem do ESP32 para o cartão). Depois cole as etiquetas S1 a S5, SW1, LED1, LED2 e Grupo 05 e faça a conferência com o multímetro antes de ligar o USB.',
+        tip: '<b>Não confunda MISO com MOSI:</b> se os dois forem trocados, o cartão não é encontrado, mas nada queima; é só destrocar. Se o seu módulo tiver um pino VCC em vez de 3V3, ligue nele do mesmo jeito, na linha vermelha (3,3 V). O cartão precisa estar formatado em FAT32. <b>Conferência final:</b> (1) USB desligado, multímetro em resistência entre a linha vermelha e a linha azul: precisa dar mais de 1 kΩ (se bipar, há um curto; não ligue). (2) Ligue o USB e meça: linha vermelha ≈ 3,3 V, furo <code>d1</code> ≈ 5 V e furos <code>g14</code> e <code>g17</code> no máximo 3,6 V. (3) Abra o Monitor Serial e confira as leituras nas telas do LCD apertando o botão.'
+      }
+    ];
+
+    // =========================================================================
+    // 4. LISTA DE PEÇAS E FIOS (CADA UM COM OS NÓS ELÉTRICOS ESPERADOS)
+    // =========================================================================
+    function rigid(id, step, from, to, span, net, note) {
+      const [x1, y1] = holeXY(from), [x2, y2] = holeXY(to);
+      return {
+        id, step, kind: 'rigid', from, to, span, nets: net, note,
+        title: `${id} · ${KIT[span].nome} (${span} furos)`, color: KIT[span].cor,
+        badgePos: [(x1 + x2) / 2 + (x1 === x2 ? 26 : 0), (y1 + y2) / 2 + (y1 === y2 ? -14 : 0)],
+        badgeText: `${id}: ${span}`
+      };
+    }
+    function comp(id, step, compType, from, to, nets, title, note, extra = {}) {
+      const colors = { res220: '#ef4444', res10k: '#f59e0b', cap10u: '#22d3ee', cap2u2: '#38bdf8', led2: '#ef4444', rgb: '#22c55e', button: '#6366f1' };
+      return { id, step, kind: 'comp', compType, from, to, nets, title, note, color: colors[compType], ...extra };
+    }
+    // Ponto de saída de cada pino nos cartões dos módulos (desenho apenas).
+    const MOD_PORT = {
+      agua: { y: 148, x: { SIG: 330, VCC: 360, GND: 390 } },
+      lcd:  { y: 148, x: { VCC: 1070, GND: 1093, SDA: 1116, SCL: 1139 } },
+      bmp:  { y: 148, x: { VCC: 1222, GND: 1255, SCL: 1288, SDA: 1321 } },
+      vib:  { y: 148, x: { DO: 1388, GND: 1426, VCC: 1464 } },
+      sct:  { y: 885, x: { SIG: 104, COM: 126 } },
+      zmpt: { y: 885, x: { VCC: 600, GND: 640, OUT: 680 } },
+      sd:   { y: 885, x: { '3V3': 1230, GND: 1262, CS: 1294, SCK: 1326, MISO: 1358, MOSI: 1390 } }
+    };
+    function mf(mod, pin, step, to, net, color, note) {
+      return {
+        curveFrom: [MOD_PORT[mod].x[pin], MOD_PORT[mod].y, 0],
+        id: `${mod.toUpperCase()}-${pin}`, step, kind: 'mf', mod, pin,
+        from: `mod:${mod}.${pin.toLowerCase()}`, to, nets: net, color,
+        title: `Cabo M-F · ${pin} → ${formatHoleLabel(to)}`, note
+      };
+    }
+
+    const ITEMS = [
+      // Etapa 1: energia
+      rigid('J01', 1, 'sup.f19', 'sup.e19', 3, 'GND', 'Leva o GND do pino de cima (coluna 19) para o outro lado do canal: a coluna 19, de a até e, vira GND.'),
+      rigid('J03', 1, 'inf.e19', 'inf.f19', 3, '3V3', 'Leva o 3,3 V do pino 3V3 (coluna 19 de baixo) para o outro lado do canal.'),
+      rigid('J04', 1, 'inf.j19', 'bot.3v3.19', 4, '3V3', 'Liga a coluna 19 (já com 3,3 V) na linha vermelha do trilho de baixo.'),
+      rigid('J05', 1, 'inf.e6', 'bot.gnd.6', 10, 'GND', 'Liga o GND do pino de baixo (coluna 6) na linha azul do trilho de baixo, passando reto por cima de f6 a j6.'),
+
+      // Etapa 2: LED2
+      comp('R11', 2, 'res220', 'inf.e10', 'inf.f10', ['GPIO26', 'LED2_A'], 'Resistor R11 · 220 Ω (vermelho-vermelho-marrom)', 'Atravessa o canal na coluna 10, saindo do GPIO 26.'),
+      comp('LED2', 2, 'led2', 'inf.j10', 'bot.gnd.10', ['LED2_A', 'GND'], 'LED2 · vermelho 5 mm', 'Perna comprida (+) em j10, perna curta (−) na linha azul.'),
+
+      // Etapa 3: botão SW1
+      rigid('J06', 3, 'inf.d13', 'inf.d23', 10, 'GPIO32', 'Leva o GPIO 32 (coluna 13) até a coluna 23, onde fica o botão. Fica deitado na fileira d.'),
+      comp('SW1', 3, 'button', 'inf.e25', 'inf.e23', ['GND', 'GND', 'GPIO32', 'GPIO32'], 'Botão SW1 · tátil 6x6 mm', 'Sobre o canal: pernas em e25/f25 e e23/f23.',
+        { holes: ['inf.e25', 'inf.f25', 'inf.e23', 'inf.f23'], pairs: [['inf.e25', 'inf.f25'], ['inf.e23', 'inf.f23']] }),
+      comp('R10', 3, 'res10k', 'inf.j23', 'bot.3v3.23', ['GPIO32', '3V3'], 'Resistor R10 · 10 kΩ (marrom-preto-laranja)', 'Mantém o GPIO 32 em 3,3 V com o botão solto.'),
+      comp('C2', 3, 'cap2u2', 'inf.h23', 'inf.h25', ['GPIO32', 'GND'], 'Capacitor C2 · 2,2 µF', 'Perna (+) em h23, faixa clara (−) em h25. Filtra o tremido do botão.'),
+      rigid('J07', 3, 'inf.j25', 'bot.gnd.25', 3, 'GND', 'Liga a coluna 25 (lado do botão que vai ao GND) na linha azul.'),
+
+      // Etapa 4: LED1 RGB
+      comp('R7', 4, 'res220', 'sup.f7', 'sup.e6', ['GPIO4', 'RGB_R'], 'Resistor R7 · 220 Ω (vermelho do RGB)', 'Na diagonal: do GPIO 4 (f7) até e6.'),
+      comp('R8', 4, 'res220', 'sup.f8', 'sup.e8', ['GPIO16', 'RGB_G'], 'Resistor R8 · 220 Ω (verde do RGB)', 'Atravessa o canal na coluna 8 (GPIO 16).'),
+      comp('R9', 4, 'res220', 'sup.f9', 'sup.e9', ['GPIO17', 'RGB_B'], 'Resistor R9 · 220 Ω (azul do RGB)', 'Atravessa o canal na coluna 9 (GPIO 17).'),
+      comp('LED1', 4, 'rgb', 'sup.b6', 'sup.b9', ['RGB_R', 'GND', 'RGB_G', 'RGB_B'], 'LED1 · RGB 5 mm (cátodo comum)', 'b6 = vermelho · b7 = perna comprida (GND) · b8 = verde · b9 = azul.',
+        { holes: ['sup.b6', 'sup.b7', 'sup.b8', 'sup.b9'] }),
+      rigid('J02', 4, 'sup.d19', 'sup.d7', 12, 'GND', 'Leva o GND da coluna 19 até a coluna 7 (perna comprida do LED RGB). Fica deitado na fileira d.'),
+
+      // Etapa 5: S2 corrente SCT-013
+      comp('R6', 5, 'res220', 'inf.e15', 'inf.f15', ['GPIO34', 'SCT_SIG'], 'Resistor R6 · 220 Ω (proteção do GPIO 34)', 'Atravessa o canal na coluna 15.'),
+      comp('R4', 5, 'res10k', 'inf.j26', 'bot.3v3.27', ['SCT_BIAS', '3V3'], 'Resistor R4 · 10 kΩ (1,65 V para o 3,3 V)', 'De j26 até a linha vermelha, levemente na diagonal (coluna 27).'),
+      comp('R5', 5, 'res10k', 'inf.g26', 'inf.g25', ['SCT_BIAS', 'GND'], 'Resistor R5 · 10 kΩ em pé (1,65 V para o GND)', 'Em pé, de g26 até g25.'),
+      comp('C1', 5, 'cap10u', 'inf.i26', 'inf.i25', ['SCT_BIAS', 'GND'], 'Capacitor C1 · 10 µF', 'Perna (+) em i26, faixa clara (−) em i25.'),
+      mf('sct', 'SIG', 5, 'inf.h15', 'SCT_SIG', '#2563eb', 'Fio de sinal do plugue P2: entra antes do resistor R6.'),
+      mf('sct', 'COM', 5, 'inf.f26', 'SCT_BIAS', '#16a34a', 'Fio comum do plugue P2: entra no ponto de 1,65 V.'),
+
+      // Etapa 6: S3 água YF-S201
+      rigid('J08', 6, 'inf.e11', 'inf.f11', 3, 'GPIO25', 'Leva o GPIO 25 para o outro lado do canal, onde fica o divisor do sensor de água.'),
+      comp('R1', 6, 'res10k', 'inf.g11', 'inf.g7', ['GPIO25', 'AGUA_5V'], 'Resistor R1 · 10 kΩ (entrada de 5 V)', 'Deitado na fileira g, de g11 até g7.'),
+      comp('R2', 6, 'res10k', 'inf.h11', 'inf.h8', ['GPIO25', 'AGUA_MEIO'], 'Resistor R2 · 10 kΩ', 'Deitado na fileira h, de h11 até h8.'),
+      comp('R3', 6, 'res10k', 'inf.j8', 'bot.gnd.9', ['AGUA_MEIO', 'GND'], 'Resistor R3 · 10 kΩ', 'De j8 até a linha azul (coluna 9).'),
+      mf('agua', 'SIG', 6, 'inf.j7', 'AGUA_5V', '#eab308', 'Fio amarelo do sensor (pulso de 5 V): nunca direto no ESP32.'),
+      mf('agua', 'VCC', 6, 'inf.e1', '5V', '#ef4444', 'Fio vermelho do sensor no 5 V do ESP32.'),
+      mf('agua', 'GND', 6, 'bot.gnd.4', 'GND', '#1e293b', 'Fio de GND do sensor (preto no sensor; confira a cor na extensão) na linha azul.'),
+
+      // Etapa 7: S5 tensão ZMPT101B
+      mf('zmpt', 'VCC', 7, 'bot.3v3.30', '3V3', '#f97316', 'Alimentação em 3,3 V.'),
+      mf('zmpt', 'GND', 7, 'bot.gnd.30', 'GND', '#1e293b', 'Terra do módulo.'),
+      mf('zmpt', 'OUT', 7, 'inf.e14', 'GPIO35', '#ec4899', 'Saída do módulo no GPIO 35.'),
+
+      // Etapa 8: S1 temperatura BMP280
+      mf('bmp', 'VCC', 8, 'bot.3v3.33', '3V3', '#f97316', 'Só 3,3 V.'),
+      mf('bmp', 'GND', 8, 'bot.gnd.33', 'GND', '#1e293b', 'Terra do sensor.'),
+      mf('bmp', 'SDA', 8, 'sup.f14', 'GPIO21', '#22c55e', 'Dados I²C (GPIO 21), dividido com o LCD.'),
+      mf('bmp', 'SCL', 8, 'sup.f17', 'GPIO22', '#06b6d4', 'Clock I²C (GPIO 22), dividido com o LCD.'),
+
+      // Etapa 9: S4 vibração HW-072
+      mf('vib', 'VCC', 9, 'bot.3v3.36', '3V3', '#f97316', 'Alimentação em 3,3 V.'),
+      mf('vib', 'GND', 9, 'bot.gnd.36', 'GND', '#1e293b', 'Pino com o símbolo de terra.'),
+      mf('vib', 'DO', 9, 'inf.e9', 'GPIO27', '#a3e635', 'Saída digital no GPIO 27.'),
+
+      // Etapa 10: LCD 16x2 I²C
+      mf('lcd', 'VCC', 10, 'inf.d1', '5V', '#ef4444', '5 V direto do pino 5V do ESP32.'),
+      mf('lcd', 'GND', 10, 'sup.a19', 'GND', '#1e293b', 'GND do lado de cima (coluna 19).'),
+      mf('lcd', 'SDA', 10, 'sup.g14', 'GPIO21', '#10b981', 'Passa pelo conversor: SDA do LCD no HV1, e o cabo deste furo sai do LV1.'),
+      mf('lcd', 'SCL', 10, 'sup.g17', 'GPIO22', '#f59e0b', 'Passa pelo conversor: SCL do LCD no HV2, e o cabo deste furo sai do LV2.'),
+
+      // Etapa 11: MicroSD
+      mf('sd', '3V3', 11, 'bot.3v3.39', '3V3', '#f97316', 'Alimentação em 3,3 V.'),
+      mf('sd', 'GND', 11, 'sup.f13', 'GND', '#1e293b', 'Segundo pino GND de cima do ESP32.'),
+      mf('sd', 'CS', 11, 'sup.f10', 'GPIO5', '#b45309', 'Chip Select no GPIO 5.'),
+      mf('sd', 'SCK', 11, 'sup.f11', 'GPIO18', '#0284c7', 'Clock no GPIO 18.'),
+      mf('sd', 'MISO', 11, 'sup.f12', 'GPIO19', '#e2e8f0', 'Dados que saem do cartão (GPIO 19).'),
+      mf('sd', 'MOSI', 11, 'sup.f18', 'GPIO23', '#eab308', 'Dados que entram no cartão (GPIO 23).')
+    ];
+
+    // =========================================================================
+    // 3B. AUTOTESTE FÍSICO E ELÉTRICO DA MONTAGEM
+    // =========================================================================
+    // Tamanhos da caixinha do Pedro: distância entre as duas pernas, em furos.
+    const KIT_SPANS = [3, 4, 5, 7, 8, 10, 12, 21, 30, 40, 50];
+    // Altura real de cada fileira, em furos (canal do meio = 3 furos; trilho = 3 furos da fileira mais próxima).
+    const PHYS_Y = {
+      'top.gnd': 0, 'top.5v': 1, 'mid.gnd': 18, 'mid.3v3': 19, 'bot.gnd': 36, 'bot.3v3': 37,
+      'sup.a': 4, 'sup.b': 5, 'sup.c': 6, 'sup.d': 7, 'sup.e': 8,
+      'sup.f': 11, 'sup.g': 12, 'sup.h': 13, 'sup.i': 14, 'sup.j': 15,
+      'inf.a': 22, 'inf.b': 23, 'inf.c': 24, 'inf.d': 25, 'inf.e': 26,
+      'inf.f': 29, 'inf.g': 30, 'inf.h': 31, 'inf.i': 32, 'inf.j': 33
+    };
+    // Pinos do ESP32 que dão nome aos nós elétricos.
+    const NET_ANCHORS = {
+      'GND': ['sup.i19', 'sup.i13', 'inf.b6'], '3V3': ['inf.b19'], '5V': ['inf.b1'],
+      'GPIO4': ['sup.i7'], 'GPIO16': ['sup.i8'], 'GPIO17': ['sup.i9'], 'GPIO5': ['sup.i10'],
+      'GPIO18': ['sup.i11'], 'GPIO19': ['sup.i12'], 'GPIO21': ['sup.i14'], 'GPIO22': ['sup.i17'],
+      'GPIO23': ['sup.i18'], 'GPIO34': ['inf.b15'], 'GPIO35': ['inf.b14'], 'GPIO32': ['inf.b13'],
+      'GPIO25': ['inf.b11'], 'GPIO26': ['inf.b10'], 'GPIO27': ['inf.b9']
+    };
+
+    function parseHole(addr) {
+      const p = addr.split('.');
+      if (p[0] === 'sup' || p[0] === 'inf') return { line: `${p[0]}.${p[1][0]}`, col: parseInt(p[1].slice(1), 10), rail: false };
+      return { line: `${p[0]}.${p[1]}`, col: parseInt(p[2], 10), rail: true };
+    }
+    function holeExists(addr) {
+      const h = parseHole(addr);
+      if (!(h.line in PHYS_Y) || !(h.col >= 1 && h.col <= 60)) return false;
+      if (!h.rail) return true;
+      // Nos trilhos os furos vêm em grupos de 5: não há furo nas colunas 2, 8, 14, 20, 26, 32, 38, 44, 50 e 56.
+      if (h.col < 3 || h.col % 6 === 2) return false;
+      // O trilho do meio fica embaixo do ESP32 até a coluna 20.
+      return !(h.line.startsWith('mid.') && h.col <= 20);
+    }
+    function holeAt(line, col) {
+      const [blk, row] = line.split('.');
+      return (blk === 'sup' || blk === 'inf') ? `${blk}.${row}${col}` : `${blk}.${row}.${col}`;
+    }
+    // Furos atravessados pelo corpo de uma peça reta deitada (sem contar as pontas).
+    function holesUnder(from, to) {
+      const a = parseHole(from), b = parseHole(to);
+      const out = [];
+      if (a.line === b.line) {
+        for (let c = Math.min(a.col, b.col) + 1; c < Math.max(a.col, b.col); c++) out.push(holeAt(a.line, c));
+      } else if (a.col === b.col) {
+        const ya = PHYS_Y[a.line], yb = PHYS_Y[b.line];
+        for (const [line, y] of Object.entries(PHYS_Y)) {
+          if (y > Math.min(ya, yb) && y < Math.max(ya, yb)) out.push(holeAt(line, a.col));
+        }
+      }
+      return out.filter(holeExists);
+    }
+    function spanOf(from, to) {
+      const a = parseHole(from), b = parseHole(to);
+      if (a.line === b.line) return Math.abs(a.col - b.col);
+      if (a.col === b.col) return Math.abs(PHYS_Y[a.line] - PHYS_Y[b.line]);
+      return null;
+    }
+
+    function auditarMontagem(items) {
+      const errors = [];
+      const used = new Map();
+      const occupy = (h, who) => {
+        if (used.has(h)) errors.push(`Furo ${h} usado duas vezes (${used.get(h)} e ${who})`);
+        else used.set(h, who);
+      };
+      for (let c = 1; c <= 19; c++) {
+        occupy(`sup.i${c}`, 'pino do ESP32');
+        occupy(`inf.b${c}`, 'pino do ESP32');
+        for (const h of [`sup.h${c}`, `sup.j${c}`, `inf.a${c}`, `inf.c${c}`]) occupy(h, 'área do ESP32');
+      }
+      const holesOf = (it) => (it.holes || [it.from, it.to]).filter(h => h && !h.startsWith('mod:'));
+      for (const it of items) {
+        for (const h of holesOf(it)) {
+          if (!holeExists(h)) errors.push(`${it.id}: o furo ${h} não existe na protoboard`);
+          occupy(h, it.id);
+        }
+      }
+      for (const it of items) {
+        if (it.holes || !it.from || !it.to || it.from.startsWith('mod:') || it.to.startsWith('mod:')) continue;
+        const span = spanOf(it.from, it.to);
+        if (it.kind === 'rigid') {
+          if (span === null) errors.push(`${it.id}: jumper rígido torto (precisa ficar reto)`);
+          else if (!KIT_SPANS.includes(span)) errors.push(`${it.id}: precisa de ${span} furos e a caixinha não tem esse tamanho`);
+          else if (it.span !== span) errors.push(`${it.id}: o texto diz ${it.span} furos mas a distância real é ${span}`);
+        }
+        if (span !== null) {
+          for (const h of holesUnder(it.from, it.to)) {
+            if (used.has(h)) errors.push(`${it.id}: passa por cima de ${h} (${used.get(h)})`);
+          }
+        }
+      }
+      return errors.concat(auditarRede(items));
+    }
+
+    // Confere se cada ponta cai no nó elétrico certo (sem fio solto e sem curto).
+    function auditarRede(items) {
+      const parent = new Map();
+      const find = (k) => { if (!parent.has(k)) parent.set(k, k); let r = k; while (parent.get(r) !== r) r = parent.get(r); parent.set(k, r); return r; };
+      const join = (a, b) => parent.set(find(a), find(b));
+      const nodeOf = (addr) => {
+        if (addr.startsWith('mod:')) return addr;
+        const p = addr.split('.');
+        if (p[0] === 'sup' || p[0] === 'inf') return `${p[0]}.${'abcde'.includes(p[1][0]) ? 'ae' : 'fj'}.${p[1].slice(1)}`;
+        return `${p[0]}.${p[1]}`; // trilho contínuo de ponta a ponta
+      };
+      for (const h of NET_ANCHORS.GND) join(nodeOf(h), nodeOf(NET_ANCHORS.GND[0])); // GNDs ligados dentro do ESP32
+      for (const it of items) {
+        if (it.kind === 'rigid' || it.kind === 'mf') join(nodeOf(it.from), nodeOf(it.to));
+        for (const [a, b] of (it.pairs || [])) join(nodeOf(a), nodeOf(b));
+      }
+      const errors = [];
+      const nameRoot = new Map();
+      const claim = (name, addr, who) => {
+        const r = find(nodeOf(addr));
+        if (!nameRoot.has(name)) nameRoot.set(name, r);
+        else if (nameRoot.get(name) !== r) errors.push(`${who}: ${addr} deveria estar no nó ${name} e está solto ou em outro nó`);
+      };
+      for (const [name, list] of Object.entries(NET_ANCHORS)) list.forEach(h => claim(name, h, 'ESP32'));
+      for (const it of items) {
+        if (!it.nets) { errors.push(`${it.id}: falta dizer em quais nós elétricos ele liga`); continue; }
+        const ends = it.holes || [it.from, it.to];
+        const names = Array.isArray(it.nets) ? it.nets : ends.map(() => it.nets);
+        ends.forEach((h, i) => { if (!h.startsWith('mod:')) claim(names[i], h, it.id); });
+      }
+      const byRoot = new Map();
+      for (const [name, r] of nameRoot) {
+        if (byRoot.has(r)) errors.push(`Curto: os nós ${byRoot.get(r)} e ${name} estão ligados`);
+        else byRoot.set(r, name);
+      }
+      return errors;
+    }
+
+    // =========================================================================
+    // 4. ESTADO DA APLICAÇÃO E PERSISTÊNCIA (LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = 'g05_protoboard_tutorial_v2';
+    let state = {
+      currentStep: 1,
+      buildMode: 'cumulative', // 'cumulative' | 'isolated' | 'all'
+      quickKind: null,         // null | 'rigid' | 'mf'
+      hoverItemId: null,
+      hoverHole: null,
+      opts: { badges: true, trails: false, ghost: false },
+      checked: {}
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved && typeof saved === 'object') {
+        if (typeof saved.currentStep === 'number') state.currentStep = saved.currentStep;
+        if (saved.checked && typeof saved.checked === 'object') state.checked = saved.checked;
+      }
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          currentStep: state.currentStep,
+          checked: state.checked
+        }));
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 5. DESENHO ESTÁTICO DA BASE DA PROTOBOARD, MÓDULOS E ESP32
+    // =========================================================================
+    function renderStaticBoard() {
+      // A) Módulos Externos (Topo e Base)
+      const modLayer = document.getElementById('modules-layer');
+      modLayer.innerHTML = `
+        <g id="mod-card-water" data-step="6">
+          <rect x="75" y="12" width="350" height="136" rx="13" fill="#12232e" stroke="#22d3ee" stroke-width="2"/>
+          <circle cx="126" cy="80" r="34" fill="#0b1721" stroke="#22d3ee" stroke-width="2.5"/>
+          <text x="126" y="77" text-anchor="middle" fill="#fde047" font-size="11" font-weight="bold" font-family="monospace">S3</text>
+          <text x="126" y="92" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="bold" font-family="monospace">YF-S201</text>
+          <text x="174" y="36" fill="#22d3ee" font-size="12.5" font-weight="bold">💧 [S3] Água YF-S201 (Etapa 6)</text>
+          <text x="174" y="56" fill="#fca5a5" font-size="11">• Vermelho → e1 (5 V)</text>
+          <text x="174" y="74" fill="#93c5fd" font-size="11">• GND (preto) → trilho azul (coluna 4)</text>
+          <text x="174" y="92" fill="#fde047" font-size="11">• Amarelo → j7 (divisor 3x 10 kΩ)</text>
+          <text x="174" y="112" fill="#86efac" font-size="11" font-weight="bold">• J08 preto 3 furos: e11 → f11 (P25)</text>
+          <text x="174" y="132" fill="#94a3b8" font-size="10">Etiqueta física: S3</text>
+        </g>
+
+        <g id="mod-card-rgb" data-step="4">
+          <rect x="438" y="12" width="382" height="136" rx="13" fill="#152824" stroke="#22c55e" stroke-width="2"/>
+          <circle cx="484" cy="80" r="27" fill="#16a34a" stroke="#86efac" stroke-width="3"/>
+          <text x="484" y="77" text-anchor="middle" fill="#052e16" font-size="10.5" font-weight="bold">LED1</text>
+          <text x="484" y="91" text-anchor="middle" fill="#052e16" font-size="11.5" font-weight="bold">RGB</text>
+          <text x="522" y="36" fill="#4ade80" font-size="12.5" font-weight="bold">🚥 [LED1] RGB 5 mm (Etapa 4 · colunas 6 a 9)</text>
+          <text x="522" y="56" fill="#fca5a5" font-size="11">• b6 vermelho ← R7 220 Ω ← f7 (P4)</text>
+          <text x="522" y="74" fill="#93c5fd" font-size="11">• b7 perna comprida → J02 (12 furos) → GND</text>
+          <text x="522" y="92" fill="#86efac" font-size="11">• b8 verde ← R8 220 Ω ← f8 (P16)</text>
+          <text x="522" y="110" fill="#7dd3fc" font-size="11">• b9 azul ← R9 220 Ω ← f9 (P17)</text>
+          <text x="522" y="132" fill="#94a3b8" font-size="10">Etiqueta física: LED1</text>
+        </g>
+
+        <g id="mod-card-lcd" data-step="10">
+          <rect x="832" y="12" width="352" height="136" rx="13" fill="#102924" stroke="#10b981" stroke-width="2"/>
+          <text x="848" y="36" fill="#34d399" font-size="12.5" font-weight="bold">📟 LCD 16x2 I²C 0x27 (Etapa 10 · 4x M-F)</text>
+          <text x="848" y="58" fill="#fca5a5" font-size="11">• VCC (M-F) → d1 (5 V)</text>
+          <text x="848" y="76" fill="#93c5fd" font-size="11">• GND (M-F) → a19 (GND)</text>
+          <text x="848" y="94" fill="#6ee7b7" font-size="11">• SDA (M-F) → g14 (GPIO 21)</text>
+          <text x="848" y="112" fill="#fcd34d" font-size="11">• SCL (M-F) → g17 (GPIO 22)</text>
+          <rect x="1056" y="42" width="116" height="86" rx="7" fill="#06392c" stroke="#10b981" stroke-width="1.8"/>
+          <text x="1114" y="74" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold" font-family="monospace">Ener:NORMAL</text>
+          <text x="1114" y="94" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="bold" font-family="monospace">220V  319W</text>
+        </g>
+
+        <g id="mod-card-temp" data-step="8">
+          <rect x="1196" y="12" width="154" height="136" rx="13" fill="#2a1a10" stroke="#f97316" stroke-width="2"/>
+          <text x="1208" y="34" fill="#fdba74" font-size="12" font-weight="bold">🌡️ [S1] BMP280</text>
+          <text x="1208" y="53" fill="#fb923c" font-size="10.5">VCC → 3,3 V (col. 33)</text>
+          <text x="1208" y="69" fill="#93c5fd" font-size="10.5">GND → GND (col. 33)</text>
+          <text x="1208" y="85" fill="#86efac" font-size="10.5">SDA → f14 (P21)</text>
+          <text x="1208" y="101" fill="#67e8f9" font-size="10.5">SCL → f17 (P22)</text>
+          <text x="1208" y="120" fill="#fde047" font-size="9.5" font-weight="bold">Etapa 8 · 4x M-F (3,3 V)</text>
+          <text x="1222" y="142" text-anchor="middle" fill="#fdba74" font-size="8.5" font-family="monospace">VCC</text>
+          <text x="1255" y="142" text-anchor="middle" fill="#fdba74" font-size="8.5" font-family="monospace">GND</text>
+          <text x="1288" y="142" text-anchor="middle" fill="#fdba74" font-size="8.5" font-family="monospace">SCL</text>
+          <text x="1321" y="142" text-anchor="middle" fill="#fdba74" font-size="8.5" font-family="monospace">SDA</text>
+        </g>
+
+        <g id="mod-card-vib" data-step="9">
+          <rect x="1360" y="12" width="148" height="136" rx="13" fill="#1c2a10" stroke="#84cc16" stroke-width="2"/>
+          <text x="1372" y="34" fill="#bef264" font-size="12" font-weight="bold">📳 [S4] HW-072</text>
+          <text x="1372" y="53" fill="#fb923c" font-size="10.5">VCC → 3,3 V (col. 36)</text>
+          <text x="1372" y="69" fill="#93c5fd" font-size="10.5">⏚ → GND (col. 36)</text>
+          <text x="1372" y="85" fill="#d9f99d" font-size="10.5">DO → e9 (P27)</text>
+          <text x="1372" y="120" fill="#fde047" font-size="9.5" font-weight="bold">Etapa 9 · 3x M-F (3,3 V)</text>
+          <text x="1388" y="142" text-anchor="middle" fill="#d9f99d" font-size="8.5" font-family="monospace">DO</text>
+          <text x="1426" y="142" text-anchor="middle" fill="#d9f99d" font-size="8.5" font-family="monospace">GND</text>
+          <text x="1464" y="142" text-anchor="middle" fill="#d9f99d" font-size="8.5" font-family="monospace">VCC</text>
+        </g>
+
+        <!-- Cards Inferiores -->
+        <g id="mod-card-energy" data-step="5">
+          <rect x="75" y="885" width="450" height="225" rx="13" fill="#1c1836" stroke="#a855f7" stroke-width="2"/>
+          <rect x="92" y="922" width="46" height="76" rx="9" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+          <rect x="104" y="936" width="22" height="48" rx="4" fill="#0f172a"/>
+          <text x="115" y="1016" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="bold" font-family="monospace">[S2]</text>
+          <text x="152" y="910" fill="#e9d5ff" font-size="12.5" font-weight="bold">🔌 [S2] Corrente SCT-013-030 (Etapa 5 · colunas 15, 25 e 26)</text>
+          <text x="152" y="932" fill="#fde047" font-size="11">• R6 220 Ω: e15 → f15 (protege o GPIO 34)</text>
+          <text x="152" y="952" fill="#fb923c" font-size="11">• Ponto de 1,65 V na coluna 26: R4 10 kΩ de j26 até o 3,3 V</text>
+          <text x="152" y="972" fill="#67e8f9" font-size="11">• R5 10 kΩ em pé g26 → g25 · C1 10 µF (+) i26, (−) i25</text>
+          <text x="152" y="992" fill="#86efac" font-size="11">• Plugue P2: sinal → h15 · comum → f26</text>
+          <text x="152" y="1012" fill="#c4b5fd" font-size="11">• A coluna 25 já está no GND pelo J07 (Etapa 3)</text>
+          <text x="152" y="1036" fill="#34d399" font-size="10.5" font-weight="bold">✔ O sinal AC fica centrado em 1,65 V no GPIO 34</text>
+        </g>
+
+        <g id="mod-card-zmpt" data-step="7">
+          <rect x="537" y="885" width="320" height="225" rx="13" fill="#2f1429" stroke="#f472b6" stroke-width="2"/>
+          <text x="554" y="910" fill="#fbcfe8" font-size="12.5" font-weight="bold">⚡ [S5] Tensão ZMPT101B (Etapa 7 · 3x M-F)</text>
+          <text x="554" y="936" fill="#fb923c" font-size="11">1. VCC (M-F) → 3,3 V (coluna 30)</text>
+          <text x="554" y="958" fill="#93c5fd" font-size="11">2. GND (M-F) → GND (coluna 30)</text>
+          <text x="554" y="980" fill="#f9a8d4" font-size="11">3. OUT (M-F) → e14 (GPIO 35)</text>
+          <text x="554" y="1012" fill="#fde047" font-size="10.5">✔ Alimentar sempre em 3,3 V (nunca 5 V).</text>
+          <text x="554" y="1032" fill="#94a3b8" font-size="10">Etiqueta física: S5</text>
+        </g>
+
+        <g id="mod-card-btn" data-step="3">
+          <rect x="869" y="885" width="312" height="225" rx="13" fill="#192140" stroke="#6366f1" stroke-width="2"/>
+          <text x="884" y="910" fill="#a5b4fc" font-size="12.5" font-weight="bold">🔘 [SW1] e 🔴 [LED2] (Etapas 2 e 3)</text>
+          <text x="884" y="934" fill="#fecdd3" font-size="11">• LED2: R11 220 Ω de e10 até f10,</text>
+          <text x="884" y="951" fill="#fecdd3" font-size="11">  LED (+) j10 e (−) no trilho azul</text>
+          <text x="884" y="976" fill="#c7d2fe" font-size="11">• SW1: botão em e23/f23 e e25/f25</text>
+          <text x="884" y="993" fill="#fde047" font-size="11" font-weight="bold">  J06 laranja: d13 → d23 (P32)</text>
+          <text x="884" y="1010" fill="#c7d2fe" font-size="11">  R10 j23 → 3,3 V · C2 (+) h23, (−) h25</text>
+          <text x="884" y="1027" fill="#c7d2fe" font-size="11">  J07 preto: j25 → GND</text>
+        </g>
+
+        <g id="mod-card-sd" data-step="11">
+          <rect x="1193" y="885" width="315" height="225" rx="13" fill="#0f283c" stroke="#0ea5e9" stroke-width="2"/>
+          <text x="1208" y="910" fill="#38bdf8" font-size="12.5" font-weight="bold">💾 MicroSD SPI (Etapa 11 · 6x M-F)</text>
+          <text x="1208" y="930" fill="#94a3b8" font-size="10">Pino do módulo → furo (pino do ESP32)</text>
+          <text x="1208" y="950" fill="#fb923c" font-size="11">1. 3V3 → linha vermelha, col. 39</text>
+          <text x="1208" y="968" fill="#93c5fd" font-size="11">2. GND → f13 Sup (GND)</text>
+          <text x="1208" y="986" fill="#fde047" font-size="11">3. CS → f10 Sup (GPIO 5)</text>
+          <text x="1208" y="1004" fill="#7dd3fc" font-size="11">4. SCK → f11 Sup (GPIO 18)</text>
+          <text x="1208" y="1022" fill="#e2e8f0" font-size="11">5. MISO → f12 Sup (GPIO 19)</text>
+          <text x="1208" y="1040" fill="#facc15" font-size="11">6. MOSI → f18 Sup (GPIO 23)</text>
+          <text x="1208" y="1066" fill="#86efac" font-size="10.5">✔ Cartão em FAT32 · confira o nome impresso</text>
+        </g>
+      `;
+
+      // B) Corpo da Protoboard + Placa Grupo 05
+      const baseLayer = document.getElementById('board-base-layer');
+      baseLayer.innerHTML = `
+        <rect x="75" y="168" width="1360" height="674" rx="18" fill="#54341d" stroke="#362010" stroke-width="3"/>
+        <rect x="85" y="178" width="1340" height="654" rx="12" fill="url(#boardGrad)" stroke="#94a3b8" stroke-width="2.5"/>
+
+        <!-- Etiqueta Grupo 05 na Base Rígida (Cols 44 a 60 livres) -->
+        <g id="group05-plate">
+          <rect x="130" y="672" width="250" height="72" rx="9" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+          <text x="255" y="698" text-anchor="middle" fill="#fde047" font-size="14" font-weight="bold" font-family="monospace">GRUPO 05 · INTELI / JLL</text>
+          <text x="255" y="717" text-anchor="middle" fill="#cbd5e1" font-size="10.5" font-family="monospace">Nó IoT: ESP32-T26-G05</text>
+          <text x="255" y="734" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="bold" font-family="monospace">Espaço livre p/ etiqueta física (#198)</text>
+        </g>
+
+        <rect x="89" y="354" width="1332" height="18" fill="url(#trenchGrad)"/>
+        <rect x="89" y="646" width="1332" height="18" fill="url(#trenchGrad)"/>
+
+        <line x1="125" y1="196" x2="1385" y2="196" stroke="#2563eb" stroke-width="2.5"/>
+        <line x1="125" y1="236" x2="1385" y2="236" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="1404" y="221" fill="#64748b" font-size="10" font-weight="bold" font-family="monospace">não</text>
+        <text x="1404" y="233" fill="#64748b" font-size="10" font-weight="bold" font-family="monospace">usar</text>
+
+        <line x1="125" y1="488" x2="1385" y2="488" stroke="#2563eb" stroke-width="2.5"/>
+        <line x1="125" y1="528" x2="1385" y2="528" stroke="#ea580c" stroke-width="2.5"/>
+        <text x="104" y="513" fill="#64748b" font-size="10" font-weight="bold" font-family="monospace">não</text>
+        <text x="104" y="525" fill="#64748b" font-size="10" font-weight="bold" font-family="monospace">usar</text>
+
+        <line x1="125" y1="778" x2="1385" y2="778" stroke="#2563eb" stroke-width="3"/>
+        <line x1="125" y1="818" x2="1385" y2="818" stroke="#dc2626" stroke-width="3"/>
+        <text x="96" y="792" fill="#2563eb" font-size="11.5" font-weight="bold" font-family="monospace">GND</text>
+        <text x="94" y="812" fill="#dc2626" font-size="11" font-weight="bold" font-family="monospace">3,3V</text>
+      `;
+
+      // C) Furos + Hitboxes Invisíveis do Inspetor Furo a Furo
+      const holesLayer = document.getElementById('holes-layer');
+      const hitLayer = document.getElementById('hitboxes-layer');
+      let hHtml = '';
+      let hitHtml = '';
+
+      const labelCols = [60, 55, 50, 45, 40, 39, 36, 33, 30, 27, 26, 25, 23, 19, 17, 15, 14, 13, 11, 10, 9, 8, 7, 6, 4, 1];
+      for (const c of labelCols) {
+        const x = colX(c);
+        hHtml += `<text x="${x}" y="252" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold" font-family="monospace">${c}</text>`;
+        if (c >= 20) {
+          hHtml += `<text x="${x}" y="544" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold" font-family="monospace">${c}</text>`;
+        }
+        hHtml += `<text x="${x}" y="770" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold" font-family="monospace">${c}</text>`;
+      }
+
+      const supRows = ['a','b','c','d','e','f','g','h','i','j'];
+      const infRows = ['a','b','c','d','e','f','g','h','i','j'];
+      for (const l of supRows) {
+        const y = ROW_Y['sup_' + l];
+        hHtml += `<text x="115" y="${y+4}" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold" font-family="monospace">${l}</text>`;
+        hHtml += `<text x="1396" y="${y+4}" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold" font-family="monospace">${l}</text>`;
+      }
+      for (const l of infRows) {
+        const y = ROW_Y['inf_' + l];
+        hHtml += `<text x="115" y="${y+4}" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold" font-family="monospace">${l}</text>`;
+        hHtml += `<text x="1396" y="${y+4}" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold" font-family="monospace">${l}</text>`;
+      }
+
+      for (let c = 60; c >= 1; c--) {
+        const x = colX(c);
+        for (const l of supRows) {
+          const y = ROW_Y['sup_' + l];
+          const addr = `sup.${l}${c}`;
+          hHtml += `<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1" fill="#334155"/>`;
+          hitHtml += `<circle cx="${x}" cy="${y}" r="8.5" fill="transparent" data-hole="${addr}"/>`;
+        }
+        for (const l of infRows) {
+          const y = ROW_Y['inf_' + l];
+          const addr = `inf.${l}${c}`;
+          hHtml += `<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1" fill="#334155"/>`;
+          hitHtml += `<circle cx="${x}" cy="${y}" r="8.5" fill="transparent" data-hole="${addr}"/>`;
+        }
+        {
+          const rails = [
+            ['top.gnd.' + c, ROW_Y.top_gnd],
+            ['top.5v.' + c,  ROW_Y.top_5v],
+            ['mid.gnd.' + c, ROW_Y.mid_gnd],
+            ['mid.3v3.' + c, ROW_Y.mid_3v3],
+            ['bot.gnd.' + c, ROW_Y.bot_gnd],
+            ['bot.3v3.' + c, ROW_Y.bot_3v3]
+          ];
+          for (const [addr, y] of rails) {
+            if (!holeExists(addr)) continue;
+            hHtml += `<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1" fill="#334155"/>`;
+            hitHtml += `<circle cx="${x}" cy="${y}" r="8.5" fill="transparent" data-hole="${addr}"/>`;
+          }
+        }
+      }
+      holesLayer.innerHTML = hHtml;
+      hitLayer.innerHTML = hitHtml;
+
+      // Eventos de hover nos furos
+      hitLayer.addEventListener('mouseover', (ev) => {
+        const h = ev.target.getAttribute('data-hole');
+        if (h) {
+          state.hoverHole = h;
+          renderHighlightsAndInspector();
+        }
+      });
+      hitLayer.addEventListener('mouseout', () => {
+        state.hoverHole = null;
+        renderHighlightsAndInspector();
+      });
+
+      // D) Módulo ESP32-WROOM-32U (T26-G5)
+      const espLayer = document.getElementById('esp32-layer');
+      let pinsHtml = '';
+      const supSilk = ['GND','23','22','TX','RX','21','GND','19','18','5','17','16','4','0','2','15','D1','D0','CLK'];
+      const infSilk = ['3V3','EN','VP','VN','34','35','32','33','25','26','27','14','12','GND','13','D2','D3','CMD','5V'];
+      for (let c = 19; c >= 1; c--) {
+        const x = colX(c);
+        const idx = 19 - c;
+        pinsHtml += `<circle cx="${x}" cy="${ROW_Y.sup_i}" r="5" fill="#eab308" stroke="#713f12" stroke-width="1.5"/>`;
+        pinsHtml += `<circle cx="${x}" cy="${ROW_Y.inf_b}" r="5" fill="#eab308" stroke="#713f12" stroke-width="1.5"/>`;
+        const sLbl = supSilk[idx];
+        const iLbl = infSilk[idx];
+        const sActive = ['GND','23','22','21','19','18','5','17','16','4'].includes(sLbl);
+        const iActive = ['3V3','34','35','32','25','26','27','5V'].includes(iLbl);
+        pinsHtml += `<text x="${x}" y="460" text-anchor="middle" fill="${sActive ? '#fde047' : '#64748b'}" font-size="${sActive ? '9.3' : '7.8'}" font-weight="bold" font-family="monospace">${sLbl}</text>`;
+        pinsHtml += `<text x="${x}" y="566" text-anchor="middle" fill="${iActive ? '#38bdf8' : '#64748b'}" font-size="${iActive ? '9.3' : '7.8'}" font-weight="bold" font-family="monospace">${iLbl}</text>`;
+      }
+      espLayer.innerHTML = `
+        <g id="esp32-body" filter="url(#softShadow)">
+          <rect x="984" y="448" width="404" height="122" rx="6" fill="#141619" stroke="#f59e0b" stroke-width="2.4"/>
+          ${pinsHtml}
+          <rect x="996" y="465" width="152" height="88" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+          <circle cx="1012" cy="536" r="6" fill="#eab308" stroke="#713f12" stroke-width="1.5"/>
+          <circle cx="1012" cy="536" r="2" fill="#713f12"/>
+          <rect x="1028" y="477" width="110" height="64" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="1083" y="506" text-anchor="middle" fill="#0f172a" font-size="16.5" font-weight="bold" font-family="monospace">T26-G5</text>
+          <text x="1083" y="526" text-anchor="middle" fill="#334155" font-size="11" font-weight="bold" font-family="monospace">U1 · ESP32</text>
+          <rect x="1235" y="492" width="34" height="34" rx="2" fill="#27272a" stroke="#52525b"/>
+          <rect x="1175" y="484" width="26" height="48" rx="2" fill="#27272a" stroke="#52525b"/>
+          <rect x="1338" y="465" width="18" height="14" rx="2" fill="#d4d4d8" stroke="#3f3f46"/>
+          <circle cx="1347" cy="472" r="4" fill="#18181b"/>
+          <rect x="1338" y="540" width="18" height="14" rx="2" fill="#d4d4d8" stroke="#3f3f46"/>
+          <circle cx="1347" cy="547" r="4" fill="#18181b"/>
+          <rect x="1368" y="488" width="26" height="42" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+        </g>
+      `;
+    }
+
+    // =========================================================================
+    // 6. MINI-MAPA SVG DA CAIXINHA DE JUMPERS DA FOTO (5 DIVISÓRIAS C1..C5)
+    // =========================================================================
+    // Tamanhos de jumper rígido que a etapa atual (ou o item sob o mouse) usa.
+    function activeSpans() {
+      if (state.hoverItemId) {
+        const hov = ITEMS.find(x => x.id === state.hoverItemId);
+        return hov && hov.kind === 'rigid' ? [hov.span] : [];
+      }
+      const list = ITEMS.filter(i => i.kind === 'rigid' && (state.currentStep === 0 || i.step === state.currentStep));
+      return [...new Set(list.map(i => i.span))];
+    }
+
+    // Régua com os 11 tamanhos da caixinha, desenhados na escala dos furos.
+    function renderJumperBoxSvg(spans) {
+      const svg = document.getElementById('box-svg');
+      const PX = 5.6;
+      let s = '<rect x="0" y="0" width="370" height="166" fill="#0b1220"/>';
+      Object.keys(KIT).map(Number).forEach((span, i) => {
+        const y = 10 + i * 14.6;
+        const need = ITEMS.filter(it => it.kind === 'rigid' && it.span === span).length;
+        const on = spans.includes(span);
+        const op = on ? 1 : (need ? 0.6 : 0.25);
+        const x2 = 66 + span * PX;
+        s += `<g opacity="${op}">`;
+        s += `<text x="4" y="${y + 4}" fill="${on ? '#6ee7b7' : '#cbd5e1'}" font-size="9.5" font-weight="bold" font-family="monospace">${span} furos</text>`;
+        s += `<line x1="66" y1="${y}" x2="${x2}" y2="${y}" stroke="${KIT[span].cor}" stroke-width="${on ? 5 : 3.6}" stroke-linecap="square"/>`;
+        s += `<rect x="63" y="${y - 3}" width="6" height="6" fill="#e2e8f0"/><rect x="${x2 - 3}" y="${y - 3}" width="6" height="6" fill="#e2e8f0"/>`;
+        if (need) s += `<text x="${Math.min(x2 + 8, 352)}" y="${y + 4}" fill="#fde047" font-size="9" font-weight="bold" font-family="monospace">x${need}</text>`;
+        s += '</g>';
+      });
+      svg.innerHTML = s;
+    }
+
+    // =========================================================================
+    // 7. RENDERIZAÇÃO DINÂMICA DOS COMPONENTES, JUMPERS RÍGIDOS E CABOS M-F
+    // =========================================================================
+    function getItemOpacityMode(item) {
+      // Se um filtro rápido (Só Rígidos ou Só M-F) estiver ligado:
+      if (state.quickKind) {
+        if (state.quickKind === 'rigid') return (item.kind === 'rigid' || item.kind === 'comp') ? 'full' : 'dim';
+        if (state.quickKind === 'mf')    return (item.kind === 'mf') ? 'full' : 'dim';
+      }
+      // Se estiver na Etapa 0 (preparação): destaca os 13 jumpers rígidos
+      if (state.currentStep === 0) {
+        return item.kind === 'rigid' ? 'active' : (item.kind === 'comp' ? 'settled' : 'dim');
+      }
+      if (state.buildMode === 'all') {
+        return item.step === state.currentStep ? 'active' : 'settled';
+      }
+      if (state.buildMode === 'isolated') {
+        return item.step === state.currentStep ? 'active' : 'dim';
+      }
+      // Modo padrão 'cumulative' ("Ir Montando"):
+      if (item.step < state.currentStep)  return 'settled';
+      if (item.step === state.currentStep) return 'active';
+      return state.opts.ghost ? 'ghost' : 'hidden';
+    }
+
+    function drawSingleComponent(item, opClass) {
+      const p1 = holeXY(item.from);
+      const p2 = holeXY(item.to);
+      let s = `<g style="${opClass}" data-item="${item.id}">`;
+
+      if (item.compType === 'res10k' || item.compType === 'res220') {
+        const [x1, y1] = p1;
+        const [x2, y2] = p2;
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+        const is10k = item.compType === 'res10k';
+        const lbl = is10k ? '10kΩ' : '220Ω';
+        s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="3"/>`;
+        s += `<circle cx="${x1}" cy="${y1}" r="4.2" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/>`;
+        s += `<circle cx="${x2}" cy="${y2}" r="4.2" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/>`;
+        s += `<g transform="translate(${mx},${my}) rotate(${ang})">`;
+        s += `<rect x="-14.5" y="-6.2" width="29" height="12.4" rx="3.5" fill="url(#resBody)" stroke="#78350f" stroke-width="1.4"/>`;
+        s += `<line x1="-8.5" y1="-6.2" x2="-8.5" y2="6.2" stroke="${is10k ? '#78350f' : '#dc2626'}" stroke-width="2.3"/>`;
+        s += `<line x1="-3"   y1="-6.2" x2="-3"   y2="6.2" stroke="${is10k ? '#090a0f' : '#dc2626'}" stroke-width="2.3"/>`;
+        s += `<line x1="2.5"  y1="-6.2" x2="2.5"  y2="6.2" stroke="${is10k ? '#ea580c' : '#78350f'}" stroke-width="2.3"/>`;
+        s += `<line x1="8.5"  y1="-6.2" x2="8.5"  y2="6.2" stroke="#eab308" stroke-width="1.8"/>`;
+        s += `</g>`;
+        s += `<text x="${mx}" y="${my - 9}" text-anchor="middle" fill="#0f172a" font-size="8.6" font-weight="bold" font-family="monospace">${lbl}</text>`;
+      } else if (item.compType === 'cap10u' || item.compType === 'cap2u2') {
+        const dx = item.compType === 'cap2u2' ? -4 : 0;
+        const [x1, y1] = [p1[0] + dx, p1[1]];
+        const [x2, y2] = [p2[0] + dx, p2[1]];
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const lbl = item.compType === 'cap10u' ? '10µ' : '2,2µ';
+        s += `<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="#64748b" stroke-width="2.8"/>`;
+        s += `<circle cx="${p1[0]}" cy="${p1[1]}" r="4.3" fill="#22d3ee" stroke="#083344" stroke-width="1.4"/>`;
+        s += `<circle cx="${p2[0]}" cy="${p2[1]}" r="4.3" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4"/>`;
+        s += `<circle cx="${mx}" cy="${my}" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>`;
+        s += `<path d="M ${mx-10} ${my-4} A 11 11 0 0 1 ${mx+10} ${my-4} Z" fill="#cbd5e1"/>`;
+        s += `<text x="${mx}" y="${my+5.5}" text-anchor="middle" fill="#38bdf8" font-size="8" font-weight="bold" font-family="monospace">${lbl}</text>`;
+      } else if (item.compType === 'led2') {
+        const [x1, y1] = p1;
+        const [x2, y2] = p2;
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="2.8"/>`;
+        s += `<circle cx="${x1}" cy="${y1}" r="4.3" fill="#f87171" stroke="#7f1d1d" stroke-width="1.4"/>`;
+        s += `<circle cx="${x2}" cy="${y2}" r="4.3" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.4"/>`;
+        s += `<circle cx="${mx}" cy="${my}" r="10.8" fill="#dc2626ee" stroke="#fca5a5" stroke-width="2"/>`;
+        s += `<text x="${mx}" y="${my+3}" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="bold" font-family="monospace">LED2</text>`;
+      } else if (item.compType === 'button') {
+        const x1 = holeXY(item.holes[0])[0], x2 = holeXY(item.holes[2])[0];
+        const mx = (x1 + x2) / 2;
+        const yTop = ROW_Y.inf_e, yBot = ROW_Y.inf_f;
+        const my = (yTop + yBot) / 2;
+        for (const [px, py] of [[x1,yTop],[x1,yBot],[x2,yTop],[x2,yBot]]) {
+          s += `<circle cx="${px}" cy="${py}" r="4.6" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4"/>`;
+        }
+        s += `<rect x="${mx-20}" y="${my-20}" width="40" height="40" rx="5" fill="#27272a" stroke="#818cf8" stroke-width="2"/>`;
+        s += `<circle cx="${mx}" cy="${my}" r="11" fill="#18181b" stroke="#a5b4fc" stroke-width="1.5"/>`;
+        s += `<text x="${mx}" y="${my+3}" text-anchor="middle" fill="#fde047" font-size="8" font-weight="bold" font-family="monospace">SW1</text>`;
+      } else if (item.compType === 'rgb') {
+        // Pernas na ordem de item.holes: vermelho, GND (comprida), verde, azul.
+        const legColors = ['#ef4444', '#cbd5e1', '#22c55e', '#3b82f6'];
+        const pts = item.holes.map(holeXY);
+        pts.forEach(([x, y], i) => {
+          s += `<circle cx="${x}" cy="${y}" r="4.2" fill="${legColors[i]}" stroke="#0f172a" stroke-width="1.2"/>`;
+        });
+        const xs = pts.map(p => p[0]);
+        const xL = Math.min(...xs) - 7, wBox = Math.max(...xs) - Math.min(...xs) + 14, yTop = pts[0][1];
+        s += `<rect x="${xL}" y="${yTop - 23}" width="${wBox}" height="18" rx="9" fill="#16a34add" stroke="#86efac" stroke-width="2"/>`;
+        s += `<text x="${xL + wBox / 2}" y="${yTop - 11}" text-anchor="middle" fill="#fff" font-size="9.2" font-weight="bold" font-family="monospace">LED1 RGB</text>`;
+      }
+
+      s += `</g>`;
+      return s;
+    }
+
+    function drawSingleWire(item, opClass) {
+      const p1 = holeXY(item.from);
+      const p2 = holeXY(item.to);
+      let d = '';
+      if (item.pathFn) {
+        d = item.pathFn();
+      } else if (item.kind === 'rigid' && p1 && p2) {
+        d = `M ${p1[0]} ${p1[1]} L ${p2[0]} ${p2[1]}`;
+      } else if (item.curveFrom && p2) {
+        const [xs, ys, desvio] = item.curveFrom;
+        const [xt, yt] = p2;
+        const dy = yt - ys;
+        d = `M ${xs} ${ys} C ${xs} ${ys + dy * 0.42}, ${xt + desvio} ${yt - dy * 0.28}, ${xt} ${yt}`;
+      }
+
+      let s = `<g style="${opClass}" data-item="${item.id}">`;
+      if (item.kind === 'rigid') {
+        s += `<path d="${d}" fill="none" stroke="#090d16" stroke-width="7.6" stroke-linecap="square" stroke-linejoin="miter"/>`;
+        s += `<path d="${d}" fill="none" stroke="${item.color}" stroke-width="4.8" stroke-linecap="square" stroke-linejoin="miter"/>`;
+        s += `<path d="${d}" fill="none" stroke="#ffffff66" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="miter"/>`;
+        for (const pt of [p1, p2]) {
+          if (!pt) continue;
+          s += `<rect x="${pt[0]-4.6}" y="${pt[1]-4.6}" width="9.2" height="9.2" rx="2" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>`;
+          s += `<circle cx="${pt[0]}" cy="${pt[1]}" r="2.4" fill="${item.color === '#f8fafc' || item.color === '#e2e8f0' ? '#475569' : item.color}"/>`;
+        }
+      } else {
+        s += `<path d="${d}" fill="none" stroke="#090a0f" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+        s += `<path d="${d}" fill="none" stroke="${item.color}" stroke-width="4" stroke-dasharray="10,3" stroke-linecap="round" stroke-linejoin="round"/>`;
+        if (p2) {
+          s += `<circle cx="${p2[0]}" cy="${p2[1]}" r="5.8" fill="#18181b" stroke="#f8fafc" stroke-width="1.4"/>`;
+          s += `<circle cx="${p2[0]}" cy="${p2[1]}" r="2.8" fill="${item.color}"/>`;
+        }
+      }
+      s += `</g>`;
+      return s;
+    }
+
+    function styleForMode(mode, isHovered) {
+      if (state.hoverItemId) {
+        return isHovered ? 'opacity:1;filter:drop-shadow(0 0 6px #38bdf8);' : 'opacity:0.14;filter:grayscale(75%);';
+      }
+      switch (mode) {
+        case 'active':  return 'opacity:1;';
+        case 'settled': return 'opacity:0.88;';
+        case 'full':    return 'opacity:1;';
+        case 'ghost':   return 'opacity:0.11;filter:grayscale(85%);';
+        case 'dim':     return 'opacity:0.08;filter:grayscale(90%);';
+        case 'hidden':  return 'display:none;';
+        default:        return 'opacity:1;';
+      }
+    }
+
+    function renderBoardDynamic() {
+      const compLayer = document.getElementById('components-layer');
+      const rigidLayer = document.getElementById('wires-rigid-layer');
+      const mfLayer = document.getElementById('wires-mf-layer');
+      const badgeLayer = document.getElementById('badges-layer');
+      const trailsLayer = document.getElementById('copper-trails-layer');
+
+      // Trilhas internas de cobre (opcional)
+      if (state.opts.trails) {
+        let t = '<g opacity="0.24">';
+        for (let c = 60; c >= 1; c--) {
+          const x = colX(c);
+          t += `<line x1="${x}" y1="${ROW_Y.sup_a}" x2="${x}" y2="${ROW_Y.sup_e}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>`;
+          t += `<line x1="${x}" y1="${ROW_Y.sup_f}" x2="${x}" y2="${ROW_Y.sup_j}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>`;
+          t += `<line x1="${x}" y1="${ROW_Y.inf_a}" x2="${x}" y2="${ROW_Y.inf_e}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>`;
+          t += `<line x1="${x}" y1="${ROW_Y.inf_f}" x2="${x}" y2="${ROW_Y.inf_j}" stroke="#10b981" stroke-width="5" stroke-linecap="round"/>`;
+        }
+        t += '</g>';
+        trailsLayer.innerHTML = t;
+      } else {
+        trailsLayer.innerHTML = '';
+      }
+
+      // Opacidade dos cartões externos de módulos conforme a etapa
+      document.querySelectorAll('#modules-layer > g').forEach(card => {
+        const st = parseInt(card.getAttribute('data-step'), 10);
+        if (state.buildMode === 'all' || state.currentStep === 0) {
+          card.style.opacity = '1';
+        } else if (state.buildMode === 'isolated') {
+          card.style.opacity = (st === state.currentStep || (state.currentStep === 2 && st === 3)) ? '1' : '0.16';
+        } else {
+          card.style.opacity = (st <= state.currentStep || (state.currentStep === 2 && st === 3)) ? '1' : '0.18';
+        }
+      });
+
+      let cHtml = '', rHtml = '', mHtml = '', bHtml = '';
+
+      for (const item of ITEMS) {
+        const mode = getItemOpacityMode(item);
+        const isHov = (state.hoverItemId === item.id);
+        const st = styleForMode(mode, isHov);
+
+        if (item.kind === 'comp') {
+          cHtml += drawSingleComponent(item, st);
+        } else if (item.kind === 'rigid') {
+          rHtml += drawSingleWire(item, st);
+        } else {
+          mHtml += drawSingleWire(item, st);
+        }
+
+        if (state.opts.badges && item.badgePos && mode !== 'hidden' && mode !== 'dim' && mode !== 'ghost') {
+          if (state.buildMode === 'all' || item.step === state.currentStep || isHov || state.currentStep === 0) {
+            const [bx, by] = item.badgePos;
+            const txt = item.badgeText;
+            const w = txt.length * 6.3 + 16;
+            const bdr = isHov ? '#38bdf8' : (item.step === state.currentStep ? '#34d399' : '#475569');
+            bHtml += `<g style="${isHov ? 'opacity:1;' : (state.hoverItemId ? 'opacity:0.15;' : 'opacity:0.95;')}">
+              <rect x="${bx - w/2}" y="${by - 10}" width="${w}" height="20" rx="6" fill="#0f172aee" stroke="${bdr}" stroke-width="1.5"/>
+              <text x="${bx}" y="${by + 4}" text-anchor="middle" fill="#fde047" font-size="10.2" font-weight="bold" font-family="monospace">${txt}</text>
+            </g>`;
+          }
+        }
+      }
+
+      compLayer.innerHTML = cHtml;
+      rigidLayer.innerHTML = rHtml;
+      mfLayer.innerHTML = mHtml;
+      badgeLayer.innerHTML = bHtml;
+
+      renderHighlightsAndInspector();
+    }
+
+    // =========================================================================
+    // 8. ANÉIS PULSANTES DA ETAPA ATUAL + CALLOUT DE ITEM HOVER + INSPETOR
+    // =========================================================================
+    function renderHighlightsAndInspector() {
+      const hlLayer = document.getElementById('highlights-layer');
+      let h = '';
+
+      // 1) Se um item da checklist estiver sob o mouse, mostra mira gigante DE -> ATÉ
+      if (state.hoverItemId) {
+        const item = ITEMS.find(x => x.id === state.hoverItemId);
+        if (item) {
+          const pts = item.holes ? item.holes.map(holeXY) : [holeXY(item.from), holeXY(item.to)];
+          for (const pt of pts) {
+            if (!pt) continue;
+            h += `<circle cx="${pt[0]}" cy="${pt[1]}" r="11" fill="none" stroke="#38bdf8" stroke-width="2.8" class="pulse-target"/>`;
+            h += `<circle cx="${pt[0]}" cy="${pt[1]}" r="5" fill="#38bdf855" stroke="#ffffff" stroke-width="1.5"/>`;
+          }
+          const pFrom = holeXY(item.from);
+          const pTo = holeXY(item.to);
+          for (const [pt, prefix, addr] of [[pFrom, 'DE', item.from], [pTo, 'ATÉ', item.to]]) {
+            if (!pt) continue;
+            const txt = `${prefix}: ${formatHoleLabel(addr)}`;
+            const w = txt.length * 6.5 + 16;
+            const cy = pt[1] > 480 ? pt[1] + 22 : pt[1] - 20;
+            const cx = Math.min(1430, Math.max(150, pt[0]));
+            h += `<rect x="${cx - w/2}" y="${cy - 10}" width="${w}" height="20" rx="6" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>`;
+            h += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="bold" font-family="monospace">${txt}</text>`;
+          }
+        }
+      } else if (state.currentStep >= 1) {
+        // 2) Anéis pulsantes suaves nos furos ainda não marcados da etapa atual
+        const stepItems = ITEMS.filter(x => x.step === state.currentStep && !state.checked[x.id]);
+        for (const item of stepItems) {
+          const pts = item.holes ? item.holes.map(holeXY) : [holeXY(item.from), holeXY(item.to)];
+          for (const pt of pts) {
+            if (!pt) continue;
+            h += `<circle cx="${pt[0]}" cy="${pt[1]}" r="8.5" fill="none" stroke="#34d399" stroke-width="2.2" class="pulse-target"/>`;
+          }
+        }
+      }
+
+      // 3) Se o mouse estiver sobre um furo da protoboard, acende toda a tira de cobre!
+      const insp = document.getElementById('inspector-content');
+      if (state.hoverHole) {
+        const sk = stripKeyOf(state.hoverHole);
+        const p = state.hoverHole.split('.');
+        if (p[0] === 'sup' || p[0] === 'inf') {
+          const c = parseInt(p[1].slice(1), 10);
+          const x = colX(c);
+          const isTopHalf = 'abcde'.includes(p[1][0]);
+          const y1 = ROW_Y[p[0] + (isTopHalf ? '_a' : '_f')];
+          const y2 = ROW_Y[p[0] + (isTopHalf ? '_e' : '_j')];
+          h += `<rect x="${x-6}" y="${y1-6}" width="12" height="${y2-y1+12}" rx="5" fill="#10b98133" stroke="#34d399" stroke-width="2"/>`;
+        } else {
+          const y = holeXY(state.hoverHole)[1];
+          const xStart = colX(60);
+          const xEnd   = p[0] === 'mid' ? colX(21) : colX(3);
+          h += `<rect x="${xStart-6}" y="${y-5}" width="${xEnd-xStart+12}" height="10" rx="4" fill="#38bdf833" stroke="#38bdf8" stroke-width="1.8"/>`;
+        }
+
+        // Descobre o que está conectado nesse furo e nessa tira
+        const directItems = ITEMS.filter(it => it.from === state.hoverHole || it.to === state.hoverHole || (it.holes && it.holes.includes(state.hoverHole)));
+        const stripItems = ITEMS.filter(it => {
+          const allH = it.holes ? it.holes : [it.from, it.to];
+          return allH.some(addr => addr && stripKeyOf(addr) === sk);
+        });
+
+        let espPin = '';
+        if (p[0] === 'sup' && 'fghij'.includes(p[1][0])) {
+          const c = parseInt(p[1].slice(1), 10);
+          if (c <= 19) espPin = `Pino ESP32 i${c}: ${ESP_SUP_PINS[c]}`;
+        } else if (p[0] === 'inf' && 'abcde'.includes(p[1][0])) {
+          const c = parseInt(p[1].slice(1), 10);
+          if (c <= 19) espPin = `Pino ESP32 b${c}: ${ESP_INF_PINS[c]}`;
+        }
+
+        const directTxt = directItems.length
+          ? `Neste furo: <b>${directItems.map(i => i.title).join(' + ')}</b>`
+          : (stripItems.length ? `Livre na tira de: ${stripItems.map(i => i.id).join(', ')}` : 'Furo e tira 100% livres');
+
+        insp.innerHTML = `
+          <span class="insp-hole">${formatHoleLabel(state.hoverHole)}</span>
+          ${espPin ? `<span class="insp-net">${espPin}</span>` : ''}
+          <span class="insp-detail">${directTxt}</span>
+        `;
+      } else {
+        insp.innerHTML = `
+          <span class="insp-hole">Passe o mouse em um furo ou item</span>
+          <span class="insp-net">Etapa ${state.currentStep}/11 ativa</span>
+          <span class="insp-detail">Os anéis verdes mostram exatamente onde encaixar as peças que faltam nesta etapa.</span>
+        `;
+      }
+
+      hlLayer.innerHTML = h;
+    }
+
+    // =========================================================================
+    // 9. RENDERIZAÇÃO DO PAINEL DO TUTORIAL (STEPPER, CAIXINHA E CHECKLIST)
+    // =========================================================================
+    function isStepComplete(stepNum) {
+      const list = stepNum === 0 ? ITEMS.filter(i => i.kind === 'rigid') : ITEMS.filter(i => i.step === stepNum);
+      return list.length > 0 && list.every(i => !!state.checked[i.id]);
+    }
+
+    function renderTutorialUI() {
+      // A) Stepper superior
+      const bar = document.getElementById('stepper-bar');
+      bar.innerHTML = STEPS.map(s => {
+        const done = s.num > 0 && isStepComplete(s.num);
+        const cls = `step-pill ${s.num === state.currentStep ? 'current' : ''} ${done ? 'done' : ''}`;
+        return `<button class="${cls}" onclick="goToStep(${s.num})">
+          <span class="step-num">${done ? '✓' : s.num}</span>
+          <span>${s.short.split('. ')[1]}</span>
+        </button>`;
+      }).join('');
+
+      // B) Cabeçalho da Etapa
+      const st = STEPS[state.currentStep];
+      const badgeEl = document.getElementById('step-badge');
+      badgeEl.textContent = st.badge;
+      badgeEl.className = 'step-tag ' + st.badgeClass;
+      document.getElementById('step-title').textContent = st.title;
+      document.getElementById('step-desc').textContent = st.desc;
+      document.getElementById('step-tip').innerHTML = st.tip;
+
+      document.getElementById('btn-prev').disabled = (state.currentStep === 0);
+      const nextBtn = document.getElementById('btn-next');
+      if (state.currentStep < STEPS.length - 1) {
+        nextBtn.textContent = `Ir para Etapa ${state.currentStep + 1} →`;
+        nextBtn.disabled = false;
+      } else {
+        nextBtn.textContent = '🎉 Montagem Completa!';
+        nextBtn.disabled = true;
+      }
+
+      // C) Modos de visualização
+      document.getElementById('mode-cum').classList.toggle('active', state.buildMode === 'cumulative');
+      document.getElementById('mode-iso').classList.toggle('active', state.buildMode === 'isolated');
+      document.getElementById('mode-all').classList.toggle('active', state.buildMode === 'all');
+
+      // D) Régua da caixinha: acende os tamanhos usados nesta etapa
+      const spans = activeSpans();
+      renderJumperBoxSvg(spans);
+      const boxLbl = document.getElementById('box-active-label');
+      boxLbl.textContent = spans.length ? 'Pegar: ' + spans.map(s => `${KIT[s].nome} (${s})`).join(' + ') : 'Sem jumper rígido nesta etapa';
+      boxLbl.style.color = spans.length ? '#6ee7b7' : '#e9d5ff';
+
+      // E) Checklist interativa da etapa atual
+      const stepItems = state.currentStep === 0
+        ? ITEMS.filter(i => i.kind === 'rigid')
+        : ITEMS.filter(i => i.step === state.currentStep);
+
+      const doneInStep = stepItems.filter(i => !!state.checked[i.id]).length;
+      document.getElementById('step-counter').textContent = `${doneInStep}/${stepItems.length} prontos`;
+
+      const wrap = document.getElementById('checklist-wrap');
+      wrap.innerHTML = stepItems.map(it => {
+        const isChk = !!state.checked[it.id];
+        const coords = it.holes ? it.holes.map(formatHoleLabel).join(' · ') : `${formatHoleLabel(it.from)} → ${formatHoleLabel(it.to)}`;
+        return `<div class="chk-card ${isChk ? 'checked' : ''}"
+                     onmouseenter="onHoverChecklist('${it.id}')"
+                     onmouseleave="onHoverChecklist(null)"
+                     onclick="toggleItemCheck('${it.id}')">
+          <div class="chk-box">${isChk ? '✓' : ''}</div>
+          <div class="chk-body">
+            <div class="chk-title">
+              <span class="swatch" style="background:${it.color};"></span>
+              <span>${it.title}</span>
+            </div>
+            <div class="chk-coords">${coords}</div>
+            <div class="chk-sub">${it.kind === 'rigid' ? `<b>📏 ${KIT[it.span].nome}, ${it.span} furos</b> · ` : ''}${it.note}</div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const allStepDone = doneInStep === stepItems.length && stepItems.length > 0;
+      document.getElementById('btn-mark-all-step').textContent = allStepDone
+        ? '↺ Desmarcar itens desta etapa'
+        : '✔ Marcar toda esta etapa como montada';
+
+      // F) Progresso Global
+      const totalChecked = ITEMS.filter(i => !!state.checked[i.id]).length;
+      const pct = Math.round((totalChecked / ITEMS.length) * 100);
+      document.getElementById('prog-fill').style.width = pct + '%';
+      document.getElementById('prog-text').textContent = `${totalChecked}/${ITEMS.length} itens (${pct}%)`;
+    }
+
+    // =========================================================================
+    // 10. AÇÕES DE INTERAÇÃO, ZOOM/PAN E AUTOTESTE ELÉTRICO (DRC)
+    // =========================================================================
+    function switchView(v) {
+      document.getElementById('view-wizard').classList.toggle('hidden', v !== 'wizard');
+      document.getElementById('view-box').classList.toggle('hidden', v !== 'box');
+      document.getElementById('view-schem').classList.toggle('hidden', v !== 'schem');
+
+      document.getElementById('tab-wizard').className = v === 'wizard' ? 'tab-btn active' : 'tab-btn';
+      document.getElementById('tab-box').className    = v === 'box'    ? 'tab-btn active-amber' : 'tab-btn';
+      document.getElementById('tab-schem').className  = v === 'schem'  ? 'tab-btn active-sky' : 'tab-btn';
+    }
+
+    function goToStep(n) {
+      state.currentStep = Math.max(0, Math.min(STEPS.length - 1, n));
+      state.quickKind = null;
+      document.getElementById('btn-filter-rigid').classList.remove('on');
+      document.getElementById('btn-filter-mf').classList.remove('on');
+      saveState();
+      renderTutorialUI();
+      renderBoardDynamic();
+    }
+
+    function changeStep(delta) {
+      goToStep(state.currentStep + delta);
+    }
+
+    function setBuildMode(m) {
+      state.buildMode = m;
+      state.quickKind = null;
+      document.getElementById('btn-filter-rigid').classList.remove('on');
+      document.getElementById('btn-filter-mf').classList.remove('on');
+      renderTutorialUI();
+      renderBoardDynamic();
+    }
+
+    function quickFilterKind(kind) {
+      state.quickKind = (state.quickKind === kind) ? null : kind;
+      document.getElementById('btn-filter-rigid').classList.toggle('on', state.quickKind === 'rigid');
+      document.getElementById('btn-filter-mf').classList.toggle('on', state.quickKind === 'mf');
+      renderBoardDynamic();
+    }
+
+    function toggleOpt(key) {
+      state.opts[key] = !state.opts[key];
+      const btnMap = { badges: 'btn-toggle-badges', trails: 'btn-toggle-trails', ghost: 'btn-toggle-ghost' };
+      document.getElementById(btnMap[key]).classList.toggle('on', state.opts[key]);
+      renderBoardDynamic();
+    }
+
+    function onHoverChecklist(id) {
+      state.hoverItemId = id;
+      const hint = document.getElementById('box-hint');
+      const hov = id ? ITEMS.find(x => x.id === id) : null;
+      if (hov && hov.kind === 'rigid') {
+        hint.innerHTML = `<b style="color:#6ee7b7;">${hov.id}:</b> pegue o <b>${KIT[hov.span].nome}</b> (${hov.span} furos) e ligue <code>${formatHoleLabel(hov.from)}</code> até <code>${formatHoleLabel(hov.to)}</code>.`;
+      } else {
+        hint.textContent = 'Passe o mouse em um item abaixo para ver qual jumper pegar e onde espetar na protoboard.';
+      }
+      renderJumperBoxSvg(activeSpans());
+      renderBoardDynamic();
+    }
+
+    function toggleItemCheck(id) {
+      state.checked[id] = !state.checked[id];
+      saveState();
+      renderTutorialUI();
+      renderHighlightsAndInspector();
+    }
+
+    function toggleAllCurrentStep() {
+      const stepItems = state.currentStep === 0
+        ? ITEMS.filter(i => i.kind === 'rigid')
+        : ITEMS.filter(i => i.step === state.currentStep);
+      const allDone = stepItems.every(i => !!state.checked[i.id]);
+      for (const it of stepItems) {
+        state.checked[it.id] = !allDone;
+      }
+      saveState();
+      renderTutorialUI();
+      renderHighlightsAndInspector();
+    }
+
+    function resetProgress() {
+      state.checked = {};
+      state.currentStep = 1;
+      saveState();
+      renderTutorialUI();
+      renderBoardDynamic();
+    }
+
+    // Popula tabela de jumpers rígidos na Visão 2
+    function populateTables() {
+      const where = (it) => it.holes ? it.holes.map(formatHoleLabel).join(' · ') : `${formatHoleLabel(it.from)} → ${formatHoleLabel(it.to)}`;
+      document.getElementById('tbl-rigid-body').innerHTML = ITEMS.filter(i => i.kind === 'rigid').map(r => `
+        <tr>
+          <td><b>${r.id}</b></td>
+          <td><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${r.color};"></span> ${KIT[r.span].nome} · ${r.span} furos</td>
+          <td><code>${formatHoleLabel(r.from)}</code> → <code>${formatHoleLabel(r.to)}</code></td>
+          <td>Etapa ${r.step}</td>
+        </tr>`).join('');
+      document.getElementById('tbl-comp-body').innerHTML = ITEMS.filter(i => i.kind === 'comp').map(c => `
+        <tr><td><b>${c.id}</b></td><td>${c.title.split(' · ')[1] || c.title}</td><td><code>${where(c)}</code> (Etapa ${c.step})</td></tr>`).join('');
+      const mods = [...new Set(ITEMS.filter(i => i.kind === 'mf').map(i => i.mod))];
+      document.getElementById('tbl-mf-body').innerHTML = mods.map(m => {
+        const wires = ITEMS.filter(i => i.kind === 'mf' && i.mod === m);
+        return `<tr><td><span class="pill p-mf">${m.toUpperCase()}</span></td><td>${wires.length}x M-F</td><td>${wires.map(w => `<code>${w.pin} → ${formatHoleLabel(w.to)}</code>`).join(' | ')}</td></tr>`;
+      }).join('');
+      const rigid = ITEMS.filter(i => i.kind === 'rigid').length;
+      const mfCount = ITEMS.filter(i => i.kind === 'mf').length;
+      document.getElementById('btn-filter-rigid').textContent = `📏 Destacar ${rigid} Rígidos`;
+      document.getElementById('btn-filter-mf').textContent = `🔌 Destacar ${mfCount} M-F`;
+    }
+
+    // Autoteste elétrico (DRC): garante 0 furos duplicados e 0 furos em lacunas múltiplas de 6
+    // Autoteste: furo que não existe, jumper fora da caixinha ou por cima de outra peça, fio solto e curto.
+    function runDrcSelfCheck() {
+      const errors = auditarMontagem(ITEMS);
+      const el = document.getElementById('drc-status');
+      if (errors.length === 0) {
+        el.textContent = `✔ Autoteste OK: ${ITEMS.length} peças, 0 furos inexistentes, 0 jumpers fora da caixinha, 0 curtos`;
+      } else {
+        el.textContent = `⚠ Autoteste: ${errors.length} problema(s). Primeiro: ${errors[0]}`;
+        el.title = errors.join('\n');
+        el.style.color = '#fca5a5';
+      }
+    }
+
+    // Zoom e Pan suaves no SVG da Protoboard
+    let viewBoxState = { x: 0, y: 0, w: 1520, h: 1125 };
+    const svgEl = document.getElementById('board-svg');
+    const vpBox = document.getElementById('viewport-box');
+
+    function applyViewBox() {
+      svgEl.setAttribute('viewBox', `${viewBoxState.x.toFixed(1)} ${viewBoxState.y.toFixed(1)} ${viewBoxState.w.toFixed(1)} ${viewBoxState.h.toFixed(1)}`);
+    }
+
+    function zoomBy(factor, cx = 760, cy = 540) {
+      const nw = Math.min(1520, Math.max(420, viewBoxState.w / factor));
+      const nh = nw * (1125 / 1520);
+      const rx = (cx - viewBoxState.x) / viewBoxState.w;
+      const ry = (cy - viewBoxState.y) / viewBoxState.h;
+      viewBoxState.x = Math.max(0, Math.min(1520 - nw, cx - rx * nw));
+      viewBoxState.y = Math.max(0, Math.min(1125 - nh, cy - ry * nh));
+      viewBoxState.w = nw;
+      viewBoxState.h = nh;
+      applyViewBox();
+    }
+
+    function resetZoom() {
+      viewBoxState = { x: 0, y: 0, w: 1520, h: 1125 };
+      applyViewBox();
+    }
+
+    vpBox.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const rect = svgEl.getBoundingClientRect();
+      const mx = viewBoxState.x + ((e.clientX - rect.left) / rect.width) * viewBoxState.w;
+      const my = viewBoxState.y + ((e.clientY - rect.top) / rect.height) * viewBoxState.h;
+      zoomBy(e.deltaY < 0 ? 1.14 : 0.88, mx, my);
+    }, { passive: false });
+
+    let isPanning = false;
+    let panStart = { x: 0, y: 0, vx: 0, vy: 0 };
+    vpBox.addEventListener('mousedown', (e) => {
+      isPanning = true;
+      vpBox.classList.add('grabbing');
+      panStart = { x: e.clientX, y: e.clientY, vx: viewBoxState.x, vy: viewBoxState.y };
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!isPanning) return;
+      const rect = svgEl.getBoundingClientRect();
+      const dx = ((e.clientX - panStart.x) / rect.width) * viewBoxState.w;
+      const dy = ((e.clientY - panStart.y) / rect.height) * viewBoxState.h;
+      viewBoxState.x = Math.max(0, Math.min(1520 - viewBoxState.w, panStart.vx - dx));
+      viewBoxState.y = Math.max(0, Math.min(1125 - viewBoxState.h, panStart.vy - dy));
+      applyViewBox();
+    });
+    window.addEventListener('mouseup', () => {
+      isPanning = false;
+      vpBox.classList.remove('grabbing');
+    });
+
+    // Atalhos de Teclado (Setas Esquerda/Direita para trocar de Etapa)
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowRight') changeStep(1);
+      if (e.key === 'ArrowLeft')  changeStep(-1);
+    });
+
+    // Inicialização
+    renderStaticBoard();
+    populateTables();
+    runDrcSelfCheck();
+    renderTutorialUI();
+    renderBoardDynamic();
+  </script>
+</body>
+</html>

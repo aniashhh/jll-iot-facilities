@@ -1,0 +1,17 @@
+# Wokwi Library List (protótipo do simulador: src/firmware/sketch.ino)
+# See https://docs.wokwi.com/guides/libraries
+#
+# O firmware físico (src/firmware/teste_agua_lcd_rgb/) usa, além das bibliotecas do pacote ESP32 para Arduino
+# (WiFi, WiFiClientSecure, Wire, SPI, SD e Ticker), as bibliotecas externas LiquidCrystal I2C 1.1.2,
+# PubSubClient 2.8, Adafruit BME280 Library, Adafruit BMP280 Library e Adafruit Unified Sensor.
+
+LiquidCrystal I2C
+Adafruit BME280 Library
+Adafruit BMP280 Library
+Adafruit Unified Sensor
+SD
+SPI
+Wire
+WiFi
+HTTPClient
+PubSubClient

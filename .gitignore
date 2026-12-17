@@ -1,0 +1,54 @@
+# Prerequisites
+*.d
+
+# Databases
+*.csv
+!assets/fisica_rc/*.csv
+*.tsv
+*.xls
+*.xlsx
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Credenciais locais do firmware (RNF12): versionar apenas secrets.example.h
+**/secrets.h
+
+# Backend / Ambiente local (RNF12): nunca versionar credenciais nem bancos locais
+.env
+**/.env
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+src/backend/certs/
+node_modules/

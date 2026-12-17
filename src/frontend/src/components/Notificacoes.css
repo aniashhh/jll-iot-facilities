@@ -1,0 +1,36 @@
+/* Notificações de alerta (#202): botão no topo e avisos dentro do painel. */
+.topo-acoes { gap: 6px; }
+.notificacoes-botao[aria-pressed="true"] { color: var(--marca-texto); }
+.notificacoes-icone { flex: none; }
+
+/* Avisos no canto inferior direito (não cobrem o topo), acima do conteúdo e abaixo do tutorial (z-index 1000). */
+.notificacoes-avisos { position: fixed; bottom: 16px; right: 16px; z-index: 950; display: grid; gap: 8px;
+  width: min(380px, calc(100vw - 24px)); pointer-events: none; }
+.notificacoes-aviso { pointer-events: auto; display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px;
+  background: var(--painel); color: var(--texto); border: 1px solid var(--borda); border-left: 5px solid var(--atencao);
+  border-radius: 8px; box-shadow: var(--sombra-elevada); animation: surgir var(--dur) var(--ease-saida) backwards; }
+.notificacoes-aviso.critico { border-left-color: var(--critico); background: var(--critico-claro); }
+.notificacoes-aviso.atencao { background: var(--atencao-claro); }
+.notificacoes-aviso.info { border-left-color: var(--marca); }
+.notificacoes-aviso-texto { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.notificacoes-aviso-texto strong { font-size: 1rem; color: var(--destaque); }
+.notificacoes-aviso-texto p { font-size: 0.9375rem; line-height: 1.4; overflow-wrap: anywhere; }
+.notificacoes-aviso-acoes { display: flex; align-items: center; gap: 4px; }
+.notificacoes-aviso-acoes .botao { min-height: 36px; padding: 6px 12px; }
+.notificacoes-fechar { min-width: 36px; min-height: 36px; border: 0; background: none; color: var(--discreto);
+  font-size: 1rem; cursor: pointer; border-radius: 6px; }
+.notificacoes-fechar:hover { background: var(--neutro-claro); }
+.notificacoes-fechar:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .topo-acoes .acessibilidade { margin-left: 0; }
+  .notificacoes-botao { margin-left: auto; }
+  /* Celular: acima do botão "?" do tutorial, que fica preso no canto inferior direito. */
+  .notificacoes-avisos { bottom: 80px; right: 8px; width: calc(100vw - 16px); }
+  /* Tela pequena: só os 2 avisos mais recentes, para não cobrir o conteúdo. */
+  .notificacoes-aviso:nth-last-child(n + 3) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notificacoes-aviso { animation: none; }
+}

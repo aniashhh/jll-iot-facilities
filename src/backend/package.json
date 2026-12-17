@@ -1,0 +1,16 @@
+{
+  "name": "g05-iot-backend",
+  "version": "0.2.0",
+  "description": "Backend de ingestão, persistência SQLite WAL e API REST/SSE da plataforma IoT para Gestão de Facilities (Grupo 05 — JLL)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "db:init": "node src/db/init.js",
+    "db:verify": "node src/db/verify.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

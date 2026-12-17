@@ -1,0 +1,44 @@
+/* Telas de entrada (login e escolha do prédio) e faixa de contexto acima do conteúdo. */
+
+.acesso { max-width: 560px; width: 100%; margin: 40px auto; padding: 28px 24px; display: grid; gap: 16px;
+  background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; box-shadow: var(--sombra-elevada);
+  animation: surgir var(--dur-lenta) var(--ease-saida) backwards; }
+.acesso h1 { font-size: 1.375rem; font-weight: 700; }
+.acesso-logos { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 8px 12px; border-radius: 6px;
+  background: var(--fundo-logos); justify-self: center; }
+.acesso-logos img { display: block; height: 36px; width: auto; }
+.acesso-logos .logo-inteli { height: 30px; }
+.acesso-logos .logos-divisor { width: 1px; align-self: stretch; background: var(--borda); }
+
+.acesso-form { display: grid; gap: 14px; }
+.perfil-nome { font-weight: 700; color: var(--texto); }
+
+.acesso-entrar { justify-self: stretch; min-height: 44px; font-size: 1rem; }
+
+.predios { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.predio-card { width: 100%; display: grid; gap: 2px; text-align: left; padding: 14px 16px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--borda-forte); background: var(--painel); color: var(--texto); font: inherit; }
+.predio-card:hover { border-color: var(--marca); background: var(--marca-clara); }
+.predio-card:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+
+/* Faixa de contexto: prédio atual, usuário e saída. */
+.barra-contexto { max-width: 1200px; margin: 0 auto; padding: 12px 16px 0; display: flex; flex-wrap: wrap; gap: 10px 16px;
+  align-items: center; justify-content: space-between; }
+.barra-predio, .barra-usuario { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.barra-predio label { font-size: 0.875rem; font-weight: 600; color: var(--discreto); text-transform: uppercase; letter-spacing: .03em; }
+.barra-predio select { padding: 6px 10px; border-radius: 4px; border: 1px solid var(--borda-forte); background: var(--painel);
+  color: var(--texto); font: inherit; font-size: 1rem; font-weight: 600; }
+.barra-predio select:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+.barra-usuario .botao { padding: 6px 12px; }
+
+@media (max-width: 640px) {
+  .acesso { margin: 16px auto; padding: 20px 16px; }
+  .acesso h1 { font-size: 1.1875rem; }
+  /* No celular a faixa cabe numa linha: o rótulo e o nome saem da vista, mas seguem para leitores de tela. */
+  .barra-contexto { padding: 10px 12px 0; flex-wrap: nowrap; }
+  .barra-predio { flex-wrap: nowrap; min-width: 0; }
+  .barra-predio select { min-width: 0; max-width: 46vw; padding: 6px 8px; }
+  .barra-predio .etiqueta { margin-left: 0; white-space: nowrap; font-size: 0.6875rem; padding: 1px 6px; }
+  .barra-predio label, .barra-usuario .discreto { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; }
+}

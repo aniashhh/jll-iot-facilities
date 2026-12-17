@@ -1,0 +1,268 @@
+.comandos-painel {
+  display: grid;
+  gap: 14px;
+}
+
+.comandos-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.comandos-cabecalho h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.comandos-vigente strong {
+  color: var(--texto);
+}
+
+.comandos-vigente-valor {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 0 4px;
+  margin: 0 -4px;
+  animation: brilho-valor 900ms var(--ease-saida);
+}
+
+.comandos-form {
+  display: grid;
+  gap: 12px;
+}
+
+/* Escolha do valor: atalhos e campo lado a lado, alinhados pela base. */
+.comandos-escolha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+}
+
+.comandos-campo {
+  max-width: 260px;
+  width: 100%;
+}
+
+.comandos-campo input {
+  min-height: 44px;
+  font-size: 1.0625rem;
+}
+
+.comandos-ajuda {
+  font-weight: 400;
+}
+
+/* Ações no fim do formulário: a principal à direita, onde o olhar termina a leitura. */
+.comandos-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  padding-top: 12px;
+  border-top: 1px solid var(--borda);
+}
+
+.comandos-enviar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.comandos-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: girar 700ms linear infinite;
+  flex: none;
+}
+
+.comandos-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.comandos-chip {
+  min-height: 44px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--painel);
+  color: var(--discreto);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur), color var(--dur), background var(--dur), transform var(--dur-rapida) var(--ease-saida);
+}
+
+.comandos-chip:hover {
+  color: var(--texto);
+  border-color: var(--borda-forte);
+}
+
+.comandos-chip:active {
+  transform: scale(.97);
+}
+
+.comandos-chip.ativo {
+  border-color: var(--marca);
+  color: var(--marca-texto);
+  background: var(--marca-clara);
+}
+
+.comandos-chip:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+
+.comandos-explicacao {
+  color: var(--texto);
+  animation: surgir var(--dur) var(--ease-saida) both;
+}
+
+.comandos-erro-campo {
+  font-size: 0.875rem;
+  color: var(--critico);
+  animation: comandos-tremor-a 300ms var(--ease-saida);
+}
+
+.comandos-tremor-a {
+  animation: comandos-tremor-a 300ms var(--ease-saida);
+}
+
+.comandos-tremor-b {
+  animation: comandos-tremor-b 300ms var(--ease-saida);
+}
+
+.comandos-feedback-sucesso {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  animation: surgir var(--dur) var(--ease-saida) both;
+}
+
+.comandos-check {
+  flex: none;
+}
+
+.comandos-check-traco {
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+  animation: comandos-tracar var(--dur) var(--ease-saida) forwards;
+}
+
+.comandos-feedback-erro {
+  animation: comandos-surgir-erro 300ms var(--ease-saida) both;
+}
+
+.comandos-nota {
+  border-top: 1px solid var(--borda);
+  padding-top: 10px;
+}
+
+@keyframes comandos-tracar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Dois keyframes idênticos permitem reexecutar o tremor no input sem remontar o elemento. */
+@keyframes comandos-tremor-a {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes comandos-tremor-b {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes comandos-surgir-erro {
+  0% { opacity: 0; transform: translateX(-5px); }
+  25% { opacity: 1; transform: translateX(5px); }
+  50% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 640px) {
+  .comandos-cabecalho {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .comandos-escolha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .comandos-campo {
+    max-width: none;
+    width: 100%;
+  }
+
+  .comandos-campo input {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* No celular a ação principal fica em cima, ao alcance do polegar. */
+  .comandos-acoes {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .comandos-acoes .botao {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .comandos-presets {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .comandos-chip {
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .comandos-nota {
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 400px) {
+  .comandos-presets {
+    gap: 6px;
+  }
+
+  .comandos-chip {
+    font-size: 0.9375rem;
+  }
+}
+
+.comandos-historico { margin-top: 16px; }
+.comandos-historico h3 { font-size: 1rem; margin: 0 0 6px; }
+.comandos-historico ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.9375rem; }

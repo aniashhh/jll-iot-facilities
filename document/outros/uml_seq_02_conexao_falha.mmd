@@ -1,0 +1,65 @@
+%% Fonte editável — Figura 6: Diagrama de sequência UML da conexão, queda do Wi-Fi e reconexão (Seção 3.4.4, card #166)
+%% Projeto IoT de Monitoramento Predial — JLL x Inteli (Grupo 05 - 2026-2B)
+sequenceDiagram
+    autonumber
+    participant ESP as ESP32-T26-G05<br/>(firmware)
+    participant LED as LED de conectividade<br/>(GPIO 26)
+    participant AP as Ponto de acesso Wi-Fi
+    participant EMQX as Broker EMQX Cloud<br/>(MQTT/TLS 8883)
+    participant PAI as Painel web<br/>de bancada (WSS 8084)
+    participant BCK as Backend Node.js 22<br/>e SQLite (WAL)
+    actor TEC as Técnico / gestor
+
+    ESP->>AP: Associa à rede 2,4 GHz (WPA2)
+    AP-->>ESP: Wi-Fi conectado
+    ESP->>LED: Pisca a 2 Hz (Wi-Fi sem broker)
+    ESP->>EMQX: CONNECT via TLS (usuário esp32-g5, keepalive 15 s, Last Will "offline" QoS 1 retain)
+    EMQX-->>ESP: CONNACK (aceito)
+    ESP->>EMQX: SUBSCRIBE jll/prop-01/ESP32-T26-G05/cmd (QoS 1)
+    EMQX-->>ESP: SUBACK
+    Note right of ESP: A PubSubClient não confere o SUBACK
+    ESP-)EMQX: PUBLISH .../status "online" (retain)
+    ESP->>LED: Aceso (sessão MQTT aberta)
+    par Painel de bancada
+        EMQX-)PAI: Status "online"
+        PAI-->>TEC: Nó online
+    and Plataforma
+        EMQX-)BCK: Status "online"
+        BCK->>BCK: Marca o dispositivo como online no SQLite
+    end
+
+    Note over ESP,AP: Queda do Wi-Fi (hotspot desligado)
+    ESP->>ESP: Encerra a sessão sem DISCONNECT
+    ESP->>LED: Apagado (sem Wi-Fi)
+    Note over ESP: Leituras, LCD, LED RGB e cartão SD seguem funcionando
+    EMQX->>EMQX: Sem PINGREQ por 1,5 × keepalive (cerca de 22 s)
+    par Painel de bancada
+        EMQX-)PAI: Publica o Last Will .../status "offline"
+        PAI-->>TEC: Nó offline e, após 3 intervalos, "sem dados recentes"
+    and Plataforma
+        EMQX-)BCK: Publica o Last Will .../status "offline"
+        BCK->>BCK: Marca o dispositivo como offline e registra o evento
+        BCK->>BCK: Após 3 intervalos sem leitura, o watchdog abre o alerta sem_comunicacao (RN11)
+    end
+
+    loop Enquanto o Wi-Fi estiver fora
+        ESP->>AP: Tenta reconectar em segundo plano
+    end
+    AP-->>ESP: Wi-Fi conectado de novo
+
+    loop Até a sessão MQTT abrir (espera de 5, 10, 20, 40 e até 60 s entre tentativas)
+        ESP->>EMQX: CONNECT via TLS
+        alt Internet disponível e credenciais aceitas
+            EMQX-->>ESP: CONNACK (aceito)
+            ESP->>EMQX: SUBSCRIBE .../cmd (QoS 1) de novo
+            ESP-)EMQX: PUBLISH .../status "online" (retain)
+            EMQX-)PAI: Status "online"
+            EMQX-)BCK: Status "online"
+            BCK->>BCK: Volta a gravar as leituras e encerra o alerta sem_comunicacao
+            ESP->>LED: Aceso
+            PAI-->>TEC: Nó online e leituras voltando
+        else Sem internet ou broker recusou
+            EMQX--xESP: Falha (ex.: estado -2 sem rede, 4 usuário ou senha inválidos)
+            ESP->>ESP: Registra o motivo no Serial e dobra a espera
+        end
+    end

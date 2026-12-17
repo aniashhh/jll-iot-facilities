@@ -1,0 +1,38 @@
+/* Visualizador 3D: modelo à esquerda, peças e detalhes à direita (empilha no celular). */
+.v3d { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); align-items: start; }
+.v3d-palco { display: grid; gap: 6px; }
+.v3d-tela, .v3d-sem-webgl { aspect-ratio: 16 / 9; min-height: 300px; border-radius: 10px; border: 1px solid var(--borda);
+  background: radial-gradient(ellipse at 50% 35%, var(--painel) 0%, var(--painel-2) 70%); overflow: hidden; touch-action: none; }
+.v3d-sem-webgl { display: grid; place-items: center; padding: 24px; text-align: center; color: var(--discreto); }
+.v3d-dica { font-size: 0.875rem; }
+
+.v3d-rotulo-wrap { pointer-events: none; }
+.v3d-rotulo { display: inline-block; white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: var(--painel);
+  color: var(--texto); border: 1px solid var(--marca); box-shadow: var(--sombra-elevada); font-size: 0.875rem; font-weight: 700;
+  animation: surgir var(--dur) var(--ease-saida) backwards; }
+
+.v3d-painel { display: grid; gap: 12px; }
+.v3d-explodir { justify-self: start; }
+.v3d-explodir[aria-pressed="true"] { border-color: var(--marca); color: var(--marca-texto); }
+.v3d-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.v3d-lista button { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--borda-forte); background: var(--painel);
+  color: var(--texto); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  transition: background var(--dur-rapida), border-color var(--dur-rapida), transform var(--dur-rapida) var(--ease-saida); }
+.v3d-lista button:hover { transform: translateY(-1px); border-color: var(--marca); }
+.v3d-lista button[aria-pressed="true"] { background: var(--marca-clara); border-color: var(--marca); color: var(--marca-texto); }
+.v3d-lista button:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+
+.v3d-detalhe { display: grid; gap: 8px; padding: 14px; border-radius: 10px; background: var(--painel-2); border: 1px solid var(--borda);
+  border-left: 4px solid var(--marca); animation: surgir var(--dur) var(--ease-saida) backwards; font-size: 1rem; }
+.v3d-detalhe h4 { margin: 0; font-size: 1.0625rem; }
+.v3d-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 860px) {
+  .v3d { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .v3d-tela, .v3d-sem-webgl { aspect-ratio: 4 / 3; min-height: 240px; }
+  .v3d-explodir, .v3d-acoes .botao { width: 100%; min-height: 44px; }
+  .v3d-lista button { min-height: 44px; }
+}
+.v3d-barra { display: flex; flex-wrap: wrap; gap: 8px; }

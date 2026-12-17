@@ -1,0 +1,34 @@
+classDiagram
+    direction LR
+    class AssetMonitor {
+        +readSensors()
+        +evaluateAlerts()
+        +actuate()
+        +update()
+        +applyWifiScenario(scenario)
+        +telemetry() Telemetry
+    }
+    class WaterFlowSensor {
+        +update()
+        +status() Classification
+    }
+    class EnergySensor {
+        +read()
+        +status() Classification
+    }
+    class WifiMonitor {
+        +connect(timeout)
+        +update()
+        +forceScenario(scenario)
+    }
+    class StatusLed {
+        +indicate(severity)
+        +update()
+    }
+    AssetMonitor o-- WaterFlowSensor
+    AssetMonitor o-- EnergySensor
+    AssetMonitor o-- WifiMonitor
+    AssetMonitor o-- StatusLed
+    FlowSimulator ..> WaterFlowSensor : gera pulsos
+    LcdDashboard ..> AssetMonitor : lê a telemetria
+    SdLogger ..> AssetMonitor : grava a telemetria

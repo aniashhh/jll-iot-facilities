@@ -1,0 +1,34 @@
+%% Fonte editável — Figura 8: Diagrama de sequência UML do comando inválido rejeitado (Seção 3.4.4, card #166)
+%% Projeto IoT de Monitoramento Predial — JLL x Inteli (Grupo 05 - 2026-2B)
+sequenceDiagram
+    autonumber
+    actor OPR as Operador de teste
+    participant CLI as Cliente MQTT externo<br/>(MQTT Explorer)
+    participant EMQX as Broker EMQX Cloud<br/>(MQTT/TLS 8883)
+    participant ESP as ESP32-T26-G05<br/>(firmware)
+
+    Note over CLI,ESP: O painel e o backend validam o comando antes de publicar, este teste simula um cliente que não valida
+    OPR->>CLI: Publica em .../cmd uma mensagem fora do contrato
+    CLI->>EMQX: PUBLISH .../cmd (QoS 1)
+    EMQX-->>CLI: PUBACK
+    EMQX->>ESP: PUBLISH .../cmd (QoS 1)
+    ESP-->>EMQX: PUBACK
+    ESP->>ESP: Copia o payload e o lê com o analisador próprio
+
+    alt Payload vazio ou acima de 160 bytes
+        ESP->>ESP: Rejeita sem ler o conteúdo
+    else JSON incompleto, ex. {"comando":"x"
+        ESP->>ESP: Rejeita: JSON inválido
+    else Campo obrigatório ausente, ex. {"comando":"intervalo_publicacao"}
+        ESP->>ESP: Rejeita: campo ausente
+    else Valor fora da faixa, ex. "valor":99
+        ESP->>ESP: Rejeita: valor fora de 1 a 60
+    else user_id fora do formato, ex. "user_id":"Hank Almeida"
+        ESP->>ESP: Rejeita: valor fora da faixa ou inválido
+    else Comando desconhecido
+        ESP->>ESP: Rejeita: comando desconhecido
+    end
+
+    Note right of ESP: Serial: [CMD REJEITADO] motivo e prévia do payload
+    ESP->>ESP: Incrementa o contador de rejeitados
+    Note over ESP: Intervalo, ciência e publicação seguem inalterados

@@ -1,0 +1,56 @@
+%% Fonte editável — Figura 7: Diagrama de sequência UML dos comandos remotos válidos (Seção 3.4.4, card #166)
+%% Projeto IoT de Monitoramento Predial — JLL x Inteli (Grupo 05 - 2026-2B)
+sequenceDiagram
+    autonumber
+    actor TEC as Técnico / gestor
+    participant PAI as Painel web<br/>de bancada (WSS 8084)
+    participant FRO as Frontend web<br/>(React 19)
+    participant BCK as Backend Node.js 22<br/>e SQLite (WAL)
+    participant EMQX as Broker EMQX Cloud<br/>(MQTT/TLS 8883)
+    participant ESP as ESP32-T26-G05<br/>(firmware)
+    participant LOC as LCD 16x2 I²C<br/>e LED RGB
+
+    TEC->>TEC: Escolhe o comando (intervalo de 10 s ou ciência do alerta)
+    alt Pelo painel de bancada
+        TEC->>PAI: Preenche o valor ou o user_id e clica em enviar
+        PAI->>PAI: Valida o intervalo (inteiro de 1 a 60) ou o user_id (a-z, 0-9, ponto, _ e -)
+        PAI->>EMQX: PUBLISH .../cmd com o JSON, ex. {"comando":"intervalo_publicacao","valor":10} (QoS 1, sem retain)
+        EMQX-->>PAI: PUBACK
+        PAI-->>TEC: "comando enviado"
+    else Pelo frontend web
+        alt Intervalo, pela tela Comandos (gestor)
+            TEC->>FRO: Informa o intervalo e clica em "Aplicar intervalo"
+            FRO->>BCK: POST /api/devices/ESP32-T26-G05/commands (sessão autenticada)
+            BCK->>BCK: Confere perfil e escopo (RBAC), valida o intervalo (RF030) e grava o comando
+        else Ciência, pela tela Chamados (técnico)
+            TEC->>FRO: Clica em "Registrar ciência" no chamado
+            FRO->>BCK: POST /api/alerts/{id}/ack (sessão autenticada)
+            BCK->>BCK: Marca o alerta como ciente com o user_id do token (RF031, RN18) e grava o comando
+        end
+        BCK->>EMQX: PUBLISH .../cmd com o JSON (QoS 1, sem retain)
+        EMQX-->>BCK: PUBACK
+        BCK->>BCK: Atualiza o comando para "publicado"
+        BCK-->>FRO: Resposta com o comando publicado
+        FRO-->>TEC: "Enviado ao nó" na lista de comandos ou no chamado
+    end
+
+    EMQX->>ESP: PUBLISH .../cmd (QoS 1)
+    ESP-->>EMQX: PUBACK
+    ESP->>ESP: Lê o JSON e confere campos e faixa
+
+    alt intervalo_publicacao (RF030)
+        ESP->>ESP: Muda o intervalo para 10 s sem reiniciar
+        Note right of ESP: Serial: [CMD OK] publicacao a cada 10 s (antes: 5 s)
+        ESP-)EMQX: Próximas leituras a cada 10 s
+        EMQX-)PAI: Leituras no novo intervalo
+        EMQX-)BCK: Leituras no novo intervalo
+    else ciencia_alerta (RF031, RN16)
+        alt Há alerta ativo ainda sem ciência
+            ESP->>ESP: Guarda user_id e horário (UTC)
+            ESP->>LOC: "CIENCIA ALERTA" e user_id por 3 s, LED branco por 1 ciclo
+            ESP->>LOC: Volta à tela com "*" e mantém a cor do alerta
+            Note right of ESP: A ciência não apaga o alerta (RN16)
+        else Sem alerta ativo ou ciência já registrada
+            ESP->>ESP: Rejeita e registra o motivo no Serial
+        end
+    end

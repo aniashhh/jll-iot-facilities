@@ -1,0 +1,67 @@
+%% Fonte editável - Figura 3 - Diagrama de blocos da arquitetura do protótipo com as tecnologias (Seção 3.3.6, card #181) | imagem gerada: assets/arquitetura_blocos_prototipo_sprint4.svg (mmdc -b white)
+%% Projeto IoT de Monitoramento Predial - JLL x Inteli (Grupo 05 - 2026-2B)
+flowchart TB
+    subgraph C1["CAMADA 1 - CAMPO: SENSORES E CONDICIONAMENTO (COM FIO)"]
+        S3["<b>YF-S201 (S3) - vazão de água</b><br/>Sensor de efeito Hall, digital por pulsos<br/>1 a 30 L/min, cerca de 450 pulsos/L<br/>Pulso de 5 V reduzido a 3,3 V por divisor 10 kΩ / 20 kΩ"]
+        S2["<b>SCT-013-030 (S2) - corrente AC</b><br/>Transformador de corrente bipartido, analógico<br/>0 a 30 A → 0 a 1 V RMS<br/>Plugue P2 + polarização em 1,65 V (2 × 10 kΩ + 10 µF)"]
+        S5["<b>ZMPT101B + LM358 (S5) - tensão AC</b><br/>Transformador isolado + amplificador, analógico<br/>0 a 250 V AC → senoide com offset de 1,65 V"]
+        S1["<b>BMP280 / BME280 (S1) - temperatura e umidade</b><br/>Sensor digital I²C, endereço 0x76 (alternativo 0x77)<br/>−40 a 85 °C; umidade 0 a 100 % UR só no BME280<br/>Modelo detectado pelo chip ID (0x58 ou 0x60)"]
+        S4["<b>HW-072 (S4) - vibração</b><br/>Chave de vibração com comparador, saída digital DO<br/>Contagem de disparos por segundo: leve de 1 a 4/s, alta a partir de 5/s<br/>Acima de 2.000 disparos indica ruído ou fio solto"]
+    end
+
+    subgraph C2["CAMADA 2 - NÓ IoT DE BORDA (COM FIO)"]
+        MCU["<b>ESP32-WROOM-32U DevKitC V4 (U1 - ESP32-T26-G05)</b><br/>Xtensa LX6 dual-core 240 MHz | 520 KB SRAM | 4 MB flash | ADC 12 bits | Wi-Fi 2,4 GHz + antena 3 dBi<br/>Firmware C++ (Arduino core ESP32 3.3.12 sobre FreeRTOS): WiFiClientSecure (mbedTLS), PubSubClient 2.8,<br/>LiquidCrystal I2C 1.1.2, Adafruit BME280/BMP280, SD/SPI e Ticker<br/>• Contínuo: conta os pulsos de água (GPIO 25) e os disparos de vibração (GPIO 27)<br/>• A cada ciclo (cerca de 1 s): janela de 1.000 amostras/s nos ADCs (RMS), temperatura e umidade por I²C, qualidade (RF003), severidade, LCD, LEDs e CSV<br/>• A cada 5 s (ajustável de 1 a 60 s por comando): publica 9 leituras em JSON via MQTT (água, energia, RSSI, temperatura e vibração)"]
+        SW1["<b>Botão de modo (SW1)</b><br/>Debounce por hardware: RC 10 kΩ + 2,2 µF (τ = 22 ms)<br/>Troca as 5 telas do LCD e avança o boot"]
+        LCD1["<b>LCD 16x2 HD44780 + módulo I²C PCF8574 (0x27)</b><br/>Conversor de nível LS1 (3,3 V ↔ 5 V)<br/>Telas: Wi-Fi/MQTT (RSSI, sessão) | Água (L/min, L) | Energia (V, A, W, Wh) |<br/>Cartão SD | Ambiente (°C, % UR, vibração) | checklist de boot"]
+        LED1["<b>LED RGB (LED1)</b><br/>PWM (LEDC) com 3 × 220 Ω<br/>Estado da água e do nó: verde normal | amarelo fluxo lento |<br/>laranja limite excedido | vermelho repouso | roxo falha de sensor | branco ciência"]
+        LED2["<b>LED de conectividade (LED2)</b><br/>Saída digital com 220 Ω, pisca por Ticker<br/>Apagado sem Wi-Fi | 2 Hz sem broker | aceso com MQTT"]
+        SD1["<b>Módulo MicroSD + cartão 32 GB (SD1/SD2)</b><br/>FAT32, /dados_sensores.csv a 1 Hz, com temperatura, umidade e vibração<br/>Sem cartão: buffer em RAM"]
+        PS1["<b>Fonte 5 V / 2 A (PS1)</b><br/>Micro-USB"]
+    end
+
+    subgraph C3["CAMADA 3 - REDE E HORÁRIO (SEM FIO)"]
+        AP["<b>Ponto de acesso Wi-Fi</b><br/>IEEE 802.11 b/g/n, 2,4 GHz, WPA2-PSK<br/>RSSI mínimo de −85 dBm (RNF22)"]
+        NTP["<b>Servidor NTP (pool.ntp.org)</b><br/>UDP 123, horário UTC (RFC 5905)"]
+    end
+
+    subgraph C4["CAMADA 4 - NUVEM: BROKER MQTT E PLATAFORMA"]
+        BROKER["<b>EMQX Cloud - plano Serverless</b><br/>MQTT 3.1.1 | TLS 1.2+ com CA DigiCert Global Root G2<br/>Porta 8883 (MQTT/TLS, nó e backend) e 8084 (WebSocket TLS /mqtt, painel)<br/>Usuário e senha por cliente: esp32-g5 (nó), backend-g5 (backend), painel-g5 (painel)<br/>Tópicos: jll/prop-01/ESP32-T26-G05/grandeza (QoS 0) | .../status (Last Will QoS 1 retido) | .../cmd (QoS 1)"]
+        INGEST["<b>Ingestão MQTT e Watchdog do backend</b><br/>Cliente MQTT 3.1.1 TLS 1.2+ nativo que assina jll/# (QoS 1) e publica .../cmd (QoS 1)<br/>Credencial própria (RN19), anti-flood por dispositivo e watchdog RN11 (sem_comunicacao)"]
+        API["<b>Backend Node.js 22 (src/backend)</b><br/>Validação do JSON (RF008, RN04, RN12) e motor de regras de alerta (RF020)<br/>API REST + SSE na porta 3001 (cerca de 30 rotas)<br/>Login com scrypt, sessão de 30 min e perfis por escopo (RN18, RNF16)"]
+        DB["<b>SQLite 3 em modo WAL (node:sqlite)</b><br/>13 tabelas: leituras, dispositivos, sensores,<br/>regras, alertas, comandos, usuários e auditoria (RF009, RF023)"]
+    end
+
+    subgraph C5["CAMADA 5 - INTERFACES DO USUÁRIO"]
+        PAINEL["<b>Painel web de bancada</b><br/>HTML5 + JavaScript + MQTT.js 5.10.1, no navegador<br/>Status online/offline, idade dos dados, 7 grandezas<br/>com cores e minigráficos, envio de comandos"]
+        DASH["<b>Frontend web - React 19 + Vite 6 (src/frontend)</b><br/>Gráficos com Recharts: estado atual, histórico, alertas com ciência<br/>e comandos remotos; recebe as leituras por SSE e consulta a API se o canal cair"]
+    end
+
+    S3 -- "Pulso digital 3,3 V | GPIO 25 (interrupção)" --> MCU
+    S2 -- "Analógico 0 a 1 V AC + 1,65 V DC | GPIO 34 (ADC1)" --> MCU
+    S5 -- "Analógico com offset 1,65 V | GPIO 35 (ADC1)" --> MCU
+    S1 <-- "I²C | GPIO 21 SDA / 22 SCL" --> MCU
+    S4 -- "Digital DO 3,3 V | GPIO 27" --> MCU
+
+    PS1 -- "USB 5 V" --> MCU
+    SW1 -- "Digital filtrado RC | GPIO 32" --> MCU
+    MCU -- "I²C 100 kHz | GPIO 21/22 via LS1" --> LCD1
+    MCU -- "PWM | GPIO 4, 16 e 17" --> LED1
+    MCU -- "Digital | GPIO 26" --> LED2
+    MCU <-- "SPI 4 MHz | GPIO 5, 18, 19 e 23" --> SD1
+
+    MCU <-- "Wi-Fi 802.11 b/g/n 2,4 GHz" --> AP
+    AP <-- "Internet | NTP UDP 123" --> NTP
+    AP <-- "Internet | MQTT sobre TLS, porta 8883<br/>publica leituras e status, assina .../cmd" --> BROKER
+
+    BROKER <-- "Internet | MQTT sobre WebSocket TLS, porta 8084<br/>assina .../#, publica .../cmd" --> PAINEL
+    BROKER <-- "MQTT sobre TLS, porta 8883 | assina jll/#, publica .../cmd" --> INGEST
+    INGEST -- "Leituras recebidas" --> API
+    API <-- "SQL (node:sqlite)" --> DB
+    API <-- "HTTP/JSON + SSE, porta 3001<br/>(HTTPS na implantação)" --> DASH
+
+    %% Ligações invisíveis só para empilhar as camadas na ordem 1 → 5
+    S2 ~~~ SW1
+    S2 ~~~ PS1
+    LCD1 ~~~ AP
+    NTP ~~~ BROKER
+    API ~~~ PAINEL

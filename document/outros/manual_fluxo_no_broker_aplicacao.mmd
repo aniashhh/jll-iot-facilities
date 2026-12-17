@@ -1,0 +1,7 @@
+flowchart LR
+    N["Nó ESP32"] -- "MQTT/TLS 8883<br>leituras e status" --> B["Broker EMQX Cloud"]
+    B -- "comandos (.../cmd)" --> N
+    B -- "MQTT/TLS 8883<br>assina jll/#" --> K["Backend Node.js"]
+    K -- "publica .../cmd" --> B
+    K <--> D[("SQLite (WAL)")]
+    F["Frontend React<br>(navegador)"] -- "HTTP/JSON (REST)" --> K

@@ -1,0 +1,98 @@
+/* Perfil do prédio: blocos empilhados, andares desenhados como um corte do prédio. */
+.perfil { display: grid; gap: 16px; }
+.perfil-cabecalho { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-start; justify-content: space-between; }
+.perfil-cabecalho .discreto { max-width: 60ch; }
+
+.perfil-papel { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 8px;
+  background: var(--painel-2); border: 1px solid var(--borda); }
+.perfil-papel .discreto { padding: 0 8px; font-size: 0.8125rem; }
+.perfil-papel button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 6px; background: none;
+  color: var(--discreto); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+  transition: background var(--dur) var(--ease-saida), color var(--dur); }
+.perfil-papel button[aria-pressed="true"] { background: var(--painel); color: var(--texto); box-shadow: var(--sombra); }
+.perfil-papel button:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+.perfil-aviso { padding: 10px 14px; border-radius: 6px; background: var(--atencao-claro); color: var(--texto);
+  border-left: 4px solid var(--atencao); font-size: 0.9375rem; }
+
+.perfil-bloco { display: grid; gap: 12px; }
+.perfil-bloco h3 { font-size: 1rem; }
+.perfil-campos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.perfil-acoes { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.perfil-feedback { margin-top: 0; animation: surgir var(--dur) var(--ease-saida) backwards; }
+
+/* Andares */
+.perfil-andares { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.perfil-andar { display: grid; gap: 10px; padding: 12px 14px; border-radius: 8px; background: var(--painel);
+  border: 1px solid var(--borda); border-left: 4px solid var(--borda-forte);
+  transition: box-shadow var(--dur) var(--ease-saida), transform var(--dur) var(--ease-saida); }
+.perfil-andar:hover { box-shadow: var(--sombra-elevada); }
+.perfil-andar.subsolo { background: var(--painel-2); border-left-color: var(--neutro); }
+.perfil-andar-topo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.perfil-andar h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font-size: 1rem; }
+.perfil-andar h4 .discreto { font-weight: 400; font-size: 0.875rem; }
+.perfil-andar-acoes { display: flex; gap: 4px; }
+.perfil-solo { display: flex; align-items: center; gap: 10px; color: var(--discreto); font-size: 0.8125rem;
+  text-transform: uppercase; letter-spacing: .06em; }
+.perfil-solo::before, .perfil-solo::after { content: ""; flex: 1; border-top: 2px solid var(--discreto); }
+
+.perfil-icone { display: inline-grid; place-items: center; min-width: 36px; min-height: 36px; border-radius: 6px;
+  border: 1px solid var(--borda); background: var(--painel); color: var(--texto); font: inherit; font-size: 1rem; cursor: pointer;
+  transition: background var(--dur-rapida), border-color var(--dur-rapida), transform var(--dur-rapida) var(--ease-saida); }
+.perfil-icone:hover:not(:disabled) { background: var(--neutro-claro); border-color: var(--borda-forte); transform: translateY(-1px); }
+.perfil-icone:disabled { opacity: .35; cursor: not-allowed; }
+.perfil-icone:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+
+/* Ambientes */
+.perfil-ambientes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.perfil-ambiente { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 4px 6px 4px 12px;
+  border-radius: 999px; border: 1px solid var(--borda); background: var(--painel-2); }
+.perfil-ambiente-nome { font-weight: 600; font-size: 0.9375rem; }
+.perfil-ambiente-acoes { display: inline-flex; gap: 2px; }
+.perfil-ambiente .perfil-icone { min-width: 30px; min-height: 30px; border-radius: 999px; font-size: 0.875rem; }
+
+.perfil-inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.perfil-inline .campo { flex: 1 1 180px; }
+.perfil-novo-andar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: flex-end; padding-top: 12px; border-top: 1px dashed var(--borda); }
+.perfil-novo-andar .campo { flex: 1 1 200px; }
+.perfil-checkbox { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: 0.9375rem; cursor: pointer; }
+.perfil-checkbox input { width: 18px; height: 18px; accent-color: var(--marca); }
+
+.perfil-confirmacao { display: grid; gap: 8px; padding: 10px 12px; border-radius: 6px; background: var(--critico-claro);
+  border: 1px solid var(--critico); animation: surgir var(--dur) var(--ease-saida) backwards; }
+.perfil-confirmacao p { font-weight: 600; }
+.botao.perfil-perigo { background: var(--critico); border-color: var(--critico); color: var(--sobre-marca); }
+
+/* Sensores */
+.perfil-sensores { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.perfil-sensor-linha { display: grid; gap: 8px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--borda);
+  background: var(--painel-2); grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
+.perfil-sensor-linha > .perfil-confirmacao, .perfil-sensor-linha > .perfil-feedback { grid-column: 1 / -1; }
+.perfil-sensor-info { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.perfil-sensor-info .discreto { flex-basis: 100%; }
+
+/* "+ Sensor" no chip do ambiente: ação principal do chip, por isso em destaque. */
+.perfil-adicionar-sensor { min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px dashed var(--marca);
+  background: none; color: var(--marca-texto); font: inherit; font-size: 0.875rem; font-weight: 700; cursor: pointer;
+  transition: background var(--dur-rapida); }
+.perfil-adicionar-sensor:hover:not(:disabled) { background: var(--marca-clara); }
+.perfil-adicionar-sensor:disabled { opacity: .4; cursor: not-allowed; }
+.perfil-adicionar-sensor:focus-visible { outline: 2px solid var(--marca); outline-offset: 2px; }
+.perfil-novo-sensor { padding: 8px; border-radius: 8px; border: 1px dashed var(--marca); background: var(--marca-clara);
+  animation: surgir var(--dur) var(--ease-saida) backwards; }
+
+.perfil-esqueleto { min-height: 160px; display: grid; place-items: center; color: var(--discreto); }
+.perfil-ver-inicio { justify-self: start; }
+
+/* Texto só para leitor de tela (rótulos dos campos de edição inline). */
+.perfil-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .perfil-sensor-linha { grid-template-columns: 1fr; }
+  .perfil-adicionar-sensor { min-height: 40px; }
+  .perfil-papel { width: 100%; }
+  .perfil-papel button { flex: 1; min-height: 44px; }
+  .perfil-andar-acoes { width: 100%; justify-content: flex-end; }
+  .perfil-icone { min-width: 44px; min-height: 44px; }
+  .perfil-ambiente .perfil-icone { min-width: 40px; min-height: 40px; }
+  .perfil-inline .botao, .perfil-novo-andar .botao, .perfil-acoes .botao, .perfil-ver-inicio { flex: 1 1 100%; min-height: 44px; }
+}
