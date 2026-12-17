@@ -1,5 +1,6 @@
 // Camada única de acesso a dados do frontend. Com VITE_API_URL no .env, telemetria, histórico, alertas e ciência
-// vêm do backend real (src/backend); sem ela, tudo usa os dados simulados de mockTelemetria.js.
+// vêm do backend real (src/backend). Sem ela, o npm run dev usa os dados simulados (mockLogin.js e
+// mockTelemetria.js) e o build de produção mostra a tela de configuração (#229).
 //
 // Rotas do backend usadas (guia: document/outros/guia_api_integracao_front_back.md):
 //   POST /api/auth/login                     { user_id, senha } -> { access_token, user: { user_id, perfil } }
@@ -18,11 +19,7 @@
 //   GET  /api/properties/{id}/export.csv     exportação CSV fiel das leituras reais da propriedade (RN21)
 //
 // As respostas são convertidas aqui para o formato que os componentes já usam, então eles não mudam com a API.
-// Comentários de chamado e chat continuam simulados em mockColaboracao.js.
-import {
-  alertasMock, cienciaMock, comandoMock, historicoMock, loginMock, perfilMock, salvarPerfilMock, telemetriaMock,
-} from './mockTelemetria.js'
-import { exportarCsvMock, sustentabilidadeMock } from './mockSustentabilidade.js'
+// Comentários de chamado e chat ficam salvos só no navegador (mockColaboracao.js), porque o backend não tem rotas para eles.
 import {
   assinarColaboracaoMock, comentarMock, comentariosMock, enviarChatMock, mensagensChatMock,
 } from './mockColaboracao.js'
@@ -38,6 +35,12 @@ export const API_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, '') ?? ''
 export const DEVICE_ID = import.meta.env.VITE_DEVICE_ID ?? 'ESP32-T26-G05'
 export const PROPRIEDADE_ID = import.meta.env.VITE_PROPRIEDADE_ID ?? 'prop-01'
 export const USANDO_MOCK = !API_URL
+// Build de produção sem VITE_API_URL: o painel não tem de onde tirar os dados e mostra como configurar.
+export const FALTA_CONFIGURAR_API = USANDO_MOCK && !import.meta.env.DEV
+
+// Dados simulados em arquivos separados, baixados só quando um prédio demonstrativo é aberto (ou no npm run dev).
+const mockTelemetria = () => import('./mockTelemetria.js')
+const mockSustentabilidade = () => import('./mockSustentabilidade.js')
 
 // Prédios sem nó cadastrado no backend (simulado: true em acesso.js) seguem com dados demonstrativos rotulados.
 const NOS_SIMULADOS = new Set(PREDIOS.filter((p) => p.simulado).map((p) => p.deviceId))
@@ -99,7 +102,14 @@ const dispositivo = (deviceId) => `/api/devices/${encodeURIComponent(deviceId)}`
 
 // Login: devolve { user_id, perfil } (perfil: tecnico | gestor | analista_sustentabilidade) e guarda o token.
 export async function entrar(login, senha) {
-  if (USANDO_MOCK) return loginMock(login, senha)
+  if (USANDO_MOCK) {
+    // O login de demonstração (senha fixa) só existe no npm run dev: o Vite remove este bloco do build de produção.
+    if (import.meta.env.DEV) {
+      const { loginMock } = await import('./mockLogin.js')
+      return loginMock(login, senha)
+    }
+    throw new Error('Painel sem VITE_API_URL: configure a URL da API e gere o build de novo.')
+  }
   try {
     const resposta = await requisitar('/api/auth/login', {
       method: 'POST', body: JSON.stringify({ user_id: login, senha }),
@@ -120,7 +130,7 @@ export function encerrarSessao() {
 // ---------- Telemetria e histórico ----------
 
 export async function buscarTelemetria(deviceId = DEVICE_ID) {
-  if (noSimulado(deviceId)) return telemetriaMock(deviceId)
+  if (noSimulado(deviceId)) return (await mockTelemetria()).telemetriaMock(deviceId)
   return converterTelemetria(await requisitar(`${dispositivo(deviceId)}/latest`))
 }
 
@@ -129,7 +139,7 @@ const isoSemMs = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z')
 
 // fimMs (opcional): fim do intervalo escolhido pelo usuário; a janela vai de fimMs - janelaMin até fimMs.
 export async function buscarHistorico(grandeza, janelaMin, deviceId = DEVICE_ID, fimMs) {
-  if (noSimulado(deviceId)) return historicoMock(grandeza, janelaMin, deviceId, fimMs)
+  if (noSimulado(deviceId)) return (await mockTelemetria()).historicoMock(grandeza, janelaMin, deviceId, fimMs)
   const ate = fimMs ?? Date.now()
   const query = new URLSearchParams({
     grandeza, from: isoSemMs(ate - janelaMin * 60_000), to: isoSemMs(ate), limit: String(LIMITE_LEITURAS),
@@ -151,7 +161,7 @@ async function sensoresDo(deviceId) {
 }
 
 export async function buscarAlertas(deviceId = DEVICE_ID) {
-  if (noSimulado(deviceId)) return alertasMock(deviceId)
+  if (noSimulado(deviceId)) return (await mockTelemetria()).alertasMock(deviceId)
   const [{ alerts }, sensores] = await Promise.all([
     requisitar(`/api/alerts?${new URLSearchParams({ deviceId })}`),
     sensoresDo(deviceId),
@@ -163,7 +173,10 @@ export async function buscarAlertas(deviceId = DEVICE_ID) {
 // entregueAoNo: true quando o ciencia_alerta foi publicado para o nó, false quando a publicação falhou
 // e null quando o backend está sem broker (a ciência fica registrada só no sistema).
 export async function registrarCiencia(alertaId, userId, deviceId = DEVICE_ID) {
-  if (noSimulado(deviceId)) return { ...(await cienciaMock(alertaId, userId)), entregueAoNo: null }
+  if (noSimulado(deviceId)) {
+    const { cienciaMock } = await mockTelemetria()
+    return { ...(await cienciaMock(alertaId, userId)), entregueAoNo: null }
+  }
   const { command_dispatched: entregueAoNo } = await requisitar(
     `/api/alerts/${encodeURIComponent(alertaId)}/ack`, { method: 'POST' },
   )
@@ -177,6 +190,7 @@ export async function registrarCiencia(alertaId, userId, deviceId = DEVICE_ID) {
 // Devolve { id, valor, status, em }: status "publicado" quando o comando chegou ao broker.
 export async function enviarIntervalo(segundos, deviceId = DEVICE_ID) {
   if (noSimulado(deviceId)) {
+    const { comandoMock } = await mockTelemetria()
     const resposta = await comandoMock({ comando: 'intervalo_publicacao', valor: segundos, device_id: deviceId })
     return { id: null, comando: resposta.comando, valor: resposta.valor, status: 'publicado', em: resposta.em }
   }
@@ -240,13 +254,13 @@ export function assinarTempoReal(tipo, callback) {
 const propriedade = (propriedadeId) => `/api/properties/${encodeURIComponent(propriedadeId)}`
 
 export async function buscarPerfil(propriedadeId = PROPRIEDADE_ID) {
-  if (propriedadeSimulada(propriedadeId)) return perfilMock(propriedadeId)
+  if (propriedadeSimulada(propriedadeId)) return (await mockTelemetria()).perfilMock(propriedadeId)
   const { profile } = await requisitar(`${propriedade(propriedadeId)}/profile`)
   return profile
 }
 
 export async function salvarPerfil(perfil, propriedadeId = PROPRIEDADE_ID) {
-  if (propriedadeSimulada(propriedadeId)) return salvarPerfilMock(perfil, propriedadeId)
+  if (propriedadeSimulada(propriedadeId)) return (await mockTelemetria()).salvarPerfilMock(perfil, propriedadeId)
   const { profile } = await requisitar(`${propriedade(propriedadeId)}/profile`, {
     method: 'PUT',
     body: JSON.stringify(perfil),
@@ -256,7 +270,7 @@ export async function salvarPerfil(perfil, propriedadeId = PROPRIEDADE_ID) {
 
 export async function buscarSustentabilidade(propriedadeId, de, ate) {
   if (propriedadeSimulada(propriedadeId)) {
-    const simulado = await sustentabilidadeMock(propriedadeId, de, ate)
+    const simulado = await (await mockSustentabilidade()).sustentabilidadeMock(propriedadeId, de, ate)
     return { ...simulado, fonte: 'simulado' }
   }
   const query = new URLSearchParams({
@@ -268,7 +282,7 @@ export async function buscarSustentabilidade(propriedadeId, de, ate) {
 }
 
 export async function baixarCsvSustentabilidade(propriedadeId, de, ate) {
-  if (propriedadeSimulada(propriedadeId)) return exportarCsvMock(propriedadeId, de, ate)
+  if (propriedadeSimulada(propriedadeId)) return (await mockSustentabilidade()).exportarCsvMock(propriedadeId, de, ate)
   const query = new URLSearchParams({
     from: `${de}T00:00:00Z`,
     to: `${ate}T23:59:59Z`,
@@ -276,9 +290,9 @@ export async function baixarCsvSustentabilidade(propriedadeId, de, ate) {
   return requisitar(`${propriedade(propriedadeId)}/export.csv?${query}`, {}, { formato: 'texto' })
 }
 
-// ---------- Colaboração (ainda local — fora do escopo do backend) ----------
+// ---------- Colaboração (salva só no navegador) ----------
 
-// Comentários de um chamado e chat: rotas ainda não existem no backend.
+// Comentários de um chamado e chat: o backend ainda não tem rotas para eles, então ficam no localStorage.
 export function buscarComentarios(alertaId) {
   return comentariosMock(alertaId)
 }

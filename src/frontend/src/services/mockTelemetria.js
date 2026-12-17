@@ -1,4 +1,6 @@
-// Dados simulados enquanto a API real não está integrada. Segue o contrato de api.js.
+// Dados simulados no formato de api.js: valem para todo o painel no npm run dev sem VITE_API_URL e, com a API
+// ligada, só para os prédios demonstrativos (simulado: true em config/acesso.js). api.js carrega este arquivo
+// com import() dinâmico, só quando ele é necessário.
 // Cenários pela URL, para demonstrar os estados do painel:
 //   ?cenario=offline          -> nó marcado offline pelo Last Will
 //   ?cenario=sem-comunicacao  -> nó online, mas última leitura antiga (RN11)
@@ -133,17 +135,6 @@ export async function comandoMock(comando) {
 }
 
 // Perfil do prédio simulado: guardado no navegador para as edições do gestor sobreviverem ao recarregar.
-// shortcut: logins fixos de demonstração até POST /api/auth/login estar integrado; remover junto com o mock.
-const LOGINS_SIMULADOS = { 'arthur.gestor': 'gestor', 'arthur.analista': 'analista_sustentabilidade', 'arthur.tecnico': 'tecnico' }
-const SENHA_SIMULADA = '1234'
-
-export async function loginMock(login, senha) {
-  await esperar(LATENCIA_MS)
-  const perfil = LOGINS_SIMULADOS[login]
-  if (!perfil || senha !== SENHA_SIMULADA) throw new Error('Login ou senha inválidos.')
-  return { user_id: login, perfil }
-}
-
 const chavePerfil = (propriedadeId) => `painel-g05-perfil-mock-${propriedadeId}`
 
 // Cada prédio tem o próprio perfil; o da bancada usa o modelo padrão e os demais recebem o nome do prédio.

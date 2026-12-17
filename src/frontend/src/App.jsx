@@ -14,7 +14,7 @@ import { PerfilSection } from './components/PerfilSection.jsx'
 import { ReadingCard } from './components/ReadingCard.jsx'
 import { SeletorPredio } from './components/SeletorPredio.jsx'
 import { SustentabilidadeSection } from './components/SustentabilidadeSection.jsx'
-import { TelaLogin } from './components/TelaLogin.jsx'
+import { TelaConfiguracao, TelaLogin } from './components/TelaLogin.jsx'
 import { BotaoTutorial } from './components/Tutorial.jsx'
 import { GRANDEZAS, GRUPOS, INTERVALOS_ATE_SEM_COMUNICACAO } from './config/grandezas.js'
 import { SECOES, predioPorId, prediosDo } from './config/acesso.js'
@@ -22,7 +22,7 @@ import { useNotificacoes } from './hooks/useNotificacoes.js'
 import { usePerfil } from './hooks/usePerfil.js'
 import { usePreferencias } from './hooks/usePreferencias.js'
 import { useTelemetria } from './hooks/useTelemetria.js'
-import { USANDO_MOCK, aoExpirarSessao, encerrarSessao } from './services/api.js'
+import { FALTA_CONFIGURAR_API, USANDO_MOCK, aoExpirarSessao, encerrarSessao } from './services/api.js'
 import { situacaoComunicacao } from './utils/telemetria.js'
 
 // Manual (markdown, sanitização e 3D) só é baixado quando a aba é aberta.
@@ -132,7 +132,7 @@ export default function App() {
         {pularConteudo}
         <Header {...opcoesHeader} />
         <main id="conteudo" tabIndex={-1}>
-          <TelaLogin aoEntrar={entrar} aviso={avisoLogin} />
+          {FALTA_CONFIGURAR_API ? <TelaConfiguracao /> : <TelaLogin aoEntrar={entrar} aviso={avisoLogin} />}
         </main>
       </>
     )

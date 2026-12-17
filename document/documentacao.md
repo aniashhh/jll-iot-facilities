@@ -305,13 +305,13 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 &ensp;A matriz de riscos identifica e prioriza os eventos incertos que podem afetar o projeto, posicionando cada um conforme sua probabilidade e seu impacto. As ameaças podem prejudicar a entrega da plataforma IoT para a JLL, e as oportunidades podem ampliar o valor da solução. As cores indicam o nível de atenção: vermelho para alta prioridade, amarelo para moderada e verde para baixa. Assim, a equipe direciona esforços e planeja ações preventivas desde o início.
 
-&ensp;A Imagem 4 apresenta a matriz, com as ameaças e as oportunidades posicionadas por probabilidade e impacto.
+&ensp;A Imagem 4 apresenta a matriz, com as ameaças (A1 a A4) e as oportunidades (O1 a O5) posicionadas por probabilidade e impacto. As probabilidades são estimativas do grupo: 70% para o que é provável, 50% para o que tem a mesma chance de ocorrer ou não e 30% para o que é possível, mas pouco provável no prazo do projeto.
 
 <div align="center">
 
 **Imagem 4 - Matriz de Riscos**
 
-<img src="../assets/matriz_riscos.png" alt="Matriz de Riscos" width="100%">
+<img src="../assets/matriz_riscos.png" alt="Matriz de riscos com as ameaças A1 a A4 e as oportunidades O1 a O5, por probabilidade e impacto" width="100%">
 
 <sup>Fonte: Elaborado pelos autores (2026)</sup>
 
@@ -319,19 +319,19 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 #### Ameaças
 
-&ensp;O risco mais crítico é o **escopo maior que o prazo** (70%, impacto muito alto). O MVP reúne monitoramento em tempo real, dashboards, notificações e comparação entre propriedades, e tentar entregar tudo com a mesma profundidade pode inviabilizar um protótipo funcional.
+&ensp;O risco mais crítico é o **escopo maior que o prazo** (A1, 70%, impacto muito alto). O MVP reúne monitoramento em tempo real, dashboards, notificações e comparação entre propriedades, e tentar entregar tudo com a mesma profundidade pode inviabilizar um protótipo funcional.
 
-&ensp;Os **falsos alertas por limiares mal definidos** (70%, impacto moderado) surgem porque, sem dados reais, os limites de temperatura, vibração e consumo tendem a ser estimados. Alertas em excesso ou em falta fazem as equipes ignorarem as notificações, mas os limites podem ser ajustados ao longo dos testes.
+&ensp;Os **falsos alertas por limiares mal definidos** (A2, 70%, impacto moderado) surgem porque, sem dados reais, os limites de temperatura, vibração e consumo tendem a ser estimados. Alertas em excesso ou em falta fazem as equipes ignorarem as notificações, mas os limites podem ser ajustados ao longo dos testes.
 
-&ensp;A **queda da conexão com a internet** (50%, impacto alto) é provável em redes de teste e apresentação e interrompe o envio de dados em tempo real, núcleo da solução. Já o **defeito em sensores** (30%, impacto moderado) pode ocorrer pelo manuseio frequente, mas as peças são substituíveis.
+&ensp;A **queda da conexão com a internet** (A3, 50%, impacto alto) pode ocorrer em redes de teste e apresentação e interrompe o envio de dados em tempo real, núcleo da solução. Já o **defeito em sensores** (A4, 30%, impacto moderado) pode ocorrer pelo manuseio frequente, mas as peças são substituíveis.
 
 #### Oportunidades
 
-&ensp;A **detecção de vazamentos por padrão de consumo** (70%, impacto alto) identifica uso de água fora do horário de ocupação. Ela depende apenas dos dados que o MVP já coleta e reduz desperdícios, apoiando as metas de sustentabilidade da JLL.
+&ensp;A **detecção de vazamentos por padrão de consumo** (O1, 70%, impacto alto) identifica uso de água fora do horário de ocupação. Ela depende apenas dos dados que o MVP já coleta e reduz desperdícios, apoiando as metas de sustentabilidade da JLL.
 
-&ensp;O acesso a **sensores de parceiros da JLL** (50%, impacto alto) aumentaria o realismo dos testes, já que a empresa trabalha com fornecedores de IoT. A **integração com sistemas BMS existentes** (50%, impacto moderado) permitiria aproveitar dados já coletados nos edifícios, mas é um ganho complementar, pois o MVP funciona de forma independente.
+&ensp;O acesso a **sensores de parceiros da JLL** (O2, 50%, impacto alto) aumentaria o realismo dos testes, já que a empresa trabalha com fornecedores de IoT. A **integração com sistemas BMS existentes** (O3, 50%, impacto moderado) permitiria aproveitar dados já coletados nos edifícios, mas é um ganho complementar, pois o MVP funciona de forma independente. A chance é de 50% porque os edifícios podem já ter um BMS, mas o acesso depende da autorização do cliente e do protocolo de cada fornecedor, e nenhum dos dois foi confirmado.
 
-&ensp;A **base para LEED e faturas** (30%, impacto alto) permitiria evoluir o protótipo além do MVP, se houver tempo no cronograma. Por fim, a **adoção da solução pela JLL** (30%, impacto muito alto) depende de decisões externas à equipe, mas pode tornar o MVP a base da plataforma própria que a empresa busca construir.
+&ensp;A **base para LEED e faturas** (O4, 30%, impacto alto) permitiria evoluir o protótipo além do MVP, se houver tempo no cronograma. Por fim, a **adoção da solução pela JLL** (O5, 30%, impacto muito alto) depende de decisões externas à equipe, mas pode tornar o MVP a base da plataforma própria que a empresa busca construir.
 
 ### 3.1.6. Política de Privacidade de acordo com a LGPD (sprint 1)	
 
@@ -419,7 +419,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 &ensp;Em projetos IoT, a BOM cobre o hardware (sensores, microcontrolador, comunicação) e os materiais complementares (cabos, conectores, montagem). Neste projeto, ela permite estimar o custo do protótipo, replicá-lo em testes e, futuramente, ampliar o número de dispositivos.
 
-&ensp;A seguir, a lista de materiais do nó de monitoramento da plataforma para a JLL, atualizada para a Revisão 4 (Sprint 4) a partir da montagem física da bancada e da pesquisa de mercado de componentes de prateleira ([`outros/pesquisa_mercado_prateleira.md`](outros/pesquisa_mercado_prateleira.md)). Cada nó reúne um ESP32-WROOM-32U com antena externa, que oferece processamento e Wi-Fi<sup>[45](#ref45)</sup>; o GY-BME280-3.3, que mede temperatura e umidade<sup>[46](#ref46)</sup>; o transformador de corrente bipartido SCT-013-030 (30 A : 1 V) com resistor de carga embutido para medição não invasiva de corrente em circuitos de 20 A<sup>[47](#ref47)</sup>; o módulo de tensão AC isolado AC_Voltage_LM358_V3 / ZMPT101B, que afere a forma de onda da rede para o cálculo da potência (P = V<sub>RMS</sub> × I<sub>RMS</sub>) e do consumo em Wh (RN09, RF001); e o YF-S201, sensor de fluxo de água de 1/2", que mede a vazão por pulsos<sup>[48](#ref48)</sup>. Cada nó reúne ainda o HW-072, módulo de vibração com chave de mola e saída digital, que detecta a vibração de motores e bombas e permite calcular a taxa de disparos por segundo (RF001). O BME280 também mede pressão, que nenhum requisito usa; ele foi escolhido pela temperatura e pela umidade, já que as condições do ambiente influenciam o desgaste dos equipamentos, como os de climatização (HVAC)<sup>[1](#ref1)</sup>. Os dois sensores foram montados na bancada da Sprint 4 ([`outros/esquema_pinagem_protoboard.md`](outros/esquema_pinagem_protoboard.md)): o S1 no barramento I²C e o S4 no GPIO 27. O módulo de temperatura da bancada veio com o chip BMP280, que mede só temperatura; a umidade fica indisponível até a troca pelo BME280 da lista, que o firmware reconhece automaticamente. O Quadro 2 identifica a revisão desta lista, e o Quadro 3 detalha cada componente, com quantidade, referência, fornecedor e custo.
+&ensp;A seguir, a lista de materiais do nó de monitoramento da plataforma para a JLL, atualizada para a Revisão 4 (Sprint 4) a partir da montagem física da bancada e da pesquisa de mercado de componentes de prateleira ([`outros/pesquisa_mercado_prateleira.md`](outros/pesquisa_mercado_prateleira.md)). Cada nó reúne um ESP32-WROOM-32U com antena externa, que oferece processamento e Wi-Fi<sup>[45](#ref45)</sup>; o GY-BME280-3.3, que mede temperatura e umidade<sup>[46](#ref46)</sup>; o transformador de corrente bipartido SCT-013-030 (30 A : 1 V) com resistor de carga embutido para medição não invasiva de corrente em circuitos de 20 A<sup>[47](#ref47)</sup>; o módulo de tensão AC isolado AC_Voltage_LM358_V3 / ZMPT101B, que afere a forma de onda da rede para o cálculo da potência (P = V<sub>RMS</sub> × I<sub>RMS</sub>) e do consumo em Wh (RN09, RF001); e o YF-S201, sensor de fluxo de água de 1/2", que mede a vazão por pulsos<sup>[48](#ref48)</sup>. Cada nó reúne ainda o HW-072, módulo de vibração com chave de mola e saída digital, que detecta a vibração de motores e bombas e permite calcular a taxa de disparos por segundo (RF001). O BME280 também mede pressão, que nenhum requisito usa; ele foi escolhido pela temperatura e pela umidade, já que as condições do ambiente influenciam o desgaste dos equipamentos, como os de climatização (HVAC)<sup>[1](#ref1)</sup>. Os dois sensores foram montados na bancada da Sprint 4 ([`outros/esquema_pinagem_protoboard.md`](outros/esquema_pinagem_protoboard.md)): o S1 no barramento I²C e o S4 no GPIO 27. O módulo de temperatura da bancada usa o chip BMP280, que mede só temperatura; por decisão de escopo da POC (`#199`), com o BMP280 a umidade é publicada como `null` com qualidade `indisponivel` (`RN12`), e o BME280 da lista fica como próximo passo (já reconhecido automaticamente pelo firmware quando instalado). O Quadro 2 identifica a revisão desta lista, e o Quadro 3 detalha cada componente, com quantidade, referência, fornecedor e custo.
 
 &ensp;O módulo MicroSD (SPI) guarda o buffer local das leituras (RN17, seção 3.3.2) e o registro em CSV. A fonte de 5 V e o cabo USB alimentam a placa, e o YF-S201 só funciona a partir de 5 V; por isso seu pulso passa por um divisor resistivo para 3,3 V, já que o ESP32 suporta no máximo 3,6 V<sup>[45](#ref45)</sup>. O conversor de nível lógico bidirecional (LS1) liga o LCD (lado de 5 V) ao barramento I²C de 3,3 V do ESP32 (GPIOs 21 e 22), e do BME280, respeitando o limite de segurança de 3,6 V exigido pela RNF21<sup>[45](#ref45)</sup>.
 
@@ -484,7 +484,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
 </div>
 
-&ensp;Os valores foram cotados em 05/11/2026 (C2 e LED2, em 18/11/2026) nas lojas indicadas, com o preço no cartão (as lojas oferecem cerca de 5% de desconto no PIX), e somam R$ 468,82 para 59 componentes na Revisão 4. O S4 foi cotado em 02/12/2026. Os jumpers são vendidos em pacotes com 40 unidades, por isso o custo da linha é o do pacote. Em relação à Revisão 1, a lista foi alinhada à montagem da bancada: o microcontrolador passou a ser o ESP32-WROOM-32U usado no protótipo, com a antena externa (ANT1) que esse módulo exige; os resistores passaram de 8 para 9, porque a Revisão 1 descrevia 9 resistores mas contava 8; entraram os 13 jumpers macho-fêmea que ligam o sensor de tensão, o LCD e o módulo MicroSD; o módulo MicroSD passou a ser o de 3,3 V, alimentado direto pelo pino 3V3; e o cartão passou a ser de 32 GB, que já vem em FAT32, formato lido pela biblioteca do ESP32. A lista mantém a substituição do SCT-013-000 preliminar pelo SCT-013-030 (30 A : 1 V, com resistor de carga interno calibrado e maior sensibilidade para disjuntores prediais de 20 A da RN09) e o sensor de potencial AC_Voltage_LM358_V3 / ZMPT101B (S5), que viabiliza o cálculo real de potência ativa (P = V × I em W) e consumo acumulado em Wh (RF001, RN09). O conversor de nível lógico bidirecional LS1 protege as entradas I²C do ESP32 (GPIOs 21 e 22) contra sobretensões de 5 V do display LCD, em estrito atendimento à RNF21 (< 3,6 V). A lista possui um botão físico tátil (SW1), que comuta estaticamente as telas do LCD sob demanda do operador. Na Revisão 3, entraram o filtro RC de *debounce* do botão (R10 e C2) e o LED de conectividade com seu resistor limitador (LED2 e R11). Na Revisão 4, o GY-521 (MPU-6050, R$ 34,38) deu lugar ao HW-072 (S4), sensor montado, integrado ao firmware e publicado por MQTT, o que reduziu o total em R$ 23,67; a comparação entre as opções está no Quadro 26 (Seção 3.3.6).
+&ensp;Os valores foram cotados em 05/11/2026 (C2 e LED2, em 18/11/2026) nas lojas indicadas, com o preço no cartão (as lojas oferecem cerca de 5% de desconto no PIX), e somam R$ 468,82 para 59 componentes na Revisão 4. O S4 foi cotado em 02/12/2026. Os jumpers são vendidos em pacotes com 40 unidades, por isso o custo da linha é o do pacote. Em relação à Revisão 1, a lista foi alinhada à montagem da bancada: o microcontrolador passou a ser o ESP32-WROOM-32U usado no protótipo, com a antena externa (ANT1) que esse módulo exige; os resistores passaram de 8 para 9, porque a Revisão 1 descrevia 9 resistores mas contava 8; entraram os 13 jumpers macho-fêmea que ligam o sensor de tensão, o LCD e o módulo MicroSD; o módulo MicroSD passou a ser o de 3,3 V, alimentado direto pelo pino 3V3; e o cartão passou a ser de 32 GB, que já vem em FAT32, formato lido pela biblioteca do ESP32. A lista mantém a substituição do SCT-013-000 preliminar pelo SCT-013-030 (30 A : 1 V, com resistor de carga interno calibrado e maior sensibilidade para disjuntores prediais de 20 A da RN09) e o sensor de potencial AC_Voltage_LM358_V3 / ZMPT101B (S5), que viabiliza o cálculo real de potência ativa (P = V × I em W) e consumo acumulado em Wh (RF001, RN09). O conversor de nível lógico bidirecional LS1 protege as entradas I²C do ESP32 (GPIOs 21 e 22) contra sobretensões de 5 V do display LCD, em estrito atendimento à RNF21 (< 3,6 V). A lista possui um botão físico tátil (SW1), que comuta estaticamente as telas do LCD sob demanda do operador. Na Revisão 3, entraram o filtro RC de *debounce* do botão (R10 e C2) e o LED de conectividade com seu resistor limitador (LED2 e R11). Na Revisão 4, o GY-521 (MPU-6050, R$ 34,38) deu lugar ao HW-072 (S4), sensor montado, integrado ao firmware e publicado por MQTT, o que reduziu o total em R$ 23,67; a comparação entre as opções está no Quadro 26 (Seção 3.3.6). O medidor ultrassônico azul TUF-2000M (*Ultrasonic Flow/Heat Meter*, *clamp-on*), exibido no vídeo de demonstração em paralelo ao YF-S201 (Seção 3.4.5), foi utilizado apenas como equipamento demonstrativo externo, com alimentação própria; por não integrar o circuito do ESP32 nem o custo da bancada oficial, ele não entra no Quadro 3 nem no total de R$ 468,82.
 
 &ensp;A pesquisa de mercado também indicou trocas que valem para a implantação nos prédios da JLL, depois da validação do protótipo. Elas não entram no Quadro 3 porque mudam o circuito ou o firmware da bancada:
 
@@ -636,7 +636,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 &ensp;As personas foram construídas a partir da leitura do TAPI<sup>[1](#ref1)</sup> e da escolha dos perfis pelo papel de cada um no fluxo do alerta, e não pelo organograma. Hank Almeida, técnico de manutenção, recebe o alerta e vai até o ativo. Beatriz Nogueira, coordenadora de facilities, acompanha os prédios, compara o consumo e decide. O analista de sustentabilidade, terceira persona, usa os dados de consumo de água e energia para comparar prédios e apoiar certificações como o LEED. Os três perfis constam do público-alvo do TAPI<sup>[1](#ref1)</sup>. O gestor de contratos não virou persona à parte porque o TAPI o reúne com facilities em um único perfil, e o cliente corporativo ficou de fora porque o TAPI só prevê o acesso dele a relatórios executivos, o que não basta para montar um perfil sem suposições demais.
 
-&ensp;Cada persona é apresentada em uma imagem, com identificação, biografia, metas, necessidades, dores, interesses, habilidades e letramento digital, e em um texto abaixo dela. Na imagem, as metas são o que a persona quer alcançar, e por isso representam seus desejos, as necessidades são o que ela precisa para chegar lá, as dores são o que hoje a impede e os interesses são o que a atrai no trabalho. O texto traz a rotina e os cenários de uso. Os campos foram escolhidos para orientar o projeto da plataforma. As necessidades e as dores definem os requisitos: a do técnico, de saber qual ativo exige ação e onde ele está, pede que o alerta leve o ativo e o setor ou a propriedade, e a da coordenadora, de comparar prédios, pede que cada leitura leve o identificador do site. Os cenários mostram o ambiente em que a tela e o dispositivo serão usados, em campo ou no escritório. O letramento digital, avaliado pelo DigComp 2.2<sup>[51](#ref51)</sup>, define quanta informação cada tela comporta: uma visão simples, só com alertas e estado atual, para o técnico, e com gráficos e filtros para a coordenadora. Uma ferramenta de IA foi usada em discussões sobre o TAPI para decidir as personas, para estruturar e redigir o rascunho a partir das ideias do grupo, manter o padrão entre elas e corrigir a gramática e a ortografia, e o grupo revisou o conteúdo.
+&ensp;Cada persona é apresentada em uma imagem, com identificação, biografia, metas, necessidades, dores, interesses, habilidades e letramento digital, e em um texto abaixo dela. Na imagem, as metas são o que a persona quer alcançar, e por isso representam seus desejos, as necessidades são o que ela precisa para chegar lá, as dores são o que hoje a impede e os interesses são o que a atrai no trabalho. O texto traz a rotina e os cenários de uso. Os campos foram escolhidos para orientar o projeto da plataforma. As necessidades e as dores definem os requisitos: a do técnico, de saber qual ativo exige ação e onde ele está, pede que o alerta leve o ativo e o setor ou a propriedade, e a da coordenadora, de comparar prédios, pede que cada leitura leve o identificador do site. Os cenários mostram o ambiente em que a tela e o dispositivo serão usados, em campo ou no escritório. O letramento digital, avaliado pelo DigComp 2.2<sup>[51](#ref51)</sup>, define quanta informação cada tela comporta: uma visão simples, só com alertas e estado atual, para o técnico, e com gráficos e filtros para a coordenadora. O DigComp foi escolhido porque divide a competência digital em cinco áreas e oito níveis, o que permite dar um nível a cada persona. O equivalente brasileiro mais próximo é o Inaf 2024, que avalia pessoas de 15 a 64 anos também no contexto digital e cita o DigComp 2.2 entre as suas referências<sup>[89](#ref89)</sup>. Ele não foi usado porque depende de um teste aplicado à pessoa, o que não é possível com perfis fictícios. Uma ferramenta de IA foi usada em discussões sobre o TAPI para decidir as personas, para estruturar e redigir o rascunho a partir das ideias do grupo, manter o padrão entre elas e corrigir a gramática e a ortografia, e o grupo revisou o conteúdo.
 
 **Persona 1 - Hank Almeida**
 
@@ -896,7 +896,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 &ensp;O mapa da jornada reúne cenário, expectativas, ações, pensamentos e sentimentos de uma pessoa ao buscar um objetivo<sup>[15](#ref15)</sup>. Neste projeto, compara o processo atual com o uso proposto da plataforma para identificar onde a informação apoia decisões e quais dificuldades permanecem. Cada par de mapas acompanha a mesma persona e o mesmo objetivo. A persona principal do projeto é Hank Almeida, e as jornadas e os storyboards foram elaborados para ele e para Beatriz Nogueira.
 
-&ensp;A construção parte do TAPI<sup>[1](#ref1)</sup>, das proto-personas<sup>[14](#ref14)</sup> e dos requisitos do projeto. Sem pesquisa de campo, o passado é uma reconstrução analítica, e pensamentos e emoções são hipóteses do grupo. O futuro representa a experiência pretendida, ilustrada no storyboard com ambiente, decisões e respostas do sistema. Os benefícios ainda não foram medidos; os testes descritos nas seções 3.4.1 e 3.4.2 cobrem apenas o dispositivo, no simulador e no protótipo físico.
+&ensp;A construção parte do TAPI<sup>[1](#ref1)</sup>, das proto-personas<sup>[14](#ref14)</sup> e dos requisitos do projeto. Sem pesquisa de campo, o passado é uma reconstrução analítica, e pensamentos e emoções são hipóteses do grupo. Para comparar os mapas, cada fase recebe uma nota de sentimento de 1 (muito negativo) a 5 (muito positivo), atribuída pelo grupo a partir do sentimento e da curva de cada mapa; ela também é uma hipótese, e não uma medição. O futuro representa a experiência pretendida, ilustrada no storyboard com ambiente, decisões e respostas do sistema. Os benefícios ainda não foram medidos; os testes descritos nas seções 3.4.1 e 3.4.2 cobrem apenas o dispositivo, no simulador e no protótipo físico.
 
 &ensp;O storyboard conta uma experiência em quadros sequenciais e ajuda a visualizar e comunicar uma ideia de uso<sup>[16](#ref16)</sup>. Aqui, cada storyboard acompanha um episódio da jornada do futuro, com a mesma persona, o mesmo objetivo e o mesmo equipamento do mapa, e cada quadro se liga a uma fase e aos requisitos da seção 3.3.1. Por ser um uso proposto, mostra o que a plataforma deve fazer, e não resultados medidos, e os alertas não têm valores numéricos porque os limites serão configurados por ativo (RN06).
 
@@ -915,7 +915,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 <sup>Fonte: Elaborado pelos autores (2026)</sup>
 </div>
 
-&ensp;O calendário orienta a visita, mas os registros de atendimento não mostram como a condição do equipamento evoluiu. Essa lacuna favorece visitas desnecessárias ou tardias<sup>[1](#ref1)</sup>. &ensp;O pico da inspeção (fase 3) vem de poder observar o estado do ar-condicionado de perto. A dificuldade aparece na decisão (fase 4): uma leitura isolada não mostra há quanto tempo a condição mudou. Hank pode fazer um serviço desnecessário ou só identificar a falha quando ela já avançou<sup>[1](#ref1)</sup>. Os registros de atendimento ajudam a recuperar o que foi feito, mas não substituem um histórico de medições com data e hora para comparar a condição do ativo ao longo do tempo (RF002, RF009 e RF015).
+&ensp;O calendário orienta a visita, mas os registros de atendimento não mostram como a condição do equipamento evoluiu. Essa lacuna favorece visitas desnecessárias ou tardias<sup>[1](#ref1)</sup>. &ensp;O pico da inspeção (fase 3) vem de poder observar o estado do ar-condicionado de perto. A dificuldade aparece na decisão (fase 4): uma leitura isolada não mostra há quanto tempo a condição mudou. Hank pode fazer um serviço desnecessário ou só identificar a falha quando ela já avançou<sup>[1](#ref1)</sup>. Os registros de atendimento ajudam a recuperar o que foi feito, mas não substituem um histórico de medições com data e hora para comparar a condição do ativo ao longo do tempo (RF002, RF009 e RF015). As notas das fases 1 a 5 são 2, 2, 3, 1 e 2, com média 2,0.
 
 **Jornada do futuro: alerta no ar-condicionado**
 
@@ -931,6 +931,8 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 &ensp;O alerta destacado no painel web ajuda Hank a priorizar a visita. O pico passa à conferência de uma medição recente (fase 2), que depende de mostrar a hora da leitura e o estado da comunicação (RF014 e RN11). No vale da fase 3, a falta de sinal no celular dificulta o acesso ao painel. O LCD mantém a leitura local disponível; a atualização do painel depende da conexão do dispositivo. A condição de sinal na sala técnica é uma hipótese do cenário.
 
 &ensp;Na fase 4, a leitura local confirma a condição do momento, o histórico mostra a evolução e a inspeção orienta a escolha da intervenção. Depois do serviço, comparar novas leituras com as anteriores ajuda a verificar se a corrente se normalizou. Marcar o alerta como visto registra a ciência do técnico (RF031 e RN16). Na plataforma, o encerramento depende de três leituras válidas consecutivas dentro da faixa normal (RN15).
+
+&ensp;As notas das fases 1 a 5 passam a 3, 5, 2, 3 e 4, e a média sobe de 2,0 para 3,4. O maior ganho é na preparação da visita (fase 2, de 2 para 5), porque Hank sai da base com uma medição recente. A decisão (fase 4) sobe de 1 para 3, com o apoio do histórico. Só a confirmação na sala técnica (fase 3) cai, de 3 para 2, por causa da falta de sinal.
 
 &ensp;As oportunidades orientam três verificações, com responsáveis sugeridos pelo grupo e ainda sem validação com a JLL:
 
@@ -977,7 +979,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 &ensp;**Dor principal:** Beatriz decide sem dados confiáveis. O consumo de água e energia chega espalhado e apurado à mão, sem integração com as concessionárias, a comparação entre prédios exige ajustes manuais, a manutenção segue um plano preventivo fixo e o problema crítico só chega a ela pela ligação do cliente<sup>[1](#ref1)</sup>. Ela gasta tempo montando números em vez de analisá-los e responde aos problemas depois que eles afetam a operação.
 
-&ensp;Os dados chegam em formatos e datas diferentes, e a comparação entre prédios depende de ajustes manuais, dor central do TAPI<sup>[1](#ref1)</sup>. O pico (fase 3) vem do retorno do técnico, a informação mais concreta disponível, o que mostra que a coordenação depende do que a equipe observou em visita. O vale (fase 4) é saber da parada pelo cliente, longe do escritório: sem um alerta com ativo e propriedade, o problema chega à coordenação depois de afetar a operação, mesmo que o consumo maior do Prédio A já fosse um indício. No fechamento, o relatório apresenta totais, mas não mostra quando o consumo mudou. Isso fundamenta a coleta datada e comparável (RF002, RF016 e RF017), o destaque de alertas críticos aos gestores (RF020 e RF022) e a exportação do histórico (RF027).
+&ensp;Os dados chegam em formatos e datas diferentes, e a comparação entre prédios depende de ajustes manuais, dor central do TAPI<sup>[1](#ref1)</sup>. O pico (fase 3) vem do retorno do técnico, a informação mais concreta disponível, o que mostra que a coordenação depende do que a equipe observou em visita. O vale (fase 4) é saber da parada pelo cliente, longe do escritório: sem um alerta com ativo e propriedade, o problema chega à coordenação depois de afetar a operação, mesmo que o consumo maior do Prédio A já fosse um indício. No fechamento, o relatório apresenta totais, mas não mostra quando o consumo mudou. Isso fundamenta a coleta datada e comparável (RF002, RF016 e RF017), o destaque de alertas críticos aos gestores (RF020 e RF022) e a exportação do histórico (RF027). As notas das fases 1 a 5 são 2, 2, 4, 1 e 3, com média 2,4.
 
 **Jornada do futuro: panorama, alerta e relatório na plataforma**
 
@@ -1001,6 +1003,8 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 &ensp;O panorama do dia anterior substitui a montagem de planilhas (RN27), e a comparação passa a usar a mesma grandeza, o mesmo período e o consumo por ocupante (RF017 e RN14). O ganho traz uma nova exigência: o total com lacunas aparece como parcial, junto da cobertura (RN13), e Beatriz precisa ler essa marcação antes de concluir que um prédio gasta mais. Por isso a fase 2 deixa de ser desconfiança e passa a ser cautela. O dado ausente nunca vira zero (RN12), o que evita uma comparação injusta, mas não explica a causa da lacuna.
 
 &ensp;O vale passa para a fase 3. O alerta crítico de corrente é destacado aos gestores na plataforma (RF022 e RN15), mas o protótipo não envia aviso ao celular (seção 1.2), e Beatriz só o vê ao abrir a tela. A informação chega antes do cliente, mas ainda depende da iniciativa dela; o envio ao aparelho fica como evolução, a validar com a JLL. Na fase 4, a ciência registrada pelo técnico mantém o alerta ativo (RF031 e RN16), e o encerramento depende de três leituras válidas dentro do limite (RN15). O pico passa ao fechamento (fase 5): o CSV reproduz os dados do período, com qualidade e origem (RF027 e RN21), e o relatório que Beatriz monta a partir do CSV mostra quando o consumo mudou. O que a equipe fez em campo continua vindo do relato do técnico, pois registrar ciência não registra a intervenção (RN16). Assim, a incerteza passa da origem dos números para a leitura de cobertura, ciência e encerramento.
+
+&ensp;As notas das fases 1 a 5 passam a 4, 3, 2, 4 e 5, e a média sobe de 2,4 para 3,6. Como as fases 3 e 4 trocam de ordem entre os dois mapas, a comparação é feita por atividade, e não pelo número da fase. Os maiores ganhos, de 2 pontos, estão em reunir os dados (fase 1, de 2 para 4) e em prestar contas (fase 5, de 3 para 5). Comparar os prédios (fase 2) sobe de 2 para 3, e definir as prioridades da equipe mantém a nota 4 (fase 3 no passado e fase 4 no futuro). Descobrir o problema continua sendo o vale e sobe só de 1, quando o cliente avisa (fase 4 no passado), para 2, quando ela vê o alerta no painel (fase 3 no futuro): é a etapa que mais ganharia com o aviso no celular.
 
 &ensp;As oportunidades orientam três verificações, com responsáveis sugeridos pelo grupo e ainda sem validação com a JLL:
 
@@ -1037,14 +1041,14 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 ## 3.3. Solução Técnica	
 
-### 3.3.1. Requisitos Funcionais (sprint 1, refinar e atualizar até sprint 5)
+### 3.3.1. Requisitos Funcionais (sprints 1 a 5)
 
 &ensp;Requisitos funcionais descrevem o que a solução faz: as funções que oferece e como responde às ações dos usuários e às leituras dos dispositivos. Cada requisito é escrito de forma que possa ser convertido em caso de teste e se liga às regras de negócio (Seção 3.3.2) e aos testes por meio da Matriz de Rastreabilidade (Seção 3.3.4).
 
-&ensp;Os requisitos cobrem o fluxo de ponta a ponta da solução: a coleta e o cálculo das medições no dispositivo, a sinalização e o registro locais, o envio por Wi-Fi e MQTT, a recepção e o armazenamento na plataforma, os cadastros e o controle de acesso, a geração de alertas e a visualização no dashboard. Os requisitos do dispositivo identificados a partir do protótipo do Wokwi (Seção 3.4.1) foram incluídos de RF036 a RF042, e a numeração dos requisitos anteriores foi mantida para preservar a rastreabilidade. O Quadro 8 lista os 43 requisitos com a prioridade e o status de implementação; na Sprint 3, a coluna Status passou a refletir a telemetria MQTT, a assinatura de comandos e o painel web de bancada verificados nos casos de teste da Seção 3.4.3.
+&ensp;Os requisitos cobrem o fluxo de ponta a ponta da solução: a coleta e o cálculo das medições no dispositivo, a sinalização e o registro locais, o envio por Wi-Fi e MQTT, a recepção e o armazenamento na plataforma, os cadastros e o controle de acesso, a geração de alertas e a visualização no dashboard. Os requisitos do dispositivo identificados a partir do protótipo do Wokwi (Seção 3.4.1) foram incluídos de RF036 a RF042, e a numeração dos requisitos anteriores foi mantida para preservar a rastreabilidade. O Quadro 8 lista os 43 requisitos com a prioridade e o status de implementação no fechamento da Sprint 5, conferido no código e nos casos de teste das Seções 3.4.1 a 3.4.5.
 
 - **Prioridade:** *Alta* é indispensável para o MVP; *Média* é importante e entra se houver capacidade; *Baixa* é desejável e pode ficar para depois do MVP.
-- **Status:** *Planejado* ainda não foi implementado; *Parcial (simulador)* tem parte do comportamento no protótipo do Wokwi; *Implementado (simulador)* tem o comportamento completo no Wokwi, verificado nos casos de teste da Seção 3.4.1; *Parcial (protótipo físico)* tem parte do comportamento no protótipo físico da Sprint 2 (Seção 3.4.2); *Implementado (protótipo físico)* tem o comportamento completo no protótipo físico, com caso de teste observado (Quadros 45 e 48 da Seção 3.4.2 e Quadros 50 e 51 da Seção 3.4.3); *Parcial (painel de bancada)* tem parte do comportamento no painel web de bancada da Sprint 3 (Seção 3.4.3), que antecipa funções da plataforma sem substituí-la; *Implementado (protótipo online)* tem o comportamento completo na plataforma da Sprint 4 (*backend*, banco de dados e painel web ligados ao nó pelo broker), com caso de teste observado na Seção 3.4.4; *Parcial (protótipo online)* tem parte do comportamento nessa plataforma, com o motivo indicado na própria célula. Estados combinados, como *Parcial (simulador e protótipo físico)*, valem para os dois protótipos.
+- **Status:** *Planejado* ainda não foi implementado; *Parcial (simulador)* tem parte do comportamento no protótipo do Wokwi; *Implementado (simulador)* tem o comportamento completo no Wokwi, verificado nos casos de teste da Seção 3.4.1; *Parcial (protótipo físico)* tem parte do comportamento no protótipo físico da Sprint 2 (Seção 3.4.2); *Implementado (protótipo físico)* tem o comportamento completo no protótipo físico, com caso de teste observado (Quadros 45 e 48 da Seção 3.4.2 e Quadros 50 e 51 da Seção 3.4.3); *Parcial (painel de bancada)* tem parte do comportamento no painel web de bancada da Sprint 3 (Seção 3.4.3), que antecipa funções da plataforma sem substituí-la; *Implementado (protótipo online)* tem o comportamento completo na plataforma das Sprints 4 e 5 (*backend*, banco de dados e painel web ligados ao nó pelo broker), com caso de teste observado nas Seções 3.4.4 ou 3.4.5; *Parcial (protótipo online)* tem parte do comportamento nessa plataforma, com o motivo indicado na própria célula. Estados combinados, como *Parcial (simulador e protótipo físico)*, valem para os dois protótipos.
 - **Perfis:** *técnico* é o técnico de manutenção; *gestor* é o gestor de contratos e facilities; *analista de sustentabilidade* consulta e exporta os indicadores de consumo e recebeu perfil próprio na plataforma da Sprint 4; *administrador* é o responsável pelos cadastros e pelos usuários.
 - **Severidade:** as medições são classificadas em três níveis, *normal*, *atenção* e *crítico*; os alertas usam os dois últimos.
 
@@ -1054,7 +1058,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 | ID | Descrição | Prioridade | Status |
 |---|---|---|---|
-| RF001 | **Ler os sensores periodicamente.** O dispositivo deve ler, a cada ciclo de leitura, o valor de cada sensor configurado (temperatura e umidade, vibração, corrente elétrica e pulsos do medidor de vazão de água), diretamente ou pela interface I²C quando o sensor a utilizar; se o sensor não responder, a leitura deve ser registrada como indisponível. | Alta | Parcial (protótipo físico): temperatura (BMP280) e vibração (HW-072) lidas e publicadas; umidade indisponível no BMP280 da bancada |
+| RF001 | **Ler os sensores periodicamente.** O dispositivo deve ler, a cada ciclo de leitura, o valor de cada sensor configurado (temperatura e umidade, vibração, corrente elétrica e pulsos do medidor de vazão de água), diretamente ou pela interface I²C quando o sensor a utilizar; se o sensor não responder, a leitura deve ser registrada como indisponível. | Alta | Parcial (protótipo físico): temperatura (BMP280) e vibração (HW-072) lidas e publicadas; umidade publicada como indisponível, porque o BMP280 não a mede (BME280 como próximo passo) |
 | RF002 | **Identificar e datar cada leitura.** Cada leitura deve ser associada ao device_id do dispositivo, ao sensor_id do sensor de origem e à data e hora em que foi obtida; leituras sem referência de tempo confiável devem ser sinalizadas como tal. | Alta | Implementado (protótipo físico); parcial (simulador) |
 | RF003 | **Classificar a qualidade de cada leitura.** O dispositivo deve classificar cada leitura como válida (dentro da faixa de validade do sensor), inválida (fora da faixa ou não numérica) ou indisponível (não obtida), sem substituí-la por valor estimado. | Alta | Implementado (protótipo físico) |
 | RF004 | **Conectar à rede Wi-Fi e reconectar automaticamente.** O dispositivo deve conectar-se a uma rede Wi-Fi usando parâmetros fornecidos por configuração externa ao código-fonte e, em caso de perda de conexão, registrar o evento, suspender as publicações e reconectar-se automaticamente, retomando a operação normal sem reinício manual. | Alta | Implementado (protótipo físico); parcial (simulador) |
@@ -1063,32 +1067,32 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 | RF007 | **Receber e interpretar as mensagens.** A plataforma deve assinar os tópicos de dados dos dispositivos, receber as mensagens publicadas e extrair delas device_id, sensor_id, grandeza, valor, unidade, data/hora e classificação de qualidade. | Alta | Implementado (protótipo online) |
 | RF008 | **Validar as mensagens recebidas.** A plataforma deve aceitar como leitura apenas mensagens bem formadas, com todos os campos obrigatórios e de dispositivo cadastrado; as demais devem ser rejeitadas, sem interromper o processamento das outras, e registradas com o motivo. | Alta | Implementado (protótipo online) |
 | RF009 | **Armazenar as leituras.** A plataforma deve armazenar de forma persistente cada leitura aceita, inclusive as inválidas e indisponíveis, associada ao sensor, ao dispositivo, ao ativo e à propriedade, com grandeza, valor, unidade, data/hora, classificação de qualidade e origem (automática, manual, importada, simulada ou de bancada), sem alterar os valores recebidos. | Alta | Implementado (protótipo online) |
-| RF010 | **Cadastrar propriedades e ativos.** A plataforma deve permitir cadastrar propriedades (nome, cliente, localização, número de ocupantes e, opcionalmente, área em m² e horário de ocupação) e, em cada propriedade, os ativos monitorados. | Alta | Parcial (protótipo online): propriedades e ativos cadastrados pela carga inicial do banco; edição de propriedade pela API |
+| RF010 | **Cadastrar propriedades e ativos.** A plataforma deve permitir cadastrar propriedades (nome, cliente, localização, número de ocupantes e, opcionalmente, área em m² e horário de ocupação) e, em cada propriedade, os ativos monitorados. | Alta | Parcial (protótipo online): o gestor edita os dados e a planta do prédio pelo painel; novas propriedades e ativos ainda entram pela carga inicial do banco |
 | RF011 | **Cadastrar dispositivos e sensores.** A plataforma deve permitir cadastrar dispositivos (nome, tipo, propriedade e ativo monitorado), atribuindo a cada um um device_id único, que não pode ser alterado depois de vinculado a leituras, e cadastrar os sensores de cada dispositivo (sensor_id, grandeza, unidade e faixa de validade). | Alta | Parcial (protótipo online): dispositivos e sensores cadastrados pela carga inicial do banco |
 | RF012 | **Identificar e autenticar os usuários.** Cada usuário deve ter um user_id único e autenticar-se antes de acessar o dashboard; o user_id, isoladamente, não constitui autenticação, e as credenciais de um dispositivo não dão acesso à interface de usuário. | Alta | Implementado (protótipo online) |
 | RF013 | **Controlar o acesso por perfil.** A plataforma deve prever os perfis técnico, gestor e administrador e permitir a cada usuário acessar apenas as telas, funções e dados (propriedades e ativos) do seu perfil e escopo. | Alta | Implementado (protótipo online): perfis técnico, gestor, analista de sustentabilidade e administrador; a recusa por perfil é verificada pela suíte automatizada do backend (Imagem 39) |
 | RF014 | **Exibir o estado atual dos ativos.** O dashboard deve exibir, para cada ativo ou dispositivo, o último valor recebido, o horário da última leitura e a situação de comunicação (com dados recentes ou sem comunicação), atualizando-se automaticamente, sem recarga manual da página. | Alta | Implementado (protótipo online) |
 | RF015 | **Exibir as leituras em gráfico de série temporal.** O dashboard deve exibir as leituras de cada sensor em gráfico de série temporal, em período selecionável e filtrável por propriedade, ativo, dispositivo e grandeza, mostrando valor, unidade, data/hora e a origem (dispositivo, sensor e ativo) de cada ponto; leituras inválidas e períodos sem dados devem aparecer de forma distinta, nunca como zero. | Alta | Parcial (protótipo online): histórico por grandeza e período, sem filtro por ativo |
-| RF016 | **Exibir o consumo consolidado de água e energia.** O dashboard deve exibir o consumo consolidado de água e de energia por período selecionável e por propriedade ou ativo, com a unidade correspondente; períodos sem leituras válidas devem ser tratados como dado ausente, nunca como consumo zero, informando-se a cobertura dos dados e sinalizando o total como parcial quando houver lacunas. | Alta | Parcial (protótipo online): cálculo no backend; painel ainda com dados de demonstração |
-| RF017 | **Comparar o consumo entre propriedades.** O dashboard deve permitir comparar o consumo de água e de energia entre propriedades, para o mesmo período e a mesma grandeza, exibindo também o consumo por ocupante; comparações entre unidades ou períodos incompatíveis não devem ser exibidas. | Alta | Parcial (protótipo online): comparação na interface com dados de demonstração |
+| RF016 | **Exibir o consumo consolidado de água e energia.** O dashboard deve exibir o consumo consolidado de água e de energia por período selecionável e por propriedade ou ativo, com a unidade correspondente; períodos sem leituras válidas devem ser tratados como dado ausente, nunca como consumo zero, informando-se a cobertura dos dados e sinalizando o total como parcial quando houver lacunas. | Alta | Implementado (protótipo online) |
+| RF017 | **Comparar o consumo entre propriedades.** O dashboard deve permitir comparar o consumo de água e de energia entre propriedades, para o mesmo período e a mesma grandeza, exibindo também o consumo por ocupante; comparações entre unidades ou períodos incompatíveis não devem ser exibidas. | Alta | Parcial (protótipo online): comparação por EUI, WUI e ocupante; só um prédio tem dados reais, e os outros dois são demonstrativos |
 | RF018 | **Oferecer interface móvel ao técnico, focada em alertas.** A plataforma deve oferecer ao técnico uma interface utilizável em dispositivo móvel que apresente os alertas ativos e o estado dos ativos sem exigir gráficos. | Alta | Parcial (protótipo online): tela de chamados responsiva, sem teste em celular |
 | RF019 | **Configurar regras de alerta.** O gestor e o administrador devem poder configurar regras de alerta por sensor ou ativo, informando grandeza, condição (acima ou abaixo de um limite), valor-limite e severidade (atenção ou crítico); a plataforma não deve trazer limites embutidos como oficiais. | Alta | Parcial (protótipo online): regras configuráveis pela API, sem tela |
 | RF020 | **Gerar alertas a partir das leituras.** A cada leitura válida, a plataforma deve avaliar as regras de alerta do sensor ou do ativo e, se uma condição for satisfeita, gerar um alerta com regra, dispositivo, sensor, ativo, propriedade, valor lido, limite, severidade e data/hora; leituras inválidas ou indisponíveis não devem ser avaliadas. | Alta | Implementado (protótipo online) |
 | RF021 | **Exibir alertas ativos e histórico de alertas.** O dashboard deve exibir os alertas ativos e o histórico de alertas aos usuários com permissão sobre o ativo ou a propriedade de origem, ordenados por data e hora. | Alta | Implementado (protótipo online) |
-| RF022 | **Notificar os responsáveis na interface da plataforma.** Quando um alerta for gerado, a plataforma deve destacá-lo automaticamente na interface dos responsáveis: os técnicos com escopo sobre o ativo recebem todos os alertas, e os gestores, os de severidade crítica; a notificação não deve se repetir a cada leitura enquanto o alerta permanecer ativo. O envio de aviso ao celular, fora da plataforma, fica como evolução (Seção 1.2). | Alta | Parcial (protótipo online): destaque em tempo real; o gestor recebe todos os alertas, não só os críticos |
+| RF022 | **Notificar os responsáveis na interface da plataforma.** Quando um alerta for gerado, a plataforma deve destacá-lo automaticamente na interface dos responsáveis: os técnicos com escopo sobre o ativo recebem todos os alertas, e os gestores, os de severidade crítica; a notificação não deve se repetir a cada leitura enquanto o alerta permanecer ativo. O envio de aviso ao celular, fora da plataforma, fica como evolução (Seção 1.2). | Alta | Parcial (protótipo online): destaque em tempo real e notificação no navegador; o gestor recebe todos os alertas, não só os críticos |
 | RF023 | **Registrar eventos relevantes.** A plataforma deve manter um registro consultável de eventos relevantes (alertas gerados, mensagens rejeitadas, dispositivos sem comunicação e acessos negados), cada um com tipo, origem e data e hora. | Média | Parcial (protótipo online): eventos gravados e consultáveis pela API, sem tela |
-| RF024 | **Reenviar as leituras não publicadas após falha de conexão.** O dispositivo deve identificar, no registro local do cartão SD (RF040), as leituras que não puderam ser publicadas por falha de conexão, até um limite configurável, e reenviá-las quando a conexão voltar, preservando a data e a hora originais e identificando-as como reenviadas; ao atingir o limite, deve descartar as mais antigas e registrar a lacuna. | Média | Parcial (protótipo físico): só o registro local no cartão SD; o reenvio ainda não existe |
+| RF024 | **Reenviar as leituras não publicadas após falha de conexão.** O dispositivo deve identificar, no registro local do cartão SD (RF040), as leituras que não puderam ser publicadas por falha de conexão, até um limite configurável, e reenviá-las quando a conexão voltar, preservando a data e a hora originais e identificando-as como reenviadas; ao atingir o limite, deve descartar as mais antigas e registrar a lacuna. | Média | Parcial (protótipo físico): fila em RAM de 60 leituras com reenvio, sem usar o cartão SD; falta observar o reenvio com a rede de volta |
 | RF025 | **Oferecer visão consolidada que cruze manutenção e consumo.** O dashboard deve oferecer uma visão que apresente, para a mesma propriedade e o mesmo período, o estado e os alertas dos ativos junto do consumo de energia e de água. | Média | Planejado |
 | RF026 | **Comparar o consumo entre períodos.** O dashboard deve permitir comparar o consumo de dois períodos escolhidos pelo usuário, para a mesma propriedade ou ativo e a mesma grandeza, exibindo a diferença absoluta e a percentual; a comparação não deve ser exibida quando um dos períodos não tiver dados. | Média | Planejado |
-| RF027 | **Exportar leituras em CSV.** O usuário autorizado deve poder exportar em CSV as leituras do período e do escopo selecionados, com dispositivo, sensor, ativo, valor, unidade, classificação de qualidade, origem e data e hora, restritas ao escopo permitido ao seu perfil. | Média | Parcial (protótipo online): exportação pela API; botão do painel ainda com dados de demonstração |
-| RF028 | **Calcular a intensidade de uso por área (EUI e WUI).** Quando a área da propriedade estiver cadastrada, o dashboard deve calcular e exibir a intensidade de uso de energia (EUI) e de água (WUI) do período, definidas como consumo dividido pela área; a fórmula deve ser confirmada com a JLL. | Média | Parcial (protótipo online): cálculo no backend; painel ainda com dados de demonstração |
+| RF027 | **Exportar leituras em CSV.** O usuário autorizado deve poder exportar em CSV as leituras do período e do escopo selecionados, com dispositivo, sensor, ativo, valor, unidade, classificação de qualidade, origem e data e hora, restritas ao escopo permitido ao seu perfil. | Média | Implementado (protótipo online) |
+| RF028 | **Calcular a intensidade de uso por área (EUI e WUI).** Quando a área da propriedade estiver cadastrada, o dashboard deve calcular e exibir a intensidade de uso de energia (EUI) e de água (WUI) do período, definidas como consumo dividido pela área; a fórmula deve ser confirmada com a JLL. | Média | Implementado (protótipo online): fórmula ainda sem confirmação da JLL |
 | RF029 | **Gerenciar usuários.** O administrador deve poder cadastrar usuários, alterar seus perfis e desativá-los, revogando imediatamente o acesso dos desativados. | Média | Parcial (protótipo online): gestão de usuários pela API, sem tela |
-| RF030 | **Parametrizar o intervalo de leitura e de publicação.** O intervalo entre leituras e entre publicações deve ser um parâmetro de configuração do dispositivo, alterável sem modificar o código-fonte. | Média | Implementado (protótipo online) para o intervalo de publicação (1 a 60 s), pelo painel; o intervalo de leitura segue fixo no firmware |
+| RF030 | **Parametrizar o intervalo de leitura e de publicação.** O intervalo entre leituras e entre publicações deve ser um parâmetro de configuração do dispositivo, alterável sem modificar o código-fonte. | Média | Parcial (protótipo online): intervalo de publicação ajustável de 1 a 60 s pelo painel; o ciclo de leitura segue fixo no firmware, em cerca de 1 s |
 | RF031 | **Registrar a ciência de um alerta.** O técnico deve poder registrar a ciência de um alerta ativo, ficando registrados o usuário e a data e hora, sem remover o alerta do histórico. | Média | Implementado (protótipo online) |
 | RF032 | **Inserir manualmente leituras de consumo.** O usuário autorizado deve poder inserir manualmente leituras de consumo de água e energia, informando propriedade ou ativo, grandeza, valor, unidade e data e hora; a plataforma deve armazená-las como manuais e usá-las no consolidado e nas regras de alerta como as leituras automáticas. | Baixa | Planejado |
 | RF033 | **Importar leituras de consumo por arquivo CSV.** O usuário autorizado deve poder importar leituras de consumo de água e energia a partir de arquivo CSV (por exemplo, planilhas e históricos já existentes), com validação de colunas, tipos e unidades; as linhas inválidas devem ser rejeitadas com o número da linha e o motivo, sem impedir a importação das válidas, e as leituras importadas devem ser armazenadas como importadas. | Baixa | Planejado |
 | RF034 | **Imprimir os detalhes de um alerta.** O usuário deve poder imprimir, a partir do computador, os detalhes de um alerta, com ativo, propriedade, valor lido, limite, severidade e data e hora. | Baixa | Planejado |
-| RF035 | **Exibir o percentual de dados de consumo capturados automaticamente.** O dashboard deve exibir, por propriedade e período, o percentual de dados de consumo capturados automaticamente em relação ao total de dados de consumo (automáticos, manuais e importados). | Baixa | Planejado |
+| RF035 | **Exibir o percentual de dados de consumo capturados automaticamente.** O dashboard deve exibir, por propriedade e período, o percentual de dados de consumo capturados automaticamente em relação ao total de dados de consumo (automáticos, manuais e importados). | Baixa | Implementado (protótipo online) |
 | RF036 | **Calcular as grandezas de água e de energia.** A partir das leituras brutas, o dispositivo deve calcular a vazão de água (L/min) e o volume acumulado (L), contando os pulsos do medidor de vazão, e a corrente elétrica eficaz (A) e a potência aparente (VA), a partir do sensor de corrente. | Alta | Implementado (simulador e protótipo físico) |
 | RF037 | **Classificar a severidade de cada medição no dispositivo.** O dispositivo deve classificar cada medição (água, energia, temperatura, vibração e sinal Wi-Fi) como normal, atenção ou crítico, comparando-a com limites configuráveis; os valores do Quadro 31 são os limites padrão de referência para água, energia e Wi-Fi. | Alta | Parcial (protótipo físico): água, energia e Wi-Fi classificados; vibração com estado leve ou alta; temperatura sem limite definido (RN06) |
 | RF038 | **Sinalizar a severidade geral no LED.** O dispositivo deve indicar no LED RGB a pior severidade entre as medições (verde para normal, amarelo para atenção e vermelho piscando para crítico), atualizando a cor assim que a severidade mudar. | Alta | Parcial (protótipo físico): o LED segue a água, a energia e as falhas de hardware |
@@ -1096,17 +1100,17 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 | RF040 | **Registrar as leituras no cartão SD.** O dispositivo deve gravar continuamente no cartão SD, em arquivo CSV com cabeçalho, uma linha por intervalo de registro com as medições, a severidade geral e o momento da leitura, mesmo sem conexão com a rede; se o cartão falhar, deve sinalizar o erro e tentar remontá-lo, sem interromper as demais funções. | Alta | Implementado (simulador e protótipo físico) |
 | RF041 | **Medir o sinal Wi-Fi e detectar a desconexão.** O dispositivo deve medir continuamente a intensidade do sinal Wi-Fi (RSSI, em dBm) e detectar a perda de conexão, fornecendo esses dados à classificação de severidade (RF037) e à tela Wi-Fi do LCD (RF039). | Média | Implementado (simulador e protótipo físico) |
 | RF042 | **Executar a verificação de inicialização.** Ao ser ligado, o dispositivo deve testar as três cores do LED e verificar, item a item, o cartão SD, os sensores de água e de energia e a conexão Wi-Fi, exibindo no LCD o resultado de cada item e seguindo para a operação mesmo que algum item falhe. | Média | Implementado (simulador e protótipo físico) |
-| RF043 | **Alertar a falta de comunicação de um dispositivo.** Quando um dispositivo ficar sem enviar mensagens válidas além do tempo de tolerância, a plataforma deve gerar um alerta de falta de comunicação, com dispositivo, ativo, propriedade e horário da última leitura recebida, e destacá-lo aos técnicos responsáveis. | Média | Implementado (protótipo online) |
+| RF043 | **Alertar a falta de comunicação de um dispositivo.** Quando um dispositivo ficar sem enviar mensagens válidas além do tempo de tolerância, a plataforma deve gerar um alerta de falta de comunicação, com dispositivo, ativo, propriedade e horário da última leitura recebida, e destacá-lo aos técnicos responsáveis. | Média | Implementado (protótipo online): alerta aberto pelo watchdog do backend após mais de 3 intervalos sem leitura válida (15 s no padrão) |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
 </div>
 
-&ensp;Nos protótipos físicos das Sprints 2 e 3, os sensores de temperatura e de vibração previstos no RF001 ainda não estavam montados. Na Sprint 4, a bancada recebeu o módulo BMP280, que mede a temperatura, e o sensor de vibração HW-072, no lugar do GY-521 planejado antes. As duas grandezas passaram a ser lidas e publicadas (CT87 a CT90). O RF001 continua parcial só porque o BMP280 não mede umidade; com um BME280, o firmware reconhece o sensor sozinho e passa a ler também a umidade.
+&ensp;Nos protótipos físicos das Sprints 2 e 3, os sensores de temperatura e de vibração previstos no RF001 ainda não estavam montados. Na Sprint 4, a bancada recebeu o módulo BMP280, que mede a temperatura, e o sensor de vibração HW-072, no lugar do GY-521 planejado antes. As duas grandezas passaram a ser lidas e publicadas (CT87 a CT90). O RF001 continua parcial só porque o BMP280 não mede umidade. A troca pelo BME280 ficou fora do escopo da prova de conceito; quando ela for feita, o firmware reconhece o sensor sozinho e passa a ler também a umidade.
 
-&ensp;Na Sprint 4, a plataforma (*backend*, banco de dados e painel web) passou a receber as leituras do nó pelo broker. Por isso, os requisitos de recepção, validação, armazenamento, acesso, alertas e comandos (RF007 a RF009, RF012 a RF014, RF020, RF021, RF030, RF031 e RF043) mudaram para *Implementado (protótipo online)*, com os testes da Seção 3.4.4. Os que aparecem como *Parcial (protótipo online)* já existem no *backend*, mas ainda não têm tela ou usam dados de demonstração no painel; eles serão revistos na Sprint 5.
+&ensp;Na Sprint 4, a plataforma (*backend*, banco de dados e painel web) passou a receber as leituras do nó pelo broker. Por isso, os requisitos de recepção, validação, armazenamento, acesso, alertas e comandos (RF007 a RF009, RF012 a RF014, RF020, RF021, RF031 e RF043) mudaram para *Implementado (protótipo online)*, com os testes da Seção 3.4.4. Na Sprint 5, o painel passou a usar os dados reais do banco, e o consumo consolidado, a exportação em CSV, o EUI, o WUI e o percentual de captura automática (RF016, RF027, RF028 e RF035) também mudaram para implementados (CT111, CT112 e CT114). No fechamento do projeto, são 24 requisitos implementados, 14 parciais e 5 planejados.
 
-### 3.3.2. Regras de Negócio (sprint 1, refinar até sprint 5)
+### 3.3.2. Regras de Negócio (sprints 1 a 5)
 
 &ensp;As regras de negócio (RNs) definem as condições, os limites e as restrições que a solução deve seguir para validar as leituras, classificar a severidade, gerar alertas, consolidar o consumo e controlar o acesso. Cada regra é escrita de forma testável e indica os requisitos funcionais (Seção 3.3.1) que governa.
 
@@ -1120,7 +1124,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 | :--- | :--- | :--- |
 | **RN01** | **Vínculo cadastral obrigatório:** a plataforma só aceita uma leitura se o `device_id` e o `sensor_id` estiverem cadastrados e vinculados a um ativo e a uma propriedade. Leituras sem identificação ou de dispositivos desconhecidos são rejeitadas e registradas com o motivo. | RF002, RF007, RF008, RF010, RF011, RF023 |
 | **RN02** | **Referência temporal:** toda leitura deve ter a data e a hora da coleta no dispositivo. Leituras sem referência de tempo confiável são sinalizadas como tal e ficam fora de gráficos, séries temporais e consolidados por período. | RF002, RF005, RF007, RF009, RF015, RF016, RF040 |
-| **RN03** | **Unidades padronizadas:** todo valor deve vir com sua unidade (°C, % de umidade, pulsos/s para a vibração, A, V, VA, L/min, L, kWh, m³ ou dBm). Desde a Sprint 4, a vibração é medida pelo HW-072 em pulsos por segundo, e não mais em m/s²; a umidade só é enviada quando o sensor for o BME280. Grandezas com unidades diferentes não podem ser somadas, consolidadas ou comparadas sem conversão explícita e documentada. | RF001, RF005, RF009, RF011, RF016, RF017, RF027, RF036 |
+| **RN03** | **Unidades padronizadas:** todo valor deve vir com sua unidade (°C, % de umidade, pulsos/s para a vibração, A, V, VA, L/min, L, kWh, m³ ou dBm). Desde a Sprint 4, a vibração é medida pelo HW-072 em pulsos por segundo, e não mais em m/s²; com o BMP280 consolidado na POC (`#199`), a umidade é publicada como `null` com qualidade `indisponivel` (`RN12`), ficando o BME280 como próximo passo. Grandezas com unidades diferentes não podem ser somadas, consolidadas ou comparadas sem conversão explícita e documentada. | RF001, RF005, RF009, RF011, RF016, RF017, RF027, RF036 |
 | **RN04** | **Validação da mensagem:** mensagens sem formato válido, sem algum dos campos obrigatórios (`device_id`, `sensor_id`, `grandeza`, `valor`, `unidade`, `timestamp` e `qualidade`) ou com valor não numérico são rejeitadas na ingestão e registradas com o motivo, sem interromper o processamento das demais. | RF005, RF007, RF008, RF023 |
 | **RN05** | **Rastreabilidade hierárquica:** toda leitura aceita mantém o vínculo sensor → dispositivo → ativo → propriedade. Gráficos, consolidados, alertas e exportações devem permitir filtrar por qualquer um desses níveis. | RF009, RF010, RF011, RF014, RF015, RF016, RF020, RF021, RF025, RF027 |
 | **RN06** | **Limites configuráveis com valores padrão:** os limites de atenção e de crítico de cada sensor ou ativo, e as metas de consumo de água e energia, são parâmetros configuráveis, nunca constantes do código-fonte. Na plataforma, só o gestor e o administrador podem alterá-los; no dispositivo, são parâmetros de configuração, com os valores do Quadro 31 como padrão para água, energia e Wi-Fi. Enquanto um sensor não tiver limite configurado, como os de temperatura e vibração até a definição com a JLL, suas leituras são registradas, mas não geram alerta. | RF011, RF019, RF020, RF030, RF037 |
@@ -1152,7 +1156,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 ### 3.3.3. Requisitos Não Funcionais - 8 Eixos de Trabalho mapeados à ISO/IEC 25010 (sprints 2 a 5)
 
-&ensp;Os requisitos funcionais (Seção 3.3.1) dizem *o que* o sistema faz. Os requisitos não funcionais (RNFs) dizem *o quão bem* ele faz. Por exemplo, "enviar a leitura do sensor" é uma função; "enviar em menos de 15 segundos" é um RNF. Para não esquecer nenhum aspecto de qualidade, os RNFs foram organizados em oito eixos de trabalho do grupo (usabilidade, confiabilidade, desempenho, suportabilidade, segurança, capacidade, restrições de design e organizacionais), e cada RNF foi mapeado para uma característica da norma ISO/IEC 25010<sup>[21](#ref21)</sup>, que descreve a qualidade de um produto de software (Seção 3.3.3.10).
+&ensp;Os requisitos funcionais (Seção 3.3.1) dizem *o que* o sistema faz. Os requisitos não funcionais (RNFs) dizem *o quão bem* ele faz. Por exemplo, "enviar a leitura do sensor" é uma função; "enviar em menos de 15 segundos" é um RNF. Para não esquecer nenhum aspecto de qualidade, os RNFs foram organizados em oito eixos de trabalho do grupo (usabilidade, confiabilidade, desempenho, suportabilidade, segurança, capacidade, restrições de design e organizacionais), e cada RNF do produto foi mapeado para uma característica da norma ISO/IEC 25010<sup>[21](#ref21)</sup>, que descreve a qualidade de um produto de software (Seção 3.3.3.10). O RNF25 e o RNF26 ficam fora desse mapeamento, porque são regras de processo do grupo.
 
 &ensp;Os RNFs partem do que o firmware e o hardware do protótipo já exigem: ESP32 com Wi-Fi<sup>[45](#ref45)</sup>, MicroSD, LCD I²C e sensores YF-S201<sup>[48](#ref48)</sup>, SCT-013<sup>[47](#ref47)</sup>, BME280<sup>[46](#ref46)</sup> e GY-521<sup>[49](#ref49)</sup>. Na Sprint 4, a bancada passou a usar o BMP280<sup>[62](#ref62)</sup>, que mede só a temperatura, e o sensor de vibração HW-072<sup>[88](#ref88)</sup> no lugar do GY-521. Cada RNF tem um número único (RNF01 a RNF27) e é descrito por cinco campos: o **requisito**, a **métrica / critério de teste** (o número que diz se passou ou não), a **justificativa** (por que ele existe), a **forma de verificação** (como será testado) e os **RFs e RNs** a que se liga.
 
@@ -1346,7 +1350,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 #### 3.3.3.10 Mapeamento dos RNFs para a ISO/IEC 25010
 
-&ensp;Os oito eixos das subseções 3.3.3.1 a 3.3.3.8 são agrupamentos de trabalho do grupo. O Quadro 19 relaciona cada RNF à característica e à subcaracterística correspondentes da ISO/IEC 25010<sup>[21](#ref21)</sup>. A capacidade é uma subcaracterística da eficiência de desempenho, a suportabilidade corresponde à manutenibilidade, e os RNFs de restrições de design e organizacionais são distribuídos entre compatibilidade, portabilidade, eficiência de desempenho, manutenibilidade e adequação funcional. Com esse mapeamento, as oito características da norma têm ao menos um RNF; a adequação funcional é tratada principalmente pelos requisitos funcionais (Seção 3.3.1) e, entre os RNFs, pelo RNF27.
+&ensp;Os oito eixos das subseções 3.3.3.1 a 3.3.3.8 são agrupamentos de trabalho do grupo. O Quadro 19 relaciona cada RNF do produto à característica e à subcaracterística correspondentes da ISO/IEC 25010<sup>[21](#ref21)</sup>. A capacidade é uma subcaracterística da eficiência de desempenho, a suportabilidade corresponde à manutenibilidade, os RNFs de restrições de design são distribuídos entre compatibilidade, portabilidade e eficiência de desempenho, e o RNF27 corresponde à adequação funcional. O RNF25 (versionamento) e o RNF26 (revisão da documentação) não entram no mapeamento: são regras de processo do grupo, e a norma trata da qualidade do produto. Eles continuam valendo como requisitos organizacionais (Seção 3.3.3.8). Com esse mapeamento, as oito características da norma têm ao menos um RNF; a adequação funcional é tratada principalmente pelos requisitos funcionais (Seção 3.3.1) e, entre os RNFs, pelo RNF27.
 
 <div align="center">
 <sup>Quadro 19 - Mapeamento dos RNFs para as características da ISO/IEC 25010</sup>
@@ -1378,8 +1382,8 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 | RNF22 | Restrições de Design | Portabilidade | Instalabilidade |
 | RNF23 | Restrições de Design | Compatibilidade | Interoperabilidade |
 | RNF24 | Restrições de Design | Eficiência de desempenho | Utilização de recursos |
-| RNF25 | Organizacionais | Manutenibilidade | Analisabilidade e modificabilidade |
-| RNF26 | Organizacionais | Manutenibilidade | Analisabilidade |
+| RNF25 | Organizacionais | Não se aplica (regra de processo) | - |
+| RNF26 | Organizacionais | Não se aplica (regra de processo) | - |
 | RNF27 | Organizacionais | Adequação funcional | Completude e corretude funcional |
 
 <div align="center">
@@ -1388,57 +1392,57 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 ### 3.3.4. Matriz de Rastreabilidade (RTM) (sprints 1 a 5)
 
-&ensp;&ensp;&ensp; A Matriz de Rastreabilidade de Requisitos (RTM, do inglês *Requirements Traceability Matrix*) relaciona cada requisito funcional da Seção 3.3.1 às regras de negócio da Seção 3.3.2 que o governam, às personas envolvidas, aos casos de teste que verificam seu atendimento e às evidências correspondentes. Essa relação permite verificar se os requisitos estão associados às regras e aos testes pertinentes, além de identificar quais partes do sistema podem ser afetadas por mudanças. Nesta versão, os 43 requisitos funcionais (RF001 a RF043) e as 27 regras de negócio (RN01 a RN27) estão contemplados na matriz, junto com os requisitos não funcionais (RNF, Seção 3.3.3) ligados a cada requisito funcional. Quando um requisito não depende da interação direta de uma persona, sua execução é atribuída a *Sistema* ou *Administrador*, conforme o caso, abrangendo atividades como coleta de dados pelos dispositivos, processamento na plataforma e gestão de cadastros. Os casos de teste CT01 a CT19 são os do protótipo no Wokwi (Quadros 32 e 33, Seção 3.4.1), CT20 a CT34 e CT62 são os do protótipo físico (Quadros 41, 47 e 48, Seção 3.4.2), CT35 a CT61 são os não funcionais (Quadros 42 e 43) e CT63 a CT86 são os do protótipo com MQTT e I²C da Sprint 3 (Quadros 50, 51 e 52, Seção 3.4.3) e CT87 a CT103 são os do protótipo online da Sprint 4 (Quadros 55 e 56, Seção 3.4.4); nos da Sprint 3, a indicação "painel de bancada" marca o comportamento verificado no painel web que antecipa funções da plataforma. Os requisitos da plataforma (dashboard, broker e banco de dados) indicam que o caso de teste é previsto para as próximas sprints. As evidências estão planejadas e serão detalhadas na Seção 3.4 à medida que os protótipos forem executados. A coluna RNF indica quais requisitos não funcionais incidem sobre cada requisito funcional, conforme o campo RF/RN dos Quadros 10 a 17. Os RNF13, RNF25, RNF26 e RNF27 não se ligam a um requisito funcional específico, pois tratam da modularidade e da documentação do produto, do versionamento, da revisão da documentação e do escopo e da separação entre dados reais e simulados, e por isso não aparecem na coluna. O Quadro 20 apresenta a matriz.
+&ensp;&ensp;&ensp; A Matriz de Rastreabilidade de Requisitos (RTM, do inglês *Requirements Traceability Matrix*) relaciona cada requisito funcional da Seção 3.3.1 às regras de negócio da Seção 3.3.2 que o governam, às personas envolvidas, aos casos de teste que verificam seu atendimento e às evidências correspondentes. Essa relação permite verificar se os requisitos estão associados às regras e aos testes pertinentes, além de identificar quais partes do sistema podem ser afetadas por mudanças. Nesta versão, os 43 requisitos funcionais (RF001 a RF043) e as 27 regras de negócio (RN01 a RN27) estão contemplados na matriz, junto com os requisitos não funcionais (RNF, Seção 3.3.3) ligados a cada requisito funcional. Quando um requisito não depende da interação direta de uma persona, sua execução é atribuída a *Sistema* ou *Administrador*, conforme o caso, abrangendo atividades como coleta de dados pelos dispositivos, processamento na plataforma e gestão de cadastros. Os casos de teste CT01 a CT19 são os do protótipo no Wokwi (Quadros 32 e 33, Seção 3.4.1), CT20 a CT34 e CT62 são os do protótipo físico (Quadros 41, 47 e 48, Seção 3.4.2), CT35 a CT61 são os não funcionais (Quadros 42 e 43), CT63 a CT86 são os do protótipo com MQTT e I²C da Sprint 3 (Quadros 50, 51 e 52, Seção 3.4.3) e CT87 a CT103 são os do protótipo online da Sprint 4 (Quadros 55 e 56, Seção 3.4.4); nos da Sprint 3, a indicação "painel de bancada" marca o comportamento verificado no painel web que antecipa funções da plataforma. Os casos CT104 a CT114 são os da versão final (Quadro 60, Seção 3.4.5). A coluna Situação mostra o estado de cada requisito no fechamento da Sprint 5, o mesmo dos Quadros 8 e 69: 24 implementados, 14 parciais, com o motivo no Quadro 8, e 5 planejados. Para os planejados, a coluna Caso de Teste descreve a verificação a fazer quando a função for criada. A coluna RNF indica quais requisitos não funcionais incidem sobre cada requisito funcional, conforme o campo RF/RN dos Quadros 10 a 17. Os RNF13, RNF25, RNF26 e RNF27 não se ligam a um requisito funcional específico, pois tratam da modularidade e da documentação do produto, do versionamento, da revisão da documentação e do escopo e da separação entre dados reais e simulados, e por isso não aparecem na coluna. O Quadro 20 apresenta a matriz.
 
 <div align="center">
 <sup>Quadro 20 - Matriz de rastreabilidade entre requisitos funcionais, regras de negócio, requisitos não funcionais, casos de teste e evidências</sup>
 </div>
 
-| Persona | RF | RN | RNF | Caso de Teste | Evidência |
-|---|---|---|---|---|---|
-| Sistema (dispositivo) | RF001 | RN03, RN08, RN09, RN10, RN12 | RNF03, RNF06, RNF09, RNF21, RNF24 | CT04 a CT11; CT21 a CT26 (protótipo físico); CT35, CT38, CT39, CT44 e CT46 (não funcionais ensaiáveis); CT87 a CT89 (Sprint 4) | Log serial da leitura do sensor no Wokwi; Monitor Serial com a temperatura e a vibração (Imagem 38) |
-| Sistema (dispositivo) | RF002 | RN01, RN02 | -- | CT18 (parcial); CT28 e CT32 (protótipo físico); CT65 e CT66 (Sprint 3) | Log serial com device_id e timestamp; JSON publicado com `timestamp` UTC e `ts_confiavel` |
-| Sistema (dispositivo) | RF003 | RN10, RN12, RN25 | RNF06 | CT26 (protótipo físico); CT38 (não funcionais ensaiáveis); CT68 e CT77 (Sprint 3); CT89 e CT97 (Sprint 4) | Log serial e JSON com a classificação da leitura (Imagem 33) |
-| Sistema (dispositivo) | RF004 | RN17, RN24 | RNF03, RNF04, RNF12, RNF22 | CT12, CT14 e CT15; CT20 e CT33 (protótipo físico); CT35, CT36, CT41 e CT45 (não funcionais ensaiáveis); CT71, CT72 e CT81 (Sprint 3) | Log serial de conexão e reconexão Wi-Fi (Imagens 31 e 32) |
-| Sistema (dispositivo) | RF005 | RN02, RN03, RN04, RN10, RN12 | RNF23 | CT65 e CT68 (Sprint 3); CT61 (não funcionais planejados); CT90 (Sprint 4) | Mensagem JSON exibida no log serial e no painel (Imagem 28) |
-| Sistema (dispositivo) | RF006 | RN11, RN17, RN19 | RNF04, RNF08, RNF12, RNF15, RNF22, RNF23 | CT36, CT41 e CT45 (não funcionais ensaiáveis); CT53, CT56 e CT61 (não funcionais planejados); CT63 a CT65, CT71 a CT74, CT78 e CT81 (Sprint 3); CT90, CT92, CT95, CT100 e CT102 (Sprint 4) | Console do broker com o cliente conectado (Imagem 27) e log serial da publicação |
-| Sistema (plataforma) | RF007 | RN01, RN02, RN04 | RNF08, RNF15, RNF18 | CT65 (painel de bancada, Sprint 3); CT53, CT56 e CT59 (não funcionais planejados); CT91 e CT95 (plataforma, Sprint 4) | Registro de mensagens do painel com os campos extraídos (Imagem 28); log da plataforma; execução dos testes do backend (Imagem 39) |
-| Sistema (plataforma) | RF008 | RN01, RN04, RN10, RN19 | -- | CT96 (plataforma, Sprint 4) | Log de mensagens rejeitadas com o motivo; execução dos testes do backend (Imagem 39) |
-| Sistema (plataforma) | RF009 | RN02, RN03, RN05, RN10, RN12, RN17, RN20, RN21, RN22 | RNF18, RNF19 | CT02, CT03, CT18 e CT19 (parcial); CT28 (protótipo físico); CT43 (não funcionais ensaiáveis); CT59 (não funcionais planejados); CT91, CT95, CT97 e CT103 (plataforma, Sprint 4) | Consulta SQL com as leituras gravadas; execução dos testes do backend (Imagem 39) |
-| Administrador | RF010 | RN01, RN05, RN08, RN14 | RNF14 | CT55 (não funcionais planejados) | Consulta SQL dos registros de propriedades e ativos |
-| Administrador | RF011 | RN01, RN03, RN05, RN06, RN19 | RNF14 | CT55 (não funcionais planejados) | Consulta SQL dos registros de dispositivos e sensores |
-| Hank, Beatriz, Alice | RF012 | RN18, RN19 | RNF16 | CT76 (painel de bancada, Sprint 3); CT57 (não funcionais planejados) | Log de autenticação |
-| Hank, Beatriz, Alice | RF013 | RN18, RN19, RN21 | RNF16, RNF20 | CT57 e CT60 (não funcionais planejados); CT91, CT93 e CT94 (Sprint 4, entrada com o perfil de cada persona); teste automatizado de perfis do backend (Imagem 39) | Log de auditoria com acessos negados |
-| Hank, Beatriz | RF014 | RN05, RN07, RN11, RN22 | RNF01, RNF08, RNF20 | CT04 a CT14 e CT17 (parcial); CT21, CT22, CT24 e CT27 (protótipo físico); CT64, CT65, CT67 e CT71 a CT73 (painel de bancada, Sprint 3); CT50, CT53 e CT60 (não funcionais planejados); CT92 e CT95 (plataforma, Sprint 4) | Painel com o estado do nó e a idade dos dados (Imagens 28, 31 e 32) |
-| Hank, Beatriz | RF015 | RN02, RN05, RN10, RN12, RN21, RN22 | RNF11 | CT54 (não funcionais planejados); CT91 (Sprint 4) | Relatório de teste de interface do gráfico de série temporal |
-| Beatriz, Alice | RF016 | RN02, RN03, RN05, RN08, RN09, RN12, RN13, RN14, RN20, RN21, RN27 | RNF07, RNF11 | CT06 (parcial); CT22, CT24 e CT34 (protótipo físico); CT52 e CT54 (não funcionais planejados) | Relatório de teste do cálculo de consumo consolidado |
-| Beatriz, Alice | RF017 | RN03, RN14 | -- | Previsto para as próximas sprints (depende da plataforma) | Relatório de teste da comparação entre propriedades |
-| Hank | RF018 | RN15, RN16, RN18 | RNF01 | CT50 (não funcionais planejados) | Relatório de teste da interface móvel de alertas |
-| Beatriz | RF019 | RN06, RN07, RN08, RN09, RN18 | RNF02 | CT51 (não funcionais planejados) | Consulta SQL das regras de alerta cadastradas |
-| Hank, Beatriz | RF020 | RN05, RN06, RN07, RN08, RN09, RN10, RN15 | RNF02, RNF10 | CT05, CT07, CT10, CT11 e CT13 a CT16 (parcial); CT21, CT23 e CT25 (protótipo físico); CT40 (não funcionais ensaiáveis); CT51 (não funcionais planejados); CT95 (Sprint 4) | Log do motor de regras com o alerta gerado |
-| Hank, Beatriz | RF021 | RN05, RN07, RN11, RN15, RN16, RN18, RN27 | RNF01, RNF02 | CT50 e CT51 (não funcionais planejados); CT94 (Sprint 4) | Consulta SQL dos alertas ativos e do histórico |
-| Hank, Beatriz | RF022 | RN15 | RNF10 | CT40 (não funcionais ensaiáveis) | Log de envio da notificação |
-| Beatriz | RF023 | RN01, RN04, RN11, RN15, RN16, RN17, RN18, RN19, RN20, RN25 | RNF16 | CT03, CT14 e CT19 (parcial); CT26 (protótipo físico); CT57 (não funcionais planejados) | Consulta SQL do registro de eventos |
-| Sistema (dispositivo) | RF024 | RN17, RN26 | RNF05, RNF19 | CT18 (parcial); CT28 e CT29 (protótipo físico); CT37 e CT43 (não funcionais ensaiáveis) | Log serial do buffer local e do reenvio |
-| Beatriz | RF025 | RN05, RN08, RN09, RN12, RN13, RN20, RN22, RN27 | -- | Previsto para as próximas sprints (depende da plataforma) | Relatório de teste da visão consolidada |
-| Beatriz, Alice | RF026 | RN12, RN13, RN14 | RNF19 | CT43 (não funcionais ensaiáveis) | Relatório de teste da comparação entre períodos |
-| Beatriz | RF027 | RN03, RN05, RN18, RN21, RN22 | RNF19 | CT43 (não funcionais ensaiáveis) | Arquivo CSV exportado |
-| Alice | RF028 | RN14 | -- | Previsto para as próximas sprints (depende da plataforma) | Relatório de teste do cálculo de EUI e WUI |
-| Administrador | RF029 | RN18 | RNF17 | CT58 (não funcionais planejados) | Consulta SQL dos usuários e perfis |
-| Sistema (dispositivo) | RF030 | RN06, RN11 | RNF09, RNF12 | CT20 (protótipo físico); CT39 e CT41 (não funcionais ensaiáveis); CT78 a CT80 (Sprint 3); CT93, CT98 e CT99 (Sprint 4) | Log serial com o novo intervalo aplicado (Imagens 36 e 37); execução dos testes do backend (Imagem 39) |
-| Hank | RF031 | RN16 | -- | CT84 e CT85 (descritos na Sprint 3; o registro no nó foi executado no CT94); CT94, CT98 e CT99 (Sprint 4, registro na plataforma) | Log serial e LCD com a ciência registrada; consulta SQL do registro de ciência (plataforma) |
-| Alice | RF032 | RN20 | -- | Previsto para as próximas sprints (depende da plataforma) | Consulta SQL da leitura com origem manual |
-| Alice | RF033 | RN20 | -- | Previsto para as próximas sprints (depende da plataforma) | Relatório de importação CSV com linhas aceitas e rejeitadas |
-| Beatriz | RF034 | RN07 | -- | Previsto para as próximas sprints (depende da plataforma) | Relatório de teste da função de impressão do alerta |
-| Alice | RF035 | RN13, RN20 | -- | Previsto para as próximas sprints (depende da plataforma) | Relatório de teste do cálculo do percentual de captura |
-| Sistema (dispositivo) | RF036 | RN03, RN08, RN09 | -- | CT04 a CT11; CT21, CT22 e CT24 (protótipo físico); CT68 (Sprint 3) | Log serial com vazão, volume acumulado, corrente e potência calculados |
-| Sistema (dispositivo) | RF037 | RN06, RN07, RN08, RN09, RN23, RN24 | -- | CT04 a CT16; CT21 e CT23 a CT25 (protótipo físico); CT67 (Sprint 3); CT88 (Sprint 4) | Log serial e LCD com a severidade de cada medição |
-| Sistema (dispositivo) | RF038 | RN23, RN24 | -- | CT01 e CT04 a CT16; CT23 e CT25 (protótipo físico) | Cor do LED RGB no Wokwi para cada severidade |
-| Hank | RF039 | RN23 | -- | CT17 a CT19; CT27, CT30, CT31 e CT34 (protótipo físico); CT67 (Sprint 3); CT83 (descrito na Sprint 3, a executar); CT88 (Sprint 4) | Captura das quatro telas do LCD no Wokwi, fotos do LCD físico (Imagens 30 e 34) e foto da tela Ambiente no CT88 |
-| Sistema (dispositivo) | RF040 | RN02, RN17, RN25, RN26 | -- | CT02, CT03, CT14, CT18, CT19, CT28, CT29 (parcial) e CT62; CT26 e CT32 (protótipo físico); CT86 (descrito na Sprint 3, a executar) | Arquivo CSV gravado no cartão SD, log serial da gravação e fotos e vídeos do protótipo (Quadro 48) |
-| Sistema (dispositivo) | RF041 | RN24 | -- | CT12 a CT15; CT20 e CT33 (protótipo físico); CT70 e CT82 (Sprint 3) | Log serial e tela Wi-Fi do LCD com o RSSI e a desconexão; estado do LED de conectividade (GPIO 26) |
-| Sistema (dispositivo) | RF042 | RN25 | -- | CT01 a CT03 e CT62 (parcial); CT20 (protótipo físico) | Sequência de verificação no LCD e log serial da inicialização, e foto da inicialização sem cartão (Quadro 48) |
-| Hank | RF043 | RN11 | -- | CT71 a CT73 (painel de bancada, Sprint 3); CT92 e CT101 (alerta da plataforma, Sprint 4) | Painel com o nó `offline` e sem dados recentes (Imagens 31 e 32); log da plataforma e consulta SQL do alerta de falta de comunicação |
+| Persona | RF | RN | RNF | Caso de Teste | Evidência | Situação |
+|---|---|---|---|---|---|---|
+| Sistema (dispositivo) | RF001 | RN03, RN08, RN09, RN10, RN12 | RNF03, RNF06, RNF09, RNF21, RNF24 | CT04 a CT11; CT21 a CT26 (protótipo físico); CT35, CT38, CT39, CT44 e CT46 (não funcionais ensaiáveis); CT87 a CT89 (Sprint 4); CT104 (Sprint 5) | Log serial da leitura do sensor no Wokwi; Monitor Serial com a temperatura e a vibração (Imagem 38) | Parcial |
+| Sistema (dispositivo) | RF002 | RN01, RN02 | -- | CT18 (parcial); CT28 e CT32 (protótipo físico); CT65 e CT66 (Sprint 3) | Log serial com device_id e timestamp; JSON publicado com `timestamp` UTC e `ts_confiavel` | Implementado |
+| Sistema (dispositivo) | RF003 | RN10, RN12, RN25 | RNF06 | CT26 (protótipo físico); CT38 (não funcionais ensaiáveis); CT68 e CT77 (Sprint 3); CT89 e CT97 (Sprint 4); CT104 e CT108 (Sprint 5) | Log serial e JSON com a classificação da leitura (Imagem 33) | Implementado |
+| Sistema (dispositivo) | RF004 | RN17, RN24 | RNF03, RNF04, RNF12, RNF22 | CT12, CT14 e CT15; CT20 e CT33 (protótipo físico); CT35, CT36, CT41 e CT45 (não funcionais ensaiáveis); CT71, CT72 e CT81 (Sprint 3) | Log serial de conexão e reconexão Wi-Fi (Imagens 31 e 32) | Implementado |
+| Sistema (dispositivo) | RF005 | RN02, RN03, RN04, RN10, RN12 | RNF23 | CT65 e CT68 (Sprint 3); CT61 (não funcionais planejados); CT90 (Sprint 4); CT104 (Sprint 5) | Mensagem JSON exibida no log serial e no painel (Imagem 28) | Implementado |
+| Sistema (dispositivo) | RF006 | RN11, RN17, RN19 | RNF04, RNF08, RNF12, RNF15, RNF22, RNF23 | CT36, CT41 e CT45 (não funcionais ensaiáveis); CT53, CT56 e CT61 (não funcionais planejados); CT63 a CT65, CT71 a CT74, CT78 e CT81 (Sprint 3); CT90, CT92, CT95, CT100 e CT102 (Sprint 4) | Console do broker com o cliente conectado (Imagem 27) e log serial da publicação | Implementado |
+| Sistema (plataforma) | RF007 | RN01, RN02, RN04 | RNF08, RNF15, RNF18 | CT65 (painel de bancada, Sprint 3); CT53, CT56 e CT59 (não funcionais planejados); CT91 e CT95 (plataforma, Sprint 4) | Leituras do nó recebidas e consultadas pela API (Imagem 43); registro de mensagens do painel (Imagem 28); execução dos testes do backend (Imagem 39) | Implementado |
+| Sistema (plataforma) | RF008 | RN01, RN04, RN10, RN19 | -- | CT96 (plataforma, Sprint 4) | Log de mensagens rejeitadas com o motivo; execução dos testes do backend (Imagem 39) | Implementado |
+| Sistema (plataforma) | RF009 | RN02, RN03, RN05, RN10, RN12, RN17, RN20, RN21, RN22 | RNF18, RNF19 | CT02, CT03, CT18 e CT19 (parcial); CT28 (protótipo físico); CT43 (não funcionais ensaiáveis); CT59 (não funcionais planejados); CT91, CT95, CT97 e CT103 (plataforma, Sprint 4) | Leituras gravadas no banco (Imagem 43); execução dos testes do backend (Imagem 39) | Implementado |
+| Administrador | RF010 | RN01, RN05, RN08, RN14 | RNF14 | CT114 (Sprint 5, teste automatizado do perfil do prédio); CT55 (não funcionais planejados) | Planta do prédio gravada no SQLite; execução dos testes do backend (CT114) | Parcial |
+| Administrador | RF011 | RN01, RN03, RN05, RN06, RN19 | RNF14 | CT96 e CT103 (Sprint 4, recusa de dispositivo e de sensor não cadastrados); CT55 (não funcionais planejados) | Consulta SQL dos registros de dispositivos e sensores; execução dos testes do backend (Imagem 39) | Parcial |
+| Hank, Beatriz, Alice | RF012 | RN18, RN19 | RNF16 | CT76 (painel de bancada, Sprint 3); CT57 (não funcionais planejados); CT110 (Sprint 5) | Login com a senha simulada recusado com `HTTP 401` (CT110); execução dos testes do backend (Imagem 39) | Implementado |
+| Hank, Beatriz, Alice | RF013 | RN18, RN19, RN21 | RNF16, RNF20 | CT57 e CT60 (não funcionais planejados); CT91, CT93 e CT94 (Sprint 4, entrada com o perfil de cada persona); teste automatizado de perfis do backend (Imagem 39); CT109 e CT110 (Sprint 5) | Telas próprias de cada perfil (Imagens 49, 51 e 57); execução dos testes do backend (Imagem 39) | Implementado |
+| Hank, Beatriz | RF014 | RN05, RN07, RN11, RN22 | RNF01, RNF08, RNF20 | CT04 a CT14 e CT17 (parcial); CT21, CT22, CT24 e CT27 (protótipo físico); CT64, CT65, CT67 e CT71 a CT73 (painel de bancada, Sprint 3); CT50, CT53 e CT60 (não funcionais planejados); CT92 e CT95 (plataforma, Sprint 4); CT105 (Sprint 5) | Painel com o estado do nó e a idade dos dados (Imagens 28, 31, 32 e 59) | Implementado |
+| Hank, Beatriz | RF015 | RN02, RN05, RN10, RN12, RN21, RN22 | RNF11 | CT54 (não funcionais planejados); CT91 (Sprint 4) | Aba Histórico no vídeo de demonstração (Seção 3.4.5) | Parcial |
+| Beatriz, Alice | RF016 | RN02, RN03, RN05, RN08, RN09, RN12, RN13, RN14, RN20, RN21, RN27 | RNF07, RNF11 | CT111 e CT112 (Sprint 5); CT06 (parcial); CT22, CT24 e CT34 (protótipo físico); CT52 e CT54 (não funcionais planejados) | Tela Sustentabilidade com os dados do banco (Imagem 57) | Implementado |
+| Beatriz, Alice | RF017 | RN03, RN14 | -- | CT111 (Sprint 5) | Tabela comparativa entre prédios (Imagem 56) | Parcial |
+| Hank | RF018 | RN15, RN16, RN18 | RNF01 | CT94 (Sprint 4) e CT113 (Sprint 5), na interface do técnico; CT50 (não funcionais planejados) | Tela do técnico com o alerta em destaque (Imagem 58) | Parcial |
+| Beatriz | RF019 | RN06, RN07, RN08, RN09, RN18 | RNF02 | CT114 (Sprint 5, teste automatizado das regras de alerta); CT51 (não funcionais planejados) | Consulta SQL das regras de alerta cadastradas; execução dos testes do backend (CT114) | Parcial |
+| Hank, Beatriz | RF020 | RN05, RN06, RN07, RN08, RN09, RN10, RN15 | RNF02, RNF10 | CT05, CT07, CT10, CT11 e CT13 a CT16 (parcial); CT21, CT23 e CT25 (protótipo físico); CT40 (não funcionais ensaiáveis); CT51 (não funcionais planejados); CT95 (Sprint 4) | Alertas abertos pelo motor de regras (Imagens 46 e 58) | Implementado |
+| Hank, Beatriz | RF021 | RN05, RN07, RN11, RN15, RN16, RN18, RN27 | RNF01, RNF02 | CT50 e CT51 (não funcionais planejados); CT94 (Sprint 4); CT113 (Sprint 5) | Alertas ativos e encerrados (Imagens 44 e 45) | Implementado |
+| Hank, Beatriz | RF022 | RN15 | RNF10 | CT113 (Sprint 5); CT40 (não funcionais ensaiáveis) | Aviso de alerta na interface do técnico (Imagem 58) | Parcial |
+| Beatriz | RF023 | RN01, RN04, RN11, RN15, RN16, RN17, RN18, RN19, RN20, RN25 | RNF16 | CT03, CT14 e CT19 (parcial); CT26 (protótipo físico); CT57 (não funcionais planejados); CT96 (Sprint 4) | Consulta SQL do registro de eventos | Parcial |
+| Sistema (dispositivo) | RF024 | RN17, RN26 | RNF05, RNF19 | CT18 (parcial); CT28 e CT29 (protótipo físico); CT37 e CT43 (não funcionais ensaiáveis); CT107 (Sprint 5) | Log serial da fila em RAM (CT107); reenvio ainda sem evidência | Parcial |
+| Beatriz | RF025 | RN05, RN08, RN09, RN12, RN13, RN20, RN22, RN27 | -- | A fazer com a função: conferir os alertas e o consumo do mesmo prédio e período na visão única | -- | Planejado |
+| Beatriz, Alice | RF026 | RN12, RN13, RN14 | RNF19 | A fazer com a função: conferir a diferença entre dois períodos com o cálculo manual; CT43 (não funcionais ensaiáveis) | -- | Planejado |
+| Beatriz | RF027 | RN03, RN05, RN18, RN21, RN22 | RNF19 | CT114 (Sprint 5, teste automatizado da exportação); CT43 (não funcionais ensaiáveis) | Arquivo CSV exportado; execução dos testes do backend (CT114) | Implementado |
+| Alice | RF028 | RN14 | -- | CT112 (Sprint 5) | EUI e WUI na tela Sustentabilidade (Imagem 57) | Implementado |
+| Administrador | RF029 | RN18 | RNF17 | CT114 (Sprint 5, teste automatizado de cadastro e revogação de usuários); CT58 (não funcionais planejados) | Consulta SQL dos usuários e perfis; execução dos testes do backend (CT114) | Parcial |
+| Sistema (dispositivo) | RF030 | RN06, RN11 | RNF09, RNF12 | CT20 (protótipo físico); CT39 e CT41 (não funcionais ensaiáveis); CT78 a CT80 (Sprint 3); CT93, CT98 e CT99 (Sprint 4) | Log serial com o novo intervalo aplicado (Imagens 36 e 37); execução dos testes do backend (Imagem 39) | Parcial |
+| Hank | RF031 | RN16 | -- | CT84 e CT85 (descritos na Sprint 3, sem execução; o registro no nó foi observado no CT94); CT94, CT98 e CT99 (Sprint 4, registro na plataforma) | Ciência no LCD, na tela Chamados e no banco (Imagens 46, 50 e 51) | Implementado |
+| Alice | RF032 | RN20 | -- | A fazer com a função: inserir uma leitura manual e conferir a origem `manual` no consolidado | -- | Planejado |
+| Alice | RF033 | RN20 | -- | A fazer com a função: importar um CSV com linhas válidas e inválidas e conferir as recusas | -- | Planejado |
+| Beatriz | RF034 | RN07 | -- | A fazer com a função: imprimir um alerta e conferir os campos | -- | Planejado |
+| Alice | RF035 | RN13, RN20 | -- | CT112 (Sprint 5) | Percentual de leitura automática na tela Sustentabilidade (Imagem 57) | Implementado |
+| Sistema (dispositivo) | RF036 | RN03, RN08, RN09 | -- | CT04 a CT11; CT21, CT22 e CT24 (protótipo físico); CT68 (Sprint 3); CT108 (Sprint 5) | Log serial com vazão, volume acumulado, corrente e potência calculados | Implementado |
+| Sistema (dispositivo) | RF037 | RN06, RN07, RN08, RN09, RN23, RN24 | -- | CT04 a CT16; CT21 e CT23 a CT25 (protótipo físico); CT67 (Sprint 3); CT88 (Sprint 4) | Log serial e LCD com a severidade de cada medição | Parcial |
+| Sistema (dispositivo) | RF038 | RN23, RN24 | -- | CT01 e CT04 a CT16; CT23 e CT25 (protótipo físico) | Cor do LED RGB no Wokwi e no vídeo do teste integrado (Quadro 45) | Parcial |
+| Hank | RF039 | RN23 | -- | CT17 a CT19; CT27, CT30, CT31 e CT34 (protótipo físico); CT67 (Sprint 3); CT83 (descrito na Sprint 3, sem execução); CT88 (Sprint 4) | Captura das quatro telas do LCD no Wokwi, fotos do LCD físico (Imagens 30 e 34) e foto da tela Ambiente no CT88 | Implementado |
+| Sistema (dispositivo) | RF040 | RN02, RN17, RN25, RN26 | -- | CT02, CT03, CT14, CT18, CT19, CT28, CT29 (parcial) e CT62; CT26 e CT32 (protótipo físico); CT86 (descrito na Sprint 3, sem execução); CT107 (Sprint 5) | Arquivo CSV gravado no cartão SD, log serial da gravação e fotos e vídeos do protótipo (Quadro 48) | Implementado |
+| Sistema (dispositivo) | RF041 | RN24 | -- | CT12 a CT15; CT20 e CT33 (protótipo físico); CT70 e CT82 (Sprint 3) | Log serial e tela Wi-Fi do LCD com o RSSI e a desconexão; estado do LED de conectividade (GPIO 26) | Implementado |
+| Sistema (dispositivo) | RF042 | RN25 | -- | CT01 a CT03 e CT62 (parcial); CT20 (protótipo físico); CT106 (Sprint 5) | Sequência de verificação no LCD e log serial da inicialização, e foto da inicialização sem cartão (Quadro 48) | Implementado |
+| Hank | RF043 | RN11 | -- | CT71 a CT73 (painel de bancada, Sprint 3); CT92 e CT101 (alerta da plataforma, Sprint 4); CT105 (Sprint 5) | Painel com o nó `offline` e sem dados recentes (Imagens 31 e 32); alerta de falta de comunicação aberto e encerrado (Imagens 44 a 46) | Implementado |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
@@ -1450,7 +1454,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 - **Link do vídeo de explicação da arquitetura (Google Drive):** [Apresentação em Vídeo - Arquitetura da Solução IoT em Blocos e Rastreabilidade RF/RNF](https://drive.google.com/drive/folders/1gHM6GMIeahy1xyqzkUNfMRE8sZiX9NIt?usp=sharing)
 
-&ensp;Esta seção apresenta a visão de arquitetura da solução, que corresponde aos pontos de vista de computação e de engenharia do modelo de referência RM-ODP (*Reference Model of Open Distributed Processing*, ISO/IEC 10746-1)<sup>[2](#ref2)</sup> detalhado na Seção 2: quais blocos compõem o sistema, o que cada um faz, como eles se ligam e por que essa organização atende aos requisitos funcionais (Seção 3.3.1), às regras de negócio (Seção 3.3.2) e aos requisitos não funcionais (Seção 3.3.3). Os componentes do nó são os da lista de materiais (Quadro 3). As tecnologias concretas do broker, do banco de dados e do dashboard serão escolhidas na visão de tecnologia (Seção 3.3.6, Sprint 4); aqui esses blocos aparecem pela função que exercem, conforme sintetizado na Figura 1 (cuja fonte editável também está versionada em [`document/outros/arquitetura_blocos_solucao.mmd`](./outros/arquitetura_blocos_solucao.mmd)). No protótipo de bancada da Sprint 3, o papel do broker é exercido pelo EMQX Cloud (plano *Serverless*)<sup>[55](#ref55)</sup> e o do dashboard, por um painel web de bancada ([`src/dashboard/index.html`](../src/dashboard/index.html)), usados para validar a arquitetura (Seção 3.4.3) sem antecipar a escolha definitiva da Seção 3.3.6.
+&ensp;Esta seção apresenta a visão de arquitetura da solução, que corresponde aos pontos de vista de computação e de engenharia do modelo de referência RM-ODP (*Reference Model of Open Distributed Processing*, ISO/IEC 10746-1)<sup>[2](#ref2)</sup> detalhado na Seção 2: quais blocos compõem o sistema, o que cada um faz, como eles se ligam e por que essa organização atende aos requisitos funcionais (Seção 3.3.1), às regras de negócio (Seção 3.3.2) e aos requisitos não funcionais (Seção 3.3.3). Os componentes do nó são os da lista de materiais (Quadro 3). As tecnologias concretas do broker, do banco de dados e do dashboard serão escolhidas na visão de tecnologia (Seção 3.3.6, Sprint 4); aqui esses blocos aparecem pela função que exercem, conforme sintetizado na Figura 1 (cuja fonte editável também está versionada em [`document/outros/arquitetura_blocos_solucao.mmd`](./outros/arquitetura_blocos_solucao.mmd)). No protótipo de bancada da Sprint 3, o papel do broker é exercido pelo EMQX Cloud (plano *Serverless*)<sup>[55](#ref55)</sup> e o do dashboard, por um painel web de bancada (`src/dashboard/index.html`, removido na Sprint 5), usados para validar a arquitetura (Seção 3.4.3) sem antecipar a escolha definitiva da Seção 3.3.6.
 
 <div align="center">
 
@@ -1487,7 +1491,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 - **A cada mudança de conectividade:** atualiza o LED de conectividade, que fica apagado sem Wi-Fi, pisca a 2 Hz com Wi-Fi e sem broker e fica aceso com a sessão MQTT aberta (RF041).
 - **Após uma queda de rede:** reconecta-se sozinho ao Wi-Fi e ao broker (RF004) e reenvia as leituras pendentes do cartão SD, com a data e a hora originais e a marcação de reenviadas (RF024, RN17); o reenvio ainda é meta da arquitetura, conforme os *Pontos em aberto*.
 - **Na inicialização:** testa o LED, verifica o cartão SD, os sensores e o Wi-Fi e mostra o resultado no LCD (RF042); sincroniza o relógio pelo servidor NTP, para que cada leitura tenha data e hora confiáveis (RF002, RN02).
-- **Sempre:** mede a intensidade do sinal Wi-Fi (RSSI) (RF041) e lê os parâmetros de rede, de broker, de limites e de intervalos de uma configuração externa ao código-fonte (RF030, RNF12); no protótipo, a rede e o broker ficam no arquivo `secrets.h`, mantido fora do repositório.
+- **Sempre:** mede a intensidade do sinal Wi-Fi (RSSI) (RF041) e lê os parâmetros de rede, de broker, de limites e de intervalos de uma configuração externa ao código-fonte (RF030, RNF12); no protótipo, a rede e o broker ficam no arquivo `secrets.h`, mantido fora do repositório, mas incorporado na compilação. Por isso, a RNF12 é atendida só em parte no ESP32.
 
 &ensp;O firmware é modular: no simulador, é dividido em classes de responsabilidade única (Quadro 30) e, no protótipo físico, em funções de responsabilidade única (Seções 3.4.2 e 3.4.3). Essa divisão permitiu acrescentar, na Sprint 3, o cliente MQTT, o tratamento de comandos e o LED de conectividade sem reescrever a leitura de água e de energia validada na Sprint 2, e permitirá integrar da mesma forma os sensores I²C previstos.
 
@@ -1549,8 +1553,8 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 - **Credencial por dispositivo:** cada nó se autentica com usuário e senha próprios, que não dão acesso ao dashboard (RN19).
 - **Tópicos:** `jll/{propriedade}/{device_id}/{grandeza}` para as leituras, por exemplo `jll/prop-01/ESP32-T26-G05/vazao`, o que identifica a origem e o tipo de dado (RF006); `jll/{propriedade}/{device_id}/status` para o estado de conexão do nó; e `jll/{propriedade}/{device_id}/cmd`, **assinado** pelo nó, para os comandos remotos `intervalo_publicacao` (RF030) e `ciencia_alerta` (RF031).
 - **Qualidade de serviço (QoS):** a arquitetura especifica QoS 1 para as leituras: o broker confirma o recebimento de cada mensagem (PUBACK), e o nó a reenvia até a confirmação chegar; duplicatas eventuais são descartadas na ingestão pela combinação de `device_id`, `sensor_id` e `timestamp`. No protótipo de bancada, a biblioteca `PubSubClient`, usada no ESP32, só publica em QoS 0<sup>[56](#ref56)</sup>. Por isso, as leituras periódicas de 5 s saem em QoS 0, e a eventual perda de uma mensagem é compensada pela gravação local de uma linha por segundo no cartão MicroSD (RN26), que preserva o histórico para o reenvio da RN17. O *Last Will* é registrado em QoS 1 com `retain = true`, e a assinatura do tópico de comandos usa QoS 1, de modo que o broker reentrega o comando até o nó confirmar o recebimento.
-- **Broker do protótipo:** EMQX Cloud, plano *Serverless*<sup>[55](#ref55)</sup>, que disponibiliza por padrão as portas cifradas 8883 (MQTT sobre TLS), usada pelo nó, e 8084 (WebSocket seguro, `wss`), usada pelo painel de bancada, cada um com usuário próprio (`esp32-g5` e `painel-g5`, RN19).
-- **Último desejo (*Last Will*):** ao conectar, o nó registra no broker a mensagem `offline` do tópico de status; se ele cair sem se despedir, o broker a publica, e a plataforma sabe da queda sem esperar o tempo de tolerância (RF043, RN11).
+- **Broker do protótipo:** EMQX Cloud, plano *Serverless*<sup>[55](#ref55)</sup>, que disponibiliza por padrão as portas cifradas 8883 (MQTT sobre TLS), usada pelo nó e pelo backend, e 8084 (WebSocket seguro, `wss`), usada pelo painel de bancada até a Sprint 4, cada um com usuário próprio (`esp32-g5` e `painel-g5`, RN19).
+- **Último desejo (*Last Will*):** ao conectar, o nó registra no broker a mensagem `offline` do tópico de status; se ele cair sem se despedir, o broker a publica em cerca de 22 s (1,5 × o *keepalive* de 15 s), e a plataforma mostra o nó como `offline` (RF014). O alerta de falta de comunicação (RF043, RN11) não depende dessa mensagem: quem o abre é o watchdog do backend, depois de 3 intervalos sem leitura válida (15 s no padrão).
 
 &ensp;Cada mensagem segue o formato JSON da RN04. Uma leitura indisponível é publicada com `"valor": null`, nunca com zero (RN12), e as leituras de bancada levam a origem `bancada_fisica` (RN22):
 
@@ -1569,7 +1573,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 }
 ```
 
-&ensp;No sentido inverso, a plataforma (no protótipo, o painel de bancada) publica em `.../cmd` comandos em JSON plano, como `{"comando":"intervalo_publicacao","valor":10}` (intervalo inteiro de 1 a 60 s, RF030) e `{"comando":"ciencia_alerta","user_id":"hank.almeida"}` (RF031, RN16). O nó confere o formato, os campos, o tipo e a faixa de cada comando e descarta, registrando o motivo, qualquer mensagem inválida, sem alterar o próprio estado.
+&ensp;No sentido inverso, a plataforma (no protótipo, o backend, com os comandos enviados pelo frontend) publica em `.../cmd` comandos em JSON plano, como `{"comando":"intervalo_publicacao","valor":10}` (intervalo inteiro de 1 a 60 s, RF030) e `{"comando":"ciencia_alerta","user_id":"hank.almeida"}` (RF031, RN16). O nó confere o formato, os campos, o tipo e a faixa de cada comando e descarta, registrando o motivo, qualquer mensagem inválida, sem alterar o próprio estado.
 
 &ensp;A **plataforma em nuvem** tem quatro blocos. O serviço de **ingestão e validação** assina os tópicos `jll/#`, extrai os campos, confere se o dispositivo e o sensor estão cadastrados e rejeita, registrando o motivo, as mensagens mal formadas (RF007, RF008, RN01, RN04). O **banco de dados** guarda as leituras aceitas, inclusive as inválidas e indisponíveis, com qualidade e origem, além dos cadastros, das regras, dos alertas e dos eventos (RF009, RF023). O **motor de regras e alertas** avalia cada leitura válida contra os limites configurados e gera os alertas de atenção, de crítico e de falta de comunicação (RF020, RF043, RN07 a RN11). A **API** autentica os usuários, aplica o perfil e o escopo de cada um (RF012, RF013) e envia as novidades ao navegador por WebSocket<sup>[57](#ref57)</sup>, para que o dashboard se atualize sem recarregar a página (RF014).
 
@@ -1630,7 +1634,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 | Conexão e publicação | RF004, RF005, RF006, RF030 | ESP32, Wi-Fi do edifício e broker MQTT | Reconexão automática ao Wi-Fi e ao broker, mensagem JSON com os campos da RN04, tópicos que identificam a origem e intervalos lidos da configuração externa; o intervalo de publicação também muda em operação pelo comando recebido em `.../cmd` |
 | Recepção, validação e armazenamento | RF007, RF008, RF009, RF023 | Broker, ingestão e banco de dados | A ingestão assina os tópicos, valida cada mensagem e grava as aceitas com qualidade e origem; as rejeitadas e os eventos ficam no registro de eventos |
 | Cadastros e controle de acesso | RF010, RF011, RF012, RF013, RF029 | API, banco de dados e área de administração | Os cadastros ligam sensor, dispositivo, ativo e propriedade (RN05), e a API exige autenticação e aplica o perfil e o escopo de cada usuário |
-| Regras, alertas e notificação | RF019, RF020, RF021, RF022, RF031, RF034, RF043 | Motor de regras, API, dashboard e interface móvel | As regras ficam no banco e são configuradas pelo dashboard; o motor avalia cada leitura válida, e a API destaca o alerta aos responsáveis por WebSocket; a ciência do alerta (RF031) também chega ao nó pelo tópico `.../cmd` e aparece no LCD e no LED; o status do nó no broker antecipa a detecção de falta de comunicação |
+| Regras, alertas e notificação | RF019, RF020, RF021, RF022, RF031, RF034, RF043 | Motor de regras, API, dashboard e interface móvel | As regras ficam no banco e são configuradas pelo dashboard; o motor avalia cada leitura válida, e a API destaca o alerta aos responsáveis por WebSocket; a ciência do alerta (RF031) também chega ao nó pelo tópico `.../cmd` e aparece no LCD e no LED; o watchdog do backend abre o alerta de falta de comunicação (RF043), e o *Last Will* do broker informa a situação `offline` (RF014) |
 | Visualização, consolidação e comparação | RF014, RF015, RF016, RF017, RF018, RF025, RF026, RF027, RF028, RF032, RF033, RF035 | Banco de dados, API, dashboard e interface móvel | Os dados ficam centralizados e associados à propriedade e ao período, o que permite consolidar, comparar, calcular EUI e WUI, importar e exportar CSV e mostrar lacunas como dado ausente |
 
 <div align="center">
@@ -1655,9 +1659,9 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 | Desempenho | RNF08, RNF09 | Processamento na borda e publicação curta a cada 5 s; broker com entrega imediata aos assinantes |
 | Desempenho | RNF10 | Alerta local calculado e exibido no nó no ciclo de leitura seguinte, em menos de 1 s, sem depender da rede; alerta remoto enviado por WebSocket, sem esperar a recarga da página |
 | Desempenho | RNF11 | Consultas feitas pela API ao banco por período e por sensor, sem processamento no navegador |
-| Suportabilidade | RNF12 | Rede, broker, limites e intervalos em configuração externa ao código-fonte, sem recompilar o firmware; no protótipo, rede e broker ficam no `secrets.h`, fora do repositório, e o intervalo de publicação muda por comando MQTT sem recompilar |
+| Suportabilidade | RNF12 (parcial no ESP32) | Rede, broker, limites e intervalos em configuração externa ao código-fonte, sem recompilar o firmware, é a meta; no protótipo, rede e broker ficam no `secrets.h`, fora do repositório, mas mudá-los exige recompilar; só o intervalo de publicação muda sem recompilar, por comando MQTT |
 | Suportabilidade | RNF13, RNF14 | Firmware modular, com classes (simulador) ou funções (protótipo físico) de responsabilidade única; novos nós entram por cadastro, porque o tópico já carrega a propriedade e o `device_id` e a ingestão assina todos os tópicos `jll/#` |
-| Segurança | RNF15, RNF16, RNF17 | TLS em todos os trechos pela internet (MQTT na porta 8883 e HTTPS); credenciais de dispositivo separadas das de usuário (RN19); autenticação, perfis e escopo na API; dados pessoais restritos ao cadastro de usuários |
+| Segurança | RNF15, RNF16, RNF17 | TLS em todos os trechos pela internet (MQTT na porta 8883 e HTTPS; no protótipo, a API ainda usa HTTP, e a RNF15 é parcial); credenciais de dispositivo separadas das de usuário (RN19); autenticação, perfis e escopo na API; dados pessoais restritos ao cadastro de usuários |
 | Capacidade | RNF18, RNF19, RNF20 | O modelo publicação e assinatura escala com a quantidade de nós sem mudar o firmware; banco central com retenção de 6 meses; cartão de 32 GB, muito acima dos 4 GB exigidos |
 | Restrições de design | RNF21, RNF24 | Divisor resistivo, malha de 1,65 V e conversor LS1 mantêm todos os pinos abaixo de 3,6 V; nó alimentado por fonte comum de 5 V |
 | Restrições de design | RNF22, RNF23 | Ponto de acesso do edifício com RSSI medido antes da instalação; comunicação por Wi-Fi e MQTT com mensagens JSON |
@@ -1685,7 +1689,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 </div>
 
-&ensp;Em relação à Seção 3.3.5, quatro camadas mudaram. No campo, entraram o `BMP280`/`BME280` (temperatura no barramento I²C compartilhado com o LCD; a umidade fica como `indisponivel` no `BMP280` da bancada e não é publicada, conforme a `RN12`) e o `HW-072` (vibração digital no `GPIO 27`, em `pulsos/s`, para o `RF001`). No nó de borda, o LCD ganhou a quinta tela, Ambiente, com a temperatura, a umidade e a vibração (`RF039`). Na nuvem, os blocos de ingestão, banco e API passaram a ser o broker EMQX Cloud *Serverless*<sup>[55](#ref55)</sup>, um backend em Node.js 22 ([`src/backend`](../src/backend)) com cliente MQTT 3.1.1 nativo sobre TLS 1.2+ e watchdog ativo de comunicação (`RF043`), e um banco SQLite 3 em modo WAL, cuja escolha e modelagem estão em [`modelagem_e_selecao_banco_dados.md`](./outros/modelagem_e_selecao_banco_dados.md). Nos usuários, o dashboard passou a ser um frontend web em React 19 com Vite 6 ([`src/frontend`](../src/frontend)); a interface móvel e a área de administração da Seção 3.3.5 ainda não fazem parte do protótipo.
+&ensp;Em relação à Seção 3.3.5, quatro camadas mudaram. No campo, entraram o `BMP280`/`BME280` (temperatura no barramento I²C compartilhado com o LCD; com o `BMP280` consolidado na bancada (`#199`), a umidade é publicada como `null` com qualidade `indisponivel`, conforme a `RN12`, e o `BME280` fica como próximo passo) e o `HW-072` (vibração digital no `GPIO 27`, em `pulsos/s`, para o `RF001`). No nó de borda, o LCD ganhou a quinta tela, Ambiente, com a temperatura, a umidade e a vibração (`RF039`). Na nuvem, os blocos de ingestão, banco e API passaram a ser o broker EMQX Cloud *Serverless*<sup>[55](#ref55)</sup>, um backend em Node.js 22 ([`src/backend`](../src/backend)) com cliente MQTT 3.1.1 nativo sobre TLS 1.2+ e watchdog ativo de comunicação (`RF043`), e um banco SQLite 3 em modo WAL, cuja escolha e modelagem estão em [`modelagem_e_selecao_banco_dados.md`](./outros/modelagem_e_selecao_banco_dados.md). Nos usuários, o dashboard passou a ser um frontend web em React 19 com Vite 6 ([`src/frontend`](../src/frontend)); a interface móvel e a área de administração da Seção 3.3.5 ainda não fazem parte do protótipo.
 
 &ensp;As ligações seguem a legenda da Figura 2. Os sensores se ligam ao ESP32 por fio (GPIO, ADC e I²C). O ESP32 se conecta por Wi-Fi 2,4 GHz ao ponto de acesso e, pela internet, ao servidor NTP (UDP 123) e ao broker, por MQTT 3.1.1 sobre TLS na porta 8883 (RF006, RNF15, RNF23). O backend também se conecta ao broker por MQTT sobre TLS, com credenciais próprias, separadas das do nó e das dos usuários (RN19): assina `jll/#`, valida e grava as leituras no SQLite (RF007, RF009) e publica os comandos no tópico `.../cmd`. O frontend conversa só com o backend, por HTTP/JSON na porta 3001. As leituras novas chegam à tela em tempo real por SSE (`/api/stream`), e, se esse canal cair, o painel volta a consultar a API em intervalos curtos (RF014). A parte inferior da Figura 2 mostra três fluxos de mensagens: telemetria, comando e queda do nó.
 
@@ -1715,7 +1719,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 &ensp;**Camada 4: nuvem.** O nó se conecta ao EMQX Cloud por MQTT 3.1.1 sobre TLS na porta 8883, valida o certificado do broker pela CA DigiCert Global Root G2 e se autentica com usuário próprio (`RN19`, `RNF15`). Ele publica cada grandeza em `jll/prop-01/ESP32-T26-G05/<grandeza>` com QoS 0, registra o *Last Will* `offline` em `.../status` com QoS 1 retido e assina `.../cmd` com QoS 1. O backend em Node.js 22 ([`src/backend`](../src/backend)) não usa bibliotecas externas obrigatórias: conecta-se ao mesmo broker por cliente MQTT 3.1.1 nativo sobre TLS 1.2+ (`mqtts://`, porta 8883) com credencial própria (`RN19`), assina `jll/#` (QoS 1), valida o JSON das leituras (`RF008`, `RN04`, `RN12`), avalia as regras de alerta (`RF020`), monitora silêncio operacional via watchdog ativo `RN11`/`RF043`, grava tudo no SQLite 3 em modo WAL pelo módulo nativo `node:sqlite` (`RF009`), publica comandos (`intervalo_publicacao` e `ciencia_alerta`) em `.../cmd` com QoS 1 e expõe uma API REST com eventos em tempo real por SSE filtrado por prédio e perfil na porta 3001, com login por `scrypt`, sessão de 30 min e acesso por escopo (`RN18`, `RNF16`).
 
-&ensp;**Camada 5: interfaces do usuário.** O frontend em React 19 com Vite 6 ([`src/frontend`](../src/frontend)) faz login na API e recebe telemetria, status e alertas em tempo real por SSE (`/api/stream`), com ressincronia periódica de reserva, mostrando o estado atual, o histórico em gráficos (Recharts), os alertas com ciência e os comandos remotos. O painel web de bancada ([`src/dashboard/index.html`](../src/dashboard/index.html)) continua disponível para testes: é uma página HTML5 com a biblioteca MQTT.js que se conecta direto ao EMQX por WebSocket seguro na porta 8084, com usuário próprio, assina `jll/prop-01/ESP32-T26-G05/#` e publica em `.../cmd`.
+&ensp;**Camada 5: interfaces do usuário.** O frontend em React 19 com Vite 6 ([`src/frontend`](../src/frontend)) faz login na API e recebe telemetria, status e alertas em tempo real por SSE (`/api/stream`), com ressincronia periódica de reserva, mostrando o estado atual, o histórico em gráficos (Recharts), os alertas com ciência e os comandos remotos. Na Sprint 4, o painel web de bancada (`src/dashboard/index.html`) ainda ficava disponível para testes: era uma página HTML5 com a biblioteca MQTT.js que se conectava direto ao EMQX por WebSocket seguro na porta 8084, com usuário próprio. Na Sprint 5, ele foi removido, e o frontend em React passou a ser a única interface.
 
 #### Tabela dos possíveis componentes e tecnologias
 
@@ -1740,7 +1744,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 | | PZEM-004T V4.0, 100 A, UART | Entrega tensão, corrente, potência, energia e fator de potência já calibrados; substitui S2, S5 e os passivos | Bornes ligados direto à rede de 127/220 V, instalação por eletricista conforme a NBR 5410<sup>[50](#ref50)</sup> | 103,04 | Indicada para a implantação |
 | | PZEM-016, Modbus RS485 + conversor HW-519 | RS485 aceita cabos longos; Modbus é padrão em automação predial | Cerca de 3 vezes o custo do conjunto adotado; mesma exigência de instalação | 242,48 | Alternativa |
 | **Temperatura e umidade (S1)** | GY-BME280-3.3 (Bosch BME280)<sup>[46](#ref46)</sup> | Temperatura e umidade (`RF001`) por I²C, no mesmo barramento do LCD; também mede pressão | O mais caro entre as opções I²C | 73,51 | **Adotada** |
-| | Módulo BMP280 (Bosch)<sup>[62](#ref62)</sup> | Mesmos pinos e endereços I²C (0x76/0x77) do BME280; o firmware identifica o modelo pelo *chip ID* e usa a biblioteca correspondente | Não mede umidade, que fica `indisponivel` (`RN12`) até a troca pelo BME280 | 9,38 | Substituta na bancada |
+| | Módulo BMP280 (Bosch)<sup>[62](#ref62)</sup> | Mesmos pinos e endereços I²C (0x76/0x77) do BME280; o firmware identifica o modelo pelo *chip ID* e usa a biblioteca correspondente | Não mede umidade: com o BMP280 a umidade é publicada como `null` com qualidade `indisponivel` (`RN12`), e o BME280 fica como próximo passo (`#199`) | 9,38 | Substituta na bancada |
 | | Módulo DHT22/AM2302<sup>[80](#ref80)</sup> | Temperatura e umidade a baixo custo | Protocolo próprio de um fio, uma leitura a cada 2 s, ocupa mais um GPIO | 26,87 | Descartada |
 | | DS18B20 à prova d'água, 1-Wire | Sonda encapsulada, boa para a superfície de tubos e bombas | Só temperatura; ocupa mais um GPIO | 11,61 | Alternativa |
 | **Vibração (S4)** | HW-072, chave de vibração de mola com comparador e saída digital | Barato; saída digital contada por interrupção no `GPIO 27`, sem carga no I²C; sensibilidade ajustável por potenciômetro | Indica a presença e a taxa de disparos (leve ou alta), sem medir amplitude nem frequência | 10,71 (módulo equivalente SW-18015) | **Adotada** |
@@ -1784,7 +1788,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 | | Módulo RTC DS3231 (I²C) | Mantém a hora sem internet, com bateria própria | Precisa de ajuste inicial e de uma bateria; mais um dispositivo no I²C | 37,60 | Alternativa |
 | **Broker MQTT** | EMQX Cloud Serverless<sup>[55](#ref55)</sup> | Broker gerenciado, sem servidor próprio; MQTT sobre TLS na porta 8883 e WebSocket seguro na 8084 (`RF006`, `RNF15`); usuários separados para nó, backend e painel (`RN19`) | Depende de serviço externo e da internet; acima da cota gratuita, passa a ser cobrado por uso | Cota gratuita de 1 milhão de minutos de sessão e 1 GB de tráfego por mês<sup>[63](#ref63)</sup> | **Adotada** |
 | | HiveMQ Cloud Serverless | Também gerenciado, com TLS e WebSocket | Plano gratuito sem SLA de disponibilidade | Gratuito até 100 conexões e 10 GB por mês<sup>[64](#ref64)</sup> | Alternativa |
-| | Eclipse Mosquitto auto-hospedado | Leve e de código aberto; controle total da configuração | O grupo teria de manter o servidor, o certificado TLS, as atualizações e a disponibilidade | Gratuito (EPL-2.0/EDL-1.0)<sup>[65](#ref65)</sup>, mais o custo do servidor | Alternativa |
+| | Eclipse Mosquitto auto-hospedado | Leve e de código aberto; controle total da configuração | O grupo teria de manter o servidor, o certificado TLS, as atualizações e a disponibilidade; sem TLS, na porta 1883, não atende à `RNF15` e só serve como contingência de bancada | Gratuito (EPL-2.0/EDL-1.0)<sup>[65](#ref65)</sup>, mais o custo do servidor | Alternativa |
 | | AWS IoT Core | Escala alta e regras integradas a outros serviços da AWS | Autenticação por certificado X.509 por dispositivo, mais complexa; custo por mensagem e por minuto de conexão | Pago por uso<sup>[66](#ref66)</sup>; contas novas recebem até US$ 200 em créditos por 6 meses<sup>[81](#ref81)</sup> | Descartada |
 | **Backend** | Node.js 22 sem dependências externas obrigatórias | Mesma linguagem do frontend; cliente MQTT 3.1.1 sobre TLS, API REST e SSE e banco (`node:sqlite`) com módulos nativos; validação e regras de alerta (`RF007`, `RF008`, `RF020`) | O módulo `node:sqlite` ainda é marcado como experimental no Node.js 22<sup>[67](#ref67)</sup>; o cliente MQTT próprio exige mais testes que uma biblioteca pronta | Gratuito (licença MIT) | **Adotada** |
 | | Python 3 com FastAPI e paho-mqtt | Bibliotecas maduras e documentação automática da API | Uma segunda linguagem no projeto e mais dependências externas para manter | Gratuito, código aberto | Alternativa |
@@ -1813,7 +1817,7 @@ Depois da implantação em edifícios reais, a JLL poderá acompanhar o resultad
 
 &ensp;Nos sensores de água e de energia, pesaram a segurança na bancada e o custo. O `YF-S201`<sup>[48](#ref48)</sup> (R$ 27,94) gera pulsos que o ESP32 conta por interrupção e só precisa de um divisor de tensão de 5 V para 3,3 V. O `YF-B7` custa cerca de 3,5 vezes mais e também não tem certificação metrológica. Para corrente e tensão, o conjunto `SCT-013-030`<sup>[47](#ref47)</sup> e `ZMPT101B` com `LM358` (R$ 79,58) mede a corrente sem abrir o circuito e permite calcular a potência e o consumo no próprio nó. O `PZEM-004T V4.0` exige ligar fios direto na rede de 127/220 V, e o `PZEM-016` custa três vezes mais. Para a implantação nos prédios, ficam indicados o hidrômetro com emissor de pulsos, que tem selo do Inmetro, e o `PZEM-004T`, que já vem calibrado de fábrica, instalado por eletricista conforme a NBR 5410<sup>[50](#ref50)</sup>.
 
-&ensp;Para temperatura e umidade, o `GY-BME280-3.3`<sup>[46](#ref46)</sup> foi adotado porque mede as duas grandezas no mesmo barramento I²C do display, sem ocupar outro pino. O `DHT22/AM2302`<sup>[80](#ref80)</sup> usa um protocolo próprio e lento, uma leitura a cada 2 s, e foi descartado. O `DS18B20` mede só temperatura e ficou como alternativa. Na bancada da Sprint 4, o módulo recebido veio com o chip `BMP280`<sup>[62](#ref62)</sup>, que usa os mesmos pinos e o mesmo endereço. O firmware reconhece o chip sozinho, publica a temperatura em °C e mostra a umidade como indisponível no LCD e no CSV, sem publicá-la; com um `BME280`, a umidade passa a ser lida sem mudar o código. Para vibração, o `HW-072`<sup>[88](#ref88)</sup> (R$ 10,71) foi preferido ao `GY-521 (MPU-6050)`<sup>[49](#ref49)</sup> (R$ 34,38): funciona em 3,3 V, é contado por interrupção no `GPIO 27`, em pulsos por segundo, e não disputa o barramento I²C nem o tempo da amostragem de energia. O `GY-521` continua como alternativa se a JLL precisar da aceleração da vibração em m/s².
+&ensp;Para temperatura e umidade, o `GY-BME280-3.3`<sup>[46](#ref46)</sup> foi adotado porque mede as duas grandezas no mesmo barramento I²C do display, sem ocupar outro pino. O `DHT22/AM2302`<sup>[80](#ref80)</sup> usa um protocolo próprio e lento, uma leitura a cada 2 s, e foi descartado. O `DS18B20` mede só temperatura e ficou como alternativa. Na bancada da Sprint 4, o módulo recebido veio com o chip `BMP280`<sup>[62](#ref62)</sup>, que usa os mesmos pinos e o mesmo endereço. O firmware reconhece o chip sozinho, publica a temperatura em °C e, com o `BMP280` consolidado na POC (`#199`), publica a umidade como `null` com qualidade `indisponivel` (`RN12`), mantendo-a indisponível no LCD e no CSV; o `BME280` fica como próximo passo, passando a ser lido sem mudar o código quando instalado. Para vibração, o `HW-072`<sup>[88](#ref88)</sup> (R$ 10,71) foi preferido ao `GY-521 (MPU-6050)`<sup>[49](#ref49)</sup> (R$ 34,38): funciona em 3,3 V, é contado por interrupção no `GPIO 27`, em pulsos por segundo, e não disputa o barramento I²C nem o tempo da amostragem de energia. O `GY-521` continua como alternativa se a JLL precisar da aceleração da vibração em m/s².
 
 &ensp;**Interfaces locais, armazenamento, alimentação e montagem (Quadro 26).** O `LCD 16x2 I²C` com o conversor de nível `LS1` (R$ 23,80) mostra as cinco telas de diagnóstico e mantém os pinos do ESP32 abaixo de 3,6 V. Ele é mais barato e gasta menos que o `LCD 20x4`. O `OLED 0,96"` funciona em 3,3 V, dispensa o conversor e fica indicado para a implantação. O LED RGB mostra a situação da água e as falhas, e o LED vermelho do `GPIO 26` mostra a conexão, o que permite entender o estado do nó de longe. Por isso, usar só o LCD foi descartado. O *buzzer* ficou como alternativa, porque um aviso sonoro ajuda pouco numa casa de máquinas barulhenta. No botão de telas, o filtro RC (`10 kΩ` e `2,2 µF`) elimina os repiques do contato sem pausar a leitura dos sensores, o que o filtro só por software não garantia.
 
@@ -1844,7 +1848,7 @@ O módulo `node:sqlite` ainda é experimental no Node.js 22, e um cliente MQTT p
 - registro de ciência de alerta;
 - envio de comandos com validação.
 
-O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pronto. O `Grafana`<sup>[76](#ref76)</sup> limita a personalização desses fluxos. O painel de bancada em `HTML5 + MQTT.js`<sup>[72](#ref72)</sup> continua como ferramenta de teste rápido, mais fácil de ler em demonstrações que o `MQTT Explorer`, sem substituir a aplicação com login.
+O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pronto. O `Grafana`<sup>[76](#ref76)</sup> limita a personalização desses fluxos. O painel de bancada em `HTML5 + MQTT.js`<sup>[72](#ref72)</sup> serviu como ferramenta de teste rápido até a Sprint 4, mais fácil de ler em demonstrações que o `MQTT Explorer`, e foi removido na Sprint 5 para a aplicação com login ser a única interface.
 
 &ensp;Com essas escolhas, a arquitetura da Seção 3.3.5 funcionou de ponta a ponta na Sprint 4 com custo baixo. Para a implantação nos prédios da JLL, ficam mapeadas as trocas:
 - o hidrômetro com emissor de pulsos e o `PZEM-004T` no lugar dos sensores de bancada;
@@ -1865,13 +1869,15 @@ O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pront
 3. **Sensores e ligações com fio:** `YF-S201`, `SCT-013-030`, `ZMPT101B` com `LM358`, `BMP280`/`BME280` e `HW-072`, com a grandeza medida, a unidade e o pino ou o barramento de cada um.
 4. **Displays e sinalização:** as cinco telas do `LCD 16x2 I²C`, as cores do LED RGB, o LED de conectividade e o cartão MicroSD. O protótipo não tem atuador mecânico: a atuação é o alerta local e o comando remoto de intervalo.
 5. **Rede e broker MQTT:** Wi-Fi 2,4 GHz com WPA2, NTP, o EMQX Cloud com MQTT 3.1.1 sobre TLS 1.2+ na porta 8883, as credenciais separadas por cliente e a estrutura dos tópicos e do JSON publicado.
-6. **Backend, banco e interfaces:** o backend em Node.js 22, o SQLite 3 em modo WAL, o frontend em React 19 + Vite com login por perfil e o painel de bancada.
+6. **Backend, banco e interfaces:** o backend em Node.js 22, o SQLite 3 em modo WAL, o frontend em React 19 + Vite com login por perfil e o painel de bancada (removido na Sprint 5).
 7. **Fluxos de mensagens:** telemetria com alerta de fluxo lento, ciência do alerta pelo técnico, comando de intervalo aceito e recusado, e queda e reconexão do nó com Last Will e watchdog.
 8. **Tabela de componentes:** os Quadros 26 e 27, com as alternativas, as vantagens, as limitações, o custo e a opção escolhida.
 
 ### 3.3.7. Arquitetura Refinada da Solução (sprint 5)	
 
-&ensp;Esta seção apresenta a versão refinada da arquitetura das Seções 3.3.5 e 3.3.6. A avaliação da arquitetura pediu uma síntese visual mais rápida de ler. Por isso, os diagramas agora mostram só os blocos, a função resumida de cada um, as setas e os protocolos essenciais. Pinos, portas, mensagens JSON e requisitos passaram para os Quadros 61 a 65. As cinco camadas continuam as mesmas: campo, borda, rede, nuvem e usuários.
+&ensp;Esta seção apresenta a versão refinada da arquitetura das Seções 3.3.5 e 3.3.6. A avaliação da arquitetura pediu uma síntese visual mais rápida de ler. Por isso, os diagramas agora mostram só os blocos, a função resumida de cada um, as setas e os protocolos essenciais. Pinos, portas, mensagens JSON e requisitos passaram para os Quadros 61 a 65. As cinco camadas continuam as mesmas: campo, borda, rede, nuvem e usuários. O vídeo da Seção 3.3.5 foi mantido como registro histórico da Sprint 3 e não foi regravado nesta POC (as Figuras 9 e 10 e os quadros desta seção substituem o diagrama anterior no documento).
+
+&ensp;Depois dos diagramas, a seção descreve a revisão arquitetural da Sprint 5, separa o que está implementado do que é parcial ou planejado, mostra como a arquitetura suporta os requisitos e responde a cada ponto levantado nas avaliações.
 
 #### Visão geral em blocos
 
@@ -1887,7 +1893,7 @@ O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pront
 
 </div>
 
-&ensp;A ligação REST/HTTPS da Figura 9 é a da arquitetura final. Na bancada, o frontend e o backend ainda se comunicam por HTTP, sem criptografia, e a mudança para HTTPS está pendente (Quadro 65).
+&ensp;A ligação REST/HTTPS da Figura 9 é a da arquitetura final. O *backend* já aceita certificado TLS (`HTTPS_CERT_PATH` e `HTTPS_KEY_PATH`, `CT109`), mas na bancada o *frontend* segue em HTTP, e o HTTPS do *frontend* depende de um *proxy* reverso (Quadro 65). O medidor ultrassônico azul TUF-2000M (*Ultrasonic Flow/Heat Meter*, *clamp-on*) que aparece no vídeo de demonstração opera de forma independente, com alimentação e visor próprios, e não compõe a camada de sensoriamento ligada ao ESP32 nesta POC (Seção 3.4.5).
 
 #### Fluxos de telemetria, comando e falha de comunicação
 
@@ -1931,13 +1937,17 @@ O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pront
 
 &ensp;Os Quadros 62 a 64 guardam os detalhes retirados das figuras. As especificações completas de cada componente estão nos Quadros 21 e 22, e as alternativas avaliadas, nos Quadros 26 e 27.
 
+&ensp;**Visão computacional (RM-ODP)<sup>[3](#ref3)</sup>.** A solução decompõe-se em objetos funcionais que interagem por interfaces explícitas, independentemente de onde executam (Quadros 62 e 64). O nó de monitoramento adquire, valida e classifica as medições, expõe interfaces locais de exibição e confirmação, publica eventos de telemetria e de estado em tópicos MQTT e consome comandos remotos em JSON (`intervalo_publicacao` e `ciencia_alerta`). O *backend* oferece interfaces de ingestão (assinatura MQTT `jll/#` e `POST /api/telemetry`), consulta e controle (API REST autenticada) e notificação assíncrona (SSE), encapsulando persistência, motor de alertas e *watchdog* de comunicação. O *frontend* consome essas interfaces para apresentar leituras, alertas e indicadores conforme o perfil do usuário.
+
+&ensp;**Visão de engenharia (RM-ODP)<sup>[3](#ref3)</sup>.** Os objetos distribuem-se em três nós principais e seus canais físicos e lógicos (Figura 9 e Quadro 63). Na bancada, os sensores ligam-se ao ESP32-WROOM-32U por pulso digital (`GPIO 25` e `27`), ADC1 (`GPIO 34` e `35`) e I²C (`GPIO 21` e `22`); o LCD compartilha o I²C via conversor de nível, o MicroSD usa SPI (`GPIO 5`, `18`, `19` e `23`) e os LEDs e o botão usam GPIO. O ESP32 conecta-se por Wi-Fi 2,4 GHz ao *broker* EMQX Cloud via MQTT 3.1.1 sobre TLS na porta 8883 (*keepalive* de 15 s e *Last Will* retido; a contingência Mosquitto local na porta 1883 não usa TLS e não atende à `RNF15`). Na máquina da aplicação, o *backend* Node.js 22 e o SQLite 3 (WAL) rodam no mesmo processo (`node:sqlite`), ligados ao *broker* por MQTT sobre TLS (porta 8883) e ao navegador (React 19) por REST e SSE na porta 3001 (HTTP na bancada; HTTPS opcional no *backend* ou via *proxy* reverso na implantação).
+
 <div align="center">
 <sup>Quadro 62 - Blocos da arquitetura refinada e principais requisitos atendidos</sup>
 </div>
 
 | Camada | Bloco | Função | Requisitos principais |
 | :--- | :--- | :--- | :--- |
-| Campo | YF-S201, HW-072, SCT-013-030, ZMPT101B e BME280 | Medir água, vibração, corrente, tensão, temperatura e umidade | `RF001` |
+| Campo | YF-S201, HW-072, SCT-013-030, ZMPT101B e BMP280 (POC) / BME280 (previsto) | Medir água, vibração, corrente, tensão e temperatura (umidade prevista no BME280; sai como `null` na POC) | `RF001` |
 | Borda | ESP32-WROOM-32U | Calcular e classificar as medições, publicar as leituras e executar os comandos | `RF003`, `RF005`, `RF006`, `RF030`, `RF036`, `RF037` |
 | Borda | LCD 16x2, LED RGB, LED de conectividade e botão | Mostrar o estado do nó no local, com ou sem rede | `RF038`, `RF039`, `RF041` |
 | Borda | MicroSD | Registrar as leituras no local | `RF040` |
@@ -1961,7 +1971,7 @@ O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pront
 | HW-072 → ESP32 | Pulso digital | `GPIO 27` | Contínua, por interrupção |
 | SCT-013-030 → ESP32 | Analógico (ADC1) | `GPIO 34` | 1.000 amostras/s |
 | ZMPT101B → ESP32 | Analógico (ADC1) | `GPIO 35` | 1.000 amostras/s |
-| BME280 ↔ ESP32 | I²C, endereço `0x76` | `GPIO 21` (SDA) e `22` (SCL) | A cada ciclo, de cerca de 1 s |
+| BMP280 / BME280 ↔ ESP32 | I²C, endereço `0x76` | `GPIO 21` (SDA) e `22` (SCL) | A cada ciclo, de cerca de 1 s |
 | ESP32 → LCD 16x2 | I²C, endereço `0x27`, com conversor de nível | `GPIO 21` (SDA) e `22` (SCL) | A cada ciclo |
 | ESP32 ↔ MicroSD | SPI a 4 MHz | `GPIO 5`, `18`, `19` e `23` | 1 linha por segundo |
 | ESP32 → LED RGB e LED de conectividade | PWM e saída digital | `GPIO 4`, `16` e `17`; `GPIO 26` | A cada mudança de estado |
@@ -1996,7 +2006,7 @@ O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pront
 
 #### Ajustes em relação à arquitetura da Seção 3.3.5
 
-&ensp;O Quadro 65 compara a arquitetura planejada na Sprint 3 com a versão refinada e mostra o motivo e a situação de cada ajuste em 15/12/2026.
+&ensp;O Quadro 65 compara a arquitetura planejada na Sprint 3 com a versão refinada e mostra o motivo e a situação de cada ajuste em 17/12/2026.
 
 <div align="center">
 <sup>Quadro 65 - Ajustes da arquitetura refinada, com justificativa e situação</sup>
@@ -2009,15 +2019,246 @@ O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pront
 | Sensor de vibração | GY-521, por I²C | HW-072, por pulso | Mais barato e sem ocupar o barramento I²C | Implementado |
 | Atualização do painel | WebSocket | SSE | O servidor só precisa enviar dados ao painel; os comandos seguem pela API | Implementado |
 | QoS das leituras | QoS 1 | QoS 0 | A biblioteca `PubSubClient` só publica em QoS 0; o cartão SD guarda o registro local | Implementado |
-| Temperatura e umidade | BME280 | BME280 | O `RF001` pede as duas grandezas | Pendente: a bancada usa o BMP280, que não mede umidade |
-| Frontend e backend | HTTPS | HTTPS | Proteger o login e os dados (`RNF15`) | Pendente: a bancada usa HTTP |
-| Reenvio após queda | Leituras pendentes no cartão SD | Leituras pendentes no cartão SD | Não perder o histórico na plataforma (`RF024`, `RN17`) | Pendente: o firmware ainda não reenvia |
+| Temperatura e umidade | BME280 | BMP280 na POC (BME280 previsto) | O `RF001` pede as duas grandezas; por decisão de escopo (`#199`), a medição física de umidade fica como próximo passo | Decidido: bancada consolidada com BMP280; umidade sai como `null`/`indisponivel` (`RN12`) |
+| Frontend e backend | HTTPS | HTTPS | Proteger o login e os dados (`RNF15`) | Parcial: o backend aceita certificado (`CT109`); o frontend da bancada usa HTTP |
+| Reenvio após queda | Leituras pendentes no cartão SD | Leituras pendentes em fila na RAM | Não perder o histórico na plataforma (`RF024`, `RN17`) | Parcial: fila de 60 leituras no firmware; o reenvio foi comprovado em 17/12/2026 (`CT107`), mas quedas longas descartam as leituras mais antigas |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
 </div>
 
-&ensp;O painel de bancada ([`src/dashboard/index.html`](../src/dashboard/index.html)) não aparece na Figura 9 porque é só uma ferramenta de teste. A interface da solução é o frontend em React.
+&ensp;O painel de bancada (`src/dashboard/index.html`) não aparece na Figura 9 porque era só uma ferramenta de teste, removida na Sprint 5. A interface da solução é o frontend em React.
+
+#### Revisão arquitetural da Sprint 5
+
+&ensp;A revisão responde aos apontamentos sobre a arquitetura e o código da Sprint 4. Esta parte descreve a decisão tomada em cada frente. O que já está no código e o que ainda falta aparece no Quadro 68.
+
+&ensp;**Firmware em módulos.** O firmware da Sprint 4 ficava em um único arquivo de cerca de 2.600 linhas, organizado em funções. A versão entregue em `src/firmware/teste_agua_lcd_rgb/` divide o código em 13 pares `.h`/`.cpp` (uma classe por responsabilidade), 6 cabeçalhos `.h` de apoio ou lógica pura (além de `secrets.h`, fora do Git) e o arquivo `teste_agua_lcd_rgb.ino` (161 linhas), que concentra apenas a inicialização e a ordem das chamadas no `loop()`, retomando a divisão usada no simulador (Quadro 30). Assim, cada módulo pode ser testado e alterado sem mexer nos outros (`RNF13`). O Quadro 66 mostra a divisão atual no código.
+
+<div align="center">
+<sup>Quadro 66 - Divisão atual do firmware em módulos</sup>
+</div>
+
+| Módulo | Responsabilidade | Requisitos |
+| :--- | :--- | :--- |
+| `teste_agua_lcd_rgb.ino` | Orquestrar o `setup()`, o *watchdog* e a sequência de chamadas no `loop()` (161 linhas) | `RF042`, `RNF13` |
+| `AssetMonitor` (`.h`/`.cpp`) | Coordenar os sensores e o Wi-Fi, consolidar a leitura do ciclo e definir a severidade | `RF001`, `RF003`, `RF036` |
+| `BootSequence` (`.h`/`.cpp`) | Executar o autodiagnóstico inicial em cinco etapas com avanço automático | `RF042` |
+| `WaterFlowSensor` (`.h`/`.cpp`) | Contar os pulsos do YF-S201 por interrupção e calcular vazão e volume | `RF001`, `RF036` |
+| `EnergySensor` (`.h`/`.cpp`) e `WelfordStats.h` | Amostrar corrente (SCT-013) e tensão (ZMPT101B) e calcular RMS, potência e consumo | `RF001`, `RF003`, `RF036` |
+| `EnvironmentVibrationSensor` (`.h`/`.cpp`) | Ler temperatura no BMP280/BME280 (umidade `null` no BMP280) e contar pulsos do HW-072 | `RF001`, `RF003` |
+| `StatusLed` e `LcdDashboard` (`.h`/`.cpp`) | Controlar o LED RGB, o LED de conectividade e as cinco telas do LCD 16×2 | `RF038`, `RF039`, `RF041` |
+| `ModeButton` (`.h`/`.cpp`) | Tratar o botão do `GPIO 32` (toque curto/longo, interrupção em IRAM e *spinlock*) | `RF039`, `RF042` |
+| `SdLogger` (`.h`/`.cpp`) | Gravar uma linha por ciclo em `/dados_sensores.csv`, preservando o arquivo entre reinícios | `RF040` |
+| `WifiMonitor` (`.h`/`.cpp`) | Conectar e reconectar ao Wi-Fi, classificar o RSSI e sincronizar o relógio NTP | `RF002`, `RF004`, `RF041` |
+| `NetworkCredentials` (`.h`/`.cpp`) | Carregar e validar as credenciais de Wi-Fi e MQTT a partir de `secrets.h` | `RNF12`, `RN19` |
+| `MqttLink` (`.h`/`.cpp`) | Manter a sessão MQTT/TLS em tarefa do núcleo 0, publicar leituras, *Last Will* e drenar a fila | `RF005`, `RF006`, `RF024` |
+| `OfflineTelemetryQueue.h` | Fila circular estática em RAM para reter e reenviar leituras feitas sem rede | `RF024`, `RNF05` |
+| `CommandParser.h` | Validar e interpretar os comandos remotos em JSON plano (cabeçalho puro, testado no PC) | `RF030`, `RF031`, `RNF23` |
+| `Classifications.h`, `config.h` e `types.h` | Regras de classificação/qualidade, constantes de calibração e tipos compartilhados | `RF003`, `RNF13` |
+| `SystemHealth` (`.h`/`.cpp`) | Gerenciar o *watchdog* de tarefas (30 s), monitorar memória livre e relatar status no Serial | `RNF04`, `RNF06` |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026).</sup>
+</div>
+
+&ensp;**Backend em rotas por recurso.** O `router.js` tinha cerca de 1.400 linhas em uma única sequência de condições. Ele passou a ter cerca de 200 linhas e uma tabela de rotas, e cada recurso ganhou um arquivo próprio em `src/backend/src/http/routes/`: autenticação, propriedades, dispositivos, alertas, tempo real e sistema. A mesma entrega criou a tabela `propriedade_perfis`, que guarda no SQLite o perfil do prédio (andares, ambientes e sensores), lido e alterado por `GET` e `PUT /api/properties/{id}/profile` (`RF010`, `RF011`). O frontend lê e altera o perfil por essas rotas.
+
+&ensp;**Segurança da API.** Três mudanças protegem o acesso ao backend:
+
+- **HTTPS (parcial na POC):** o *backend* já suporta TLS nativo opcional (`HTTPS_CERT_PATH` e `HTTPS_KEY_PATH`, validado no `CT109`). Na bancada, o *frontend* ainda opera em HTTP; na implantação, um *proxy* reverso recebe as conexões HTTPS e as repassa ao *backend* (`RNF15`, Quadros 65 e 68).
+- **CORS restrito:** a API aceita requisições de navegador apenas da origem do frontend, informada no `.env`, no lugar do padrão anterior, que aceitava qualquer origem.
+- **Sem senha no código:** a senha inicial dos usuários vem obrigatoriamente do `.env`, e o backend não inicia sem ela. O valor padrão que estava escrito no código foi removido (`RNF12`, `RNF16`).
+
+&ensp;**Contingência com Mosquitto local.** Se a rede bloquear a porta 8883, a primeira opção é usar outra rede, como o hotspot do celular, e manter o EMQX com TLS. Um Mosquitto local na porta 1883 serve só para ensaio de bancada. **Essa contingência sem TLS não atende à `RNF15`**, porque as mensagens e as credenciais trafegam em texto puro. Ela não pode ser usada na implantação nem como evidência de segurança. Um Mosquitto próprio só atenderia ao requisito com TLS configurado na porta 8883.
+
+&ensp;**Uma única interface web.** O painel de bancada em `src/dashboard` se conectava direto ao broker, sem login nem perfil de acesso. A revisão o removeu (#229) e deixou o frontend em React como única interface. Com isso, toda leitura e todo comando passam pelo backend, que confere o perfil do usuário e registra a ação (`RF013`, `RN18`).
+
+&ensp;**Fila offline em RAM.** Na Sprint 4, o nó só contava as leituras que deixava de publicar. A versão revisada guarda cada ciclo de publicação em uma fila circular na memória e reenvia tudo quando a conexão volta, com o horário original e `"reenviada": true` (`RF024`, `RN17`). A versão entregue guarda 60 leituras (6 ciclos, cerca de 30 s). O dimensionamento previsto para a implantação é:
+
+- **Capacidade:** 360 ciclos, ou 30 min no intervalo de 5 s, como pede a `RNF05`. Com cerca de 58 bytes por ciclo (horário e 10 grandezas com qualidade, incluindo `umidade` como `null` no BMP280), a fila ocupa cerca de 21 KB.
+- **Fila cheia:** a leitura mais antiga é descartada, e a lacuna é registrada.
+- **Ritmo do reenvio:** até 2 ciclos por segundo. O backend aceita no máximo 30 mensagens por segundo de cada nó, e o reenvio divide esse limite com as leituras novas. A fila cheia é esvaziada em cerca de 3 min.
+- **Limite da solução:** a RAM se perde quando falta energia. Nesse caso, o histórico fica só no CSV do cartão SD, que por isso deixa de ser apagado a cada inicialização. O texto do `RF024` prevê o reenvio a partir do cartão; com a fila em RAM, ele deve ser ajustado.
+
+&ensp;**Protoboard na prova de conceito, placa e caixa na implantação.** A protoboard foi mantida por decisão técnica, e não por falta de alternativa: o circuito mudou de uma sprint para outra, e ela permite trocar sensores sem solda. Ela não serve para um prédio, porque os contatos se soltam com vibração e o circuito fica exposto. O Quadro 67 compara as duas montagens.
+
+<div align="center">
+<sup>Quadro 67 - Montagem do nó na prova de conceito e na implantação</sup>
+</div>
+
+| Critério | Prova de conceito | Implantação |
+| :--- | :--- | :--- |
+| Montagem | Protoboard de 830 pontos e jumpers | Placa de circuito impresso (PCB), com os componentes soldados e o ESP32 em soquete |
+| Proteção | Circuito aberto, em bancada | Caixa fechada com grau IP54 (proteção contra poeira e respingos) e prensa-cabos |
+| Ligação dos sensores | Jumpers e plugue P2 | Bornes com parafuso |
+| Vantagem principal | Alterar o circuito com rapidez | Resistir à vibração, à poeira e à umidade de casas de máquinas |
+| Risco principal | Mau contato | Alterações exigem refazer a placa |
+| Instalação | Pelo grupo, em bancada | Por eletricista, conforme a NBR 5410<sup>[50](#ref50)</sup> |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026).</sup>
+</div>
+
+&ensp;O custo da montagem em placa e caixa está estimado no Quadro 5, com uma placa ilhada e a caixa Patola PB-115. O grau IP54 do conjunto precisa ser confirmado com o fabricante antes da compra. Se a caixa não atender, ela deve ser trocada e o Quadro 5, atualizado.
+
+#### Situação de cada item da arquitetura
+
+&ensp;O Quadro 68 separa o que existe do que é plano. A referência é o código da *branch* `develop` em 17/12/2026, e cada item tem uma única marcação:
+
+- **Implementado:** o item funciona por completo no código.
+- **Parcial:** uma parte funciona, e a última coluna diz o que falta.
+- **Planejado:** a decisão foi tomada, mas o item ainda não está na `develop`.
+
+<div align="center">
+<sup>Quadro 68 - Situação dos itens da arquitetura refinada em 17/12/2026</sup>
+</div>
+
+| Item | Implementado | Parcial | Planejado | Como está ou o que falta |
+| :--- | :---: | :---: | :---: | :--- |
+| Leitura, qualidade e publicação por MQTT sobre TLS | ✔ | | | 10 grandezas a cada 5 s, com a umidade `indisponivel` |
+| Validação, gravação e alertas no backend | ✔ | | | Em operação desde a Sprint 4 |
+| Login, perfis e escopo de acesso | ✔ | | | Aplicados pelo backend em cada rota |
+| Atualização do painel por SSE | ✔ | | | Em operação desde a Sprint 4 |
+| Backend com rotas por recurso | ✔ | | | Entregue na *issue* #227 |
+| Watchdog e Last Will | | ✔ | | Funcionam no intervalo padrão; com 8 s ou mais, o alerta pode não abrir |
+| Perfil do prédio salvo no banco | ✔ | | | O frontend lê e altera a planta do prédio pela API |
+| Intervalos configuráveis (`RF030`) | | ✔ | | Publicação ajustável de 1 a 60 s; o ciclo de leitura é fixo, de cerca de 1 s |
+| Configuração sem recompilar (`RNF12`) | | ✔ | | Backend usa `.env`; no ESP32, trocar rede ou broker exige recompilar |
+| CORS restrito | ✔ | | | Por padrão, só a origem do frontend (`CT109`) |
+| Senha inicial fora do código | ✔ | | | Obrigatória no `.env`; sem ela, o banco não é criado |
+| Registro local no cartão SD | ✔ | | | O código preserva o CSV entre reinícios; no ensaio físico de 17/12/2026, o módulo ou cartão reportou `AUSENTE` (`CT107`) |
+| Temperatura e umidade | | ✔ | | Bancada consolidada com BMP280 (só temperatura); umidade publicada como `null`/`indisponivel` (`RN12`) e BME280 fica como próximo passo (`#199`) |
+| Sustentabilidade e comparação entre prédios | | ✔ | | Dados reais no Prédio Paulista; os outros dois são demonstrativos, sem nó físico |
+| Firmware em `.h` e `.cpp` | ✔ | | | Uma classe por responsabilidade, com testes no computador (`CT114`) |
+| Fila offline em RAM com reenvio | | ✔ | | Guarda 60 leituras, cerca de 30 s; a `RNF05` pede 30 min. O reenvio foi comprovado no EMQX Cloud TLS em 17/12/2026 (`CT107`), mas quedas longas descartam as mais antigas |
+| HTTPS entre frontend e backend | | ✔ | | O backend aceita certificado (`CT109`); o frontend depende de proxy reverso |
+| Remoção do `src/dashboard` | ✔ | | | Pasta removida em 17/12/2026 (#229) |
+| Inicialização sem botão e watchdog no ESP32 | ✔ | | | O nó inicia sozinho, com watchdog de 30 s (`CT106`) |
+| Placa e caixa IP54 | | | ✔ | Decisão para a implantação; a prova de conceito usa protoboard |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026).</sup>
+</div>
+
+#### Como a arquitetura revisada suporta os requisitos
+
+&ensp;Os Quadros 69 e 70 atualizam os Quadros 24 e 25. Cada requisito aparece uma única vez, na coluna da sua situação. Para os requisitos funcionais, a situação é a das Seções 3.3.1 e 3.3.4: 24 implementados, 14 parciais e 5 planejados.
+
+<div align="center">
+<sup>Quadro 69 - Suporte da arquitetura revisada aos 43 requisitos funcionais</sup>
+</div>
+
+| Grupo | Implementado | Parcial | Planejado | Como a arquitetura suporta |
+| :--- | :--- | :--- | :--- | :--- |
+| Medição no nó | `RF002`, `RF003`, `RF036` | `RF001` | | Cada sensor tem uma entrada própria (pulso, ADC ou I²C), e o ESP32 calcula, data e classifica a qualidade antes do envio |
+| Sinalização e registro local | `RF039`, `RF040`, `RF041`, `RF042` | `RF037`, `RF038` | | LCD, LEDs e cartão SD ficam no próprio nó e funcionam sem rede |
+| Conexão e publicação | `RF004`, `RF005`, `RF006` | `RF024`, `RF030` | | O nó se reconecta sozinho, usa um tópico por grandeza e recebe o novo intervalo por comando; a fila em RAM faz o reenvio |
+| Recepção e armazenamento | `RF007`, `RF008`, `RF009` | `RF023` | `RF032`, `RF033` | O backend valida cada mensagem antes de gravar e registra as recusadas com o motivo |
+| Cadastro e acesso | `RF012`, `RF013` | `RF010`, `RF011`, `RF029` | | Toda rota passa pela mesma verificação de sessão, perfil e escopo |
+| Alertas | `RF020`, `RF021`, `RF031`, `RF043` | `RF019`, `RF022` | `RF034` | O motor de regras avalia as leituras válidas, o watchdog vigia o silêncio do nó, e o SSE leva o alerta ao painel |
+| Visualização e consumo | `RF014`, `RF016`, `RF027`, `RF028`, `RF035` | `RF015`, `RF017`, `RF018` | `RF025`, `RF026` | Os dados ficam em um só banco, ligados ao prédio e ao horário, o que permite consolidar, comparar e exportar |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026).</sup>
+</div>
+
+&ensp;Três requisitos da coluna *Implementado* têm ressalvas:
+
+- **`RF003`:** sem rede elétrica, a tensão e a potência saem como `indisponivel`. Com o módulo de tensão desconectado, porém, a entrada solta gerou leituras falsas de 82,9 a 150,5 V marcadas como válidas (`CT108`).
+- **`RF040`:** o arquivo deixou de ser apagado a cada inicialização, mas falta repetir o ensaio com o cartão reconhecido pelo nó (`CT107`).
+- **`RF043`:** o alerta funciona no intervalo padrão de 5 s. Com intervalos de 8 s ou mais, vale o limite descrito após o Quadro 61.
+
+&ensp;No Quadro 70, *Implementado* indica que o mecanismo existe no protótipo, e não que a meta numérica foi medida. As medições são feitas pelos casos de teste não funcionais da Seção 3.4.2.
+
+<div align="center">
+<sup>Quadro 70 - Suporte da arquitetura revisada aos 27 requisitos não funcionais</sup>
+</div>
+
+| Eixo | Implementado | Parcial | Planejado | Como a arquitetura suporta e o que falta |
+| :--- | :--- | :--- | :--- | :--- |
+| Usabilidade | `RNF01`, `RNF02`, `RNF03` | | | Painel responsivo, alertas com cor e texto, LCD e LED no nó |
+| Confiabilidade | `RNF04` | `RNF05`, `RNF06`, `RNF07` | | Reconexão automática, sensores independentes, watchdog no ESP32 e cobertura real no painel. Faltam a fila para 30 min sem rede, o ensaio de 48 h e a cobertura de 95 % em 24 h |
+| Desempenho | `RNF08`, `RNF10`, `RNF11` | `RNF09` | | Alerta calculado no nó e envio por SSE. O ciclo de leitura é de cerca de 1 s, e a meta é 350 ms |
+| Suportabilidade | `RNF13` | `RNF12`, `RNF14` | | Firmware e backend em módulos, com testes automatizados, e backend configurado por `.env`. Faltam a configuração do ESP32 sem recompilar e a tela de cadastro de nós |
+| Segurança | `RNF16`, `RNF17` | `RNF15` | | Senhas com *hash*, sessão de 30 min e acesso por perfil. O MQTT usa TLS, e a API aceita HTTPS; falta o HTTPS no frontend |
+| Capacidade | `RNF20` | `RNF18`, `RNF19` | | O modelo de publicação e assinatura aceita novos nós. Para 20 nós por 6 meses, o SQLite deve dar lugar ao PostgreSQL com TimescaleDB |
+| Restrições de design | `RNF23`, `RNF24` | `RNF21` | `RNF22` | Wi-Fi, MQTT e JSON, com fonte de 5 V. A bancada final consolida o BMP280 (BME280 como próximo passo, `#199`), e o sinal será medido no local antes da instalação |
+| Organizacionais | `RNF25`, `RNF26`, `RNF27` | | | *Branches* com revisão, documentação por sprint e origem marcada em cada leitura |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026).</sup>
+</div>
+
+#### Correção das associações de requisitos
+
+&ensp;O Quadro 71 fixa o significado dos requisitos que foram confundidos e mostra o que mudou no documento.
+
+<div align="center">
+<sup>Quadro 71 - Associações de requisitos corrigidas</sup>
+</div>
+
+| Assunto | Associação correta | Não confundir com | Correção no documento |
+| :--- | :--- | :--- | :--- |
+| Qualidade da leitura (`valida`, `invalida`, `indisponivel`) | `RF003` | `RN22`, que trata da origem dos dados | Usos conferidos em todo o documento; nenhuma troca encontrada |
+| Dados simulados ou de bancada | `RN22`, pelo campo `origem` | `RF003`: uma leitura de bancada pode ser válida | Usos conferidos em todo o documento; nenhuma troca encontrada |
+| Conexão ao broker e tópicos | `RF006` | `RN19`, que trata só das credenciais | Separados no Quadro 62 |
+| Credencial própria de cada cliente | `RN19` | `RNF12`, que pede credenciais fora do código | Separados no Quadro 62 e nesta seção |
+| Configuração sem recompilar | `RNF12`, **parcial no ESP32** | `RF030`, que trata só dos intervalos | Seção 3.3.5 e Quadro 25 |
+| Intervalos de leitura e publicação | `RF030`, **parcial**: só a publicação é ajustável | `RNF09`, que define os valores dos intervalos | Situação na Seção 3.3.1 |
+| Alerta de falta de comunicação | `RF043` e `RN11`, pelo **watchdog ativo** (mais de 15 s no intervalo padrão) | Last Will, que só informa a situação `offline` (`RF014`) | Seções 3.3.1 e 3.3.5, Quadro 24 e Figuras 9 e 10 |
+| Comunicação criptografada | `RNF15`, **parcial**: MQTT com TLS e API com HTTPS opcional (*frontend* em HTTP na bancada) | Mosquitto local sem TLS, que não atende ao requisito | Quadros 25 e 27 |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026).</sup>
+</div>
+
+#### Respostas aos pontos levantados nas avaliações
+
+&ensp;O Quadro 72 reúne os 30 pontos levantados. Os pontos 1 a 9 são sobre a arquitetura da Sprint 4, os pontos 10 a 28 são os 19 apontamentos sobre o protótipo e o código da Sprint 4 (na mesma ordem do Quadro 59, Seção 3.4.5), e os pontos 29 e 30 são os apontamentos pendentes da arquitetura da Sprint 3 (Art. 10). *Ajustado* significa que a correção está concluída. *Decidido* significa que a arquitetura já define a correção ou o encaminhamento, mas o código, a montagem ou a mídia não foi alterado na POC.
+
+<div align="center">
+<sup>Quadro 72 - Pontos levantados nas avaliações e como cada um foi ajustado</sup>
+</div>
+
+| # | Ponto levantado | Como foi ajustado | Situação |
+| :---: | :--- | :--- | :---: |
+| 1 | Diagramas densos, com JSON, pinos e requisitos | Figuras 9 e 10 só com blocos, funções e protocolos; detalhes nos Quadros 61 a 64 | Ajustado |
+| 2 | Watchdog ausente do diagrama de fluxos | Figura 10 e Quadro 61, com watchdog e Last Will na mesma linha do tempo | Ajustado |
+| 3 | `RF003` confundido com `RN22` | Significados separados no Quadro 71 | Ajustado |
+| 4 | Broker e credenciais sem a associação correta | `RF006` para a conexão e `RN19` para as credenciais (Quadro 71) | Ajustado |
+| 5 | `RNF12` tratado como atendido no ESP32 | Marcado como parcial, com a razão | Ajustado |
+| 6 | `RF030` tratado como implementado | Marcado como parcial, porque o ciclo de leitura é fixo | Ajustado |
+| 7 | `RF043` e `RN11` atribuídos ao Last Will | Alerta atribuído ao watchdog; Last Will restrito à situação `offline` | Ajustado |
+| 8 | Contingência com Mosquitto sem a ressalva de segurança | Ressalva explícita de que, sem TLS, ela não atende à `RNF15` | Ajustado |
+| 9 | Falta de separação entre o que existe e o que é plano | Quadros 68, 69 e 70, com uma única marcação por item | Ajustado |
+| 10 | Estado `offline` do `CT92` sem imagem | Console do EMQX Cloud e painel com o nó `Offline` registrados na queda do *hotspot* (`CT105` aprovado, Imagem 59) | Ajustado |
+| 11 | Sustentabilidade e mapa do prédio com dados simulados | Telas ligadas à API no Prédio Paulista (#209, `CT112`) | Ajustado |
+| 12 | BMP280 sem umidade | BMP280 (Chip ID `0x58`) consolidado na POC (`#199`); *firmware* publica umidade como `null`/`indisponivel` (`RN12`) e BME280 fica como próximo passo | Decidido (fora de escopo da POC) |
+| 13 | Frontend e backend sem HTTPS | Backend aceita certificado (`CT109`); proxy reverso com HTTPS na implantação | Decidido |
+| 14 | Seção 4 sem conclusões finais | Seção 4 redigida com os resultados das Seções 3.4.4 e 3.4.5 | Ajustado |
+| 15 | Firmware em um único arquivo | Divisão em módulos `.h` e `.cpp` (#224) | Ajustado |
+| 16 | Inicialização parada à espera do botão | Etapas com tempo limite de 2 s (#222, `CT106`) | Ajustado |
+| 17 | Firmware sem watchdog | Watchdog de tarefas do ESP32, de 30 s (#222, `CT106`) | Ajustado |
+| 18 | `loop()` parado durante a amostragem e a conexão | Conexão MQTT já em tarefa própria do FreeRTOS (#222); falta tirar do `loop()` a amostragem de energia | Decidido |
+| 19 | Interrupção do botão com função fora da IRAM | Leitura do pino por função em IRAM e variável protegida por *spinlock* (#222) | Ajustado |
+| 20 | Leituras perdidas sem conexão | Fila offline em RAM com reenvio (#223); reenvio comprovado no EMQX Cloud TLS em 17/12/2026 (`CT107`), com perda das leituras mais antigas em quedas longas | Ajustado |
+| 21 | CSV apagado a cada reinício | Arquivo mantido entre inicializações (#223) | Ajustado |
+| 22 | Potência calculada com tensão assumida | Potência `null` e `indisponivel` sem tensão medida, sem somar consumo (#223, `RN12`) | Ajustado |
+| 23 | Sem testes unitários nem *sketches* por componente | Testes unitários no computador (#226) e um *sketch* de bancada por componente (#225) | Ajustado |
+| 24 | `router.js` com cerca de 1.400 linhas | Rotas divididas por recurso (#227) | Ajustado |
+| 25 | Senha padrão no código | Senha obrigatória no `.env` (#228) | Ajustado |
+| 26 | CORS aberto a qualquer origem | Apenas a origem do frontend (#228) | Ajustado |
+| 27 | Logins simulados no *build* de produção | Login de demonstração só no `npm run dev` (#229) | Ajustado |
+| 28 | Segundo painel fora do React | Remoção do `src/dashboard` (#229) | Ajustado |
+| 29 | Art. 10 (Sprint 3): separar visões computacional e de engenharia do RM-ODP | Dois parágrafos adicionados em *Detalhes de apoio aos diagramas* (Seção 3.3.7), referenciando a Figura 9 e os Quadros 62 a 64 | Ajustado |
+| 30 | Art. 10 (Sprint 3): vídeo da Seção 3.3.5 com o diagrama denso anterior | As Figuras 9 e 10 substituem o diagrama no documento; o vídeo da Seção 3.3.5 foi mantido como registro histórico da Sprint 3, sem regravação na POC | Decidido (mantido como histórico) |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026), a partir das avaliações das Sprints 3 e 4.</sup>
+</div>
+
+&ensp;Em 17/12/2026, 26 dos 30 pontos estavam ajustados (incluindo o ponto 10, fechado com o `CT105` e a Imagem 59). Os outros 4 têm decisão registrada: os pontos 12, 13 e 18 entram no roteiro da Seção 4.3, e o ponto 30 mantém o vídeo da Seção 3.3.5 como registro histórico da Sprint 3, sem regravação na POC.
 
 ## 3.4. Resultados	
 
@@ -2027,7 +2268,7 @@ O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pront
 
 &ensp;&ensp;&ensp; O protótipo inicial foi montado no simulador Wokwi para validar, antes de qualquer compra ou solda, se o ESP32 consegue ler os medidores de água e energia, mostrar o estado no display, sinalizar com LED e guardar os dados em cartão SD. Pense nele como um "ensaio geral": cada sensor real foi trocado por uma peça do simulador que se comporta de forma parecida, permitindo testar o circuito e o firmware sem risco de queimar componentes.
 
-&ensp;&ensp;&ensp; Os arquivos ficam em [`src/firmware/`](../src/firmware/): o circuito em [`diagram.json`](../src/firmware/diagram.json), o firmware em [`sketch.ino`](../src/firmware/sketch.ino) e as bibliotecas em [`libraries.txt`](../src/firmware/libraries.txt). Para rodar, basta criar um projeto ESP32 no Wokwi e colar o conteúdo dos três arquivos nas abas de mesmo nome.
+&ensp;&ensp;&ensp; Os arquivos ficam em [`src/firmware/simulacao_wokwi/`](../src/firmware/simulacao_wokwi/): o circuito em [`diagram.json`](../src/firmware/simulacao_wokwi/diagram.json), o firmware em [`simulacao_wokwi.ino`](../src/firmware/simulacao_wokwi/simulacao_wokwi.ino) e as bibliotecas em [`libraries.txt`](../src/firmware/simulacao_wokwi/libraries.txt). Para rodar, basta criar um projeto ESP32 no Wokwi e colar o conteúdo dos três arquivos nas abas `diagram.json`, `sketch.ino` e `libraries.txt`.
 
 #### Como cada parte real foi representada no simulador
 
@@ -2080,7 +2321,7 @@ O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pront
 
 #### Como o firmware foi organizado (POO)
 
-&ensp;&ensp;&ensp; O firmware ([`sketch.ino`](../src/firmware/sketch.ino)) foi escrito em C++ com Programação Orientada a Objetos (POO). A ideia é a mesma de uma equipe de manutenção: cada pessoa cuida de uma coisa, e um supervisor junta as informações para decidir o que fazer. No código, cada **classe** é um desses "funcionários" e guarda os próprios dados (encapsulamento). Assim, quem usa a classe só chama os métodos públicos e não precisa saber como ela funciona por dentro.
+&ensp;&ensp;&ensp; O firmware ([`simulacao_wokwi.ino`](../src/firmware/simulacao_wokwi/simulacao_wokwi.ino)) foi escrito em C++ com Programação Orientada a Objetos (POO). A ideia é a mesma de uma equipe de manutenção: cada pessoa cuida de uma coisa, e um supervisor junta as informações para decidir o que fazer. No código, cada **classe** é um desses "funcionários" e guarda os próprios dados (encapsulamento). Assim, quem usa a classe só chama os métodos públicos e não precisa saber como ela funciona por dentro.
 
 <div align="center">
 <sup>Quadro 30 - Classes do firmware e suas responsabilidades</sup>
@@ -2213,7 +2454,7 @@ O `Vue 3` seria equivalente, mas não justificava refazer o que já estava pront
 
 &ensp;&ensp;&ensp; "(parcial)" indica cobertura parcial: o caso cobre só o comportamento do dispositivo (LED, LCD, Serial e cartão SD), sem a parte da plataforma, que será testada nas próximas sprints. Na RF002, o firmware registra o tempo desde o boot, e não a data e hora; na RF024, só o armazenamento local é coberto, sem o reenvio.
 
-&ensp;&ensp;&ensp; Os casos de teste foram escritos e conferidos contra o firmware do commit `ac0a854` (`src/firmware/sketch.ino`).
+&ensp;&ensp;&ensp; Os casos de teste foram escritos e conferidos contra o firmware do commit `ac0a854` (`src/firmware/sketch.ino`, hoje em `src/firmware/simulacao_wokwi/simulacao_wokwi.ino`).
 
 &ensp;&ensp;&ensp; Os sensores de temperatura e umidade (BME280) e de vibração (GY-521) não estão neste protótipo do Wokwi nem no protótipo físico da Sprint 2 (Seção 3.4.2); a integração e o teste desses sensores são previstos para as próximas sprints.
 
@@ -2833,7 +3074,7 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 ### 3.4.3. Protótipo do Projeto com MQTT e I2C (sprint 3)	
 
-&ensp;&ensp;&ensp; Nesta sprint, o protótipo físico da Seção 3.4.2 passou a se comunicar com a nuvem. O nó `ESP32-T26-G05` mantém o LCD 16x2 por I²C (endereço `0x27`) e o LED RGB e passa a **publicar** as leituras e a **assinar** um tópico de comandos no broker MQTT EMQX Cloud, sempre sobre TLS. Para acompanhar o nó a distância foi criado um painel web ([`src/dashboard/index.html`](../src/dashboard/index.html)), que se conecta ao mesmo broker por WebSocket seguro, mostra as leituras e o estado do nó e envia comandos.
+&ensp;&ensp;&ensp; Nesta sprint, o protótipo físico da Seção 3.4.2 passou a se comunicar com a nuvem. O nó `ESP32-T26-G05` mantém o LCD 16x2 por I²C (endereço `0x27`) e o LED RGB e passa a **publicar** as leituras e a **assinar** um tópico de comandos no broker MQTT EMQX Cloud, sempre sobre TLS. Para acompanhar o nó a distância foi criado um painel web (`src/dashboard/index.html`, removido na Sprint 5), que se conecta ao mesmo broker por WebSocket seguro, mostra as leituras e o estado do nó e envia comandos.
 
 &ensp;&ensp;&ensp; Em relação à montagem e ao firmware da Seção 3.4.2, a Sprint 3 trouxe três mudanças na interface local. A primeira é um **segundo LED**, vermelho, no `GPIO 26` (com resistor de 220 Ω), dedicado à conectividade: apagado sem Wi-Fi, piscando a 2 Hz com Wi-Fi e sem broker e aceso com a sessão MQTT aberta, enquanto o LED RGB continua mostrando só a severidade das medições. O pisca é gerado por um temporizador de hardware (`Ticker`), e não por `delay()`, porque o `loop()` passa cerca de 1 s na janela de amostragem de energia e um pisca controlado por ele ficaria irregular. A segunda é o ***debounce* por hardware** do botão do `GPIO 32`: um resistor de *pull-up* de 10 kΩ ligado ao 3,3 V e um capacitor de 2,2 µF ligado ao GND formam um filtro RC passa-baixas com constante de tempo τ = R · C = 10 kΩ × 2,2 µF = 22 ms<sup>[59](#ref59)</sup>. Ao soltar o botão, o capacitor se carrega por V(t) = 3,3 (1 - e<sup>-t/τ</sup>), e o pino só é lido como nível alto quando passa de 75 % de 3,3 V<sup>[45](#ref45)</sup>, isto é, após t = τ ln 4 ≈ 30 ms, tempo maior que o repique típico de um contato mecânico (de 5 a 10 ms) e menor que o atraso perceptível pelo usuário. Por isso o *pull-up* interno do ESP32 foi desligado (em paralelo com os 10 kΩ, ele reduziria τ para cerca de 18 ms) e o filtro por software na interrupção caiu de 260 ms para 50 ms, só como proteção contra bordas espúrias na subida lenta do RC. A terceira é o **retorno local dos comandos MQTT**: quando uma ciência de alerta é aceita, o LCD mostra `CIENCIA ALERTA` com o `user_id` por 3 s e o LED RGB fica branco por um ciclo, sem apagar o alerta.
 
@@ -2858,7 +3099,7 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 | Tópicos | Publicação: `jll/prop-01/ESP32-T26-G05/<grandeza>` (7 grandezas, QoS 0, a cada 5 s por padrão) e `.../status` (`online` retido ao conectar; `offline` como *Last Will*, QoS 1 com *retain*). Assinatura: `.../cmd` (QoS 1), com os comandos `intervalo_publicacao` e `ciencia_alerta` |
 | Credenciais | Usuário próprio do nó (`esp32-g5`) e usuário próprio do painel (`painel-g5`), cadastrados no EMQX (`RN19`); as credenciais do nó ficam em `secrets.h`, fora do repositório (`RNF12`) |
 | Rede | Wi-Fi 2,4 GHz; nos testes de falha, hotspot de celular, para desligar a internet ou o Wi-Fi sem mexer no nó |
-| Painel | [`src/dashboard/index.html`](../src/dashboard/index.html) aberto no navegador, assinando `jll/prop-01/ESP32-T26-G05/#` |
+| Painel | `src/dashboard/index.html` (removido na Sprint 5) aberto no navegador, assinando `jll/prop-01/ESP32-T26-G05/#` |
 | Ferramentas | Monitor Serial do Arduino IDE (115200 baud), console do EMQX (lista de clientes) e MQTT Explorer (envio de comandos inválidos) |
 | Pré-condição comum | Firmware gravado, as 5 telas de inicialização confirmadas pelo botão no `GPIO 32` e o LCD na tela indicada em cada caso |
 
@@ -3074,7 +3315,7 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 #### Diagramas de sequência UML dos fluxos do protótipo online
 
-&ensp;&ensp;&ensp; Os fluxos de teste do protótipo online são descritos por diagramas de sequência da UML 2.5.1<sup>[61](#ref61)</sup>, que mostram, na ordem em que acontecem, as mensagens trocadas entre o usuário, o nó `ESP32-T26-G05`, o broker EMQX Cloud, o backend com o banco de dados e as interfaces web. As Figuras 5 a 8 cobrem os quatro fluxos principais: a telemetria periódica, a conexão com queda e reconexão, os comandos remotos válidos e a rejeição de comandos inválidos. Os diagramas seguem o comportamento do firmware [`teste_agua_lcd_rgb.ino`](../src/firmware/teste_agua_lcd_rgb/teste_agua_lcd_rgb.ino), do painel de bancada [`src/dashboard/index.html`](../src/dashboard/index.html), do backend [`src/backend`](../src/backend) e do frontend [`src/frontend`](../src/frontend), usam os mesmos nomes de blocos das Figuras 2 e 3 (Seção 3.3.6) e têm os trechos do nó e do painel verificados em bancada nos casos de teste da Seção 3.4.3.
+&ensp;&ensp;&ensp; Os fluxos de teste do protótipo online são descritos por diagramas de sequência da UML 2.5.1<sup>[61](#ref61)</sup>, que mostram, na ordem em que acontecem, as mensagens trocadas entre o usuário, o nó `ESP32-T26-G05`, o broker EMQX Cloud, o backend com o banco de dados e as interfaces web. As Figuras 5 a 8 cobrem os quatro fluxos principais: a telemetria periódica, a conexão com queda e reconexão, os comandos remotos válidos e a rejeição de comandos inválidos. Os diagramas seguem o comportamento do firmware [`teste_agua_lcd_rgb.ino`](../src/firmware/teste_agua_lcd_rgb/teste_agua_lcd_rgb.ino), do painel de bancada `src/dashboard/index.html` (removido na Sprint 5), do backend [`src/backend`](../src/backend) e do frontend [`src/frontend`](../src/frontend), usam os mesmos nomes de blocos das Figuras 2 e 3 (Seção 3.3.6) e têm os trechos do nó e do painel verificados em bancada nos casos de teste da Seção 3.4.3.
 
 &ensp;&ensp;&ensp; Convenções usadas: o boneco representa um ator humano e cada caixa é uma linha de vida (*lifeline*); a seta cheia (`->>`) é uma mensagem síncrona; a seta aberta (`-)`) é uma mensagem assíncrona, típica do MQTT, em que quem publica não espera o assinante; a seta tracejada (`-->>`) é o retorno ou a confirmação (`CONNACK`, `SUBACK`, `PUBACK`); e a seta com `x` indica uma tentativa que falhou. Os fragmentos combinados `loop` (repetição), `alt`/`else` (alternativas mutuamente exclusivas), `opt` (trecho que só ocorre se a condição for verdadeira) e `par`/`and` (trechos que ocorrem em paralelo) delimitam as condições de cada trecho, e os números indicam a ordem das mensagens.
 
@@ -3451,25 +3692,25 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 | # | Parte | Apontamento | Correção prevista | Situação | Verificação |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | Protótipo físico | O estado `offline` intermediário do `CT92` foi observado, mas não foi registrado em imagem. | Repetir a queda de rede e registrar o estado `offline` no console do EMQX Cloud e no *frontend*. | ⏳ Pendente: evidência a registrar. | `CT105`; Imagem 59 |
-| 2 | Protótipo físico | A tela Sustentabilidade (EUI e WUI) e o mapa de andares da tela Início usam dados simulados. | Ligar as duas telas aos dados gravados no SQLite pelo nó físico. | ⏳ Pendente: a tela ainda lê [`mockSustentabilidade.js`](../src/frontend/src/services/mockSustentabilidade.js). | `CT112`; Imagem 57 |
-| 3 | Protótipo físico | O BMP280 da bancada não mede umidade. | Trocar o módulo pelo BME280 previsto na lista de materiais (Seção 3.1.7) e incluir a umidade nas grandezas publicadas. O *firmware* já identifica o BME280 pelo Chip ID e mostra a umidade no LCD e no CSV. | Fora de escopo: por decisão do grupo, a bancada final fica com o BMP280, e o BME280 passa a ser o próximo passo. A umidade sai como `null`, com qualidade `indisponivel` (`RN12`). | `CT104` |
-| 4 | Protótipo físico | A comunicação entre o *frontend* e o *backend* não usa HTTPS. | Servir a API e o *frontend* por HTTPS (TLS), como já ocorre entre o nó, o broker e o *backend* (`RNF15`). | ⏳ Pendente | `CT109` |
-| 5 | Protótipo físico | A Seção 4 não tem as conclusões finais do projeto. | Redigir a Seção 4 com os resultados desta seção. | ⏳ Pendente | Seção 4 |
-| 6 | *Firmware* | O *firmware* tem cerca de 2.600 linhas e 80 variáveis globais em um único arquivo, sem classes. | Separar o código em arquivos `.h` e `.cpp`, com as classes do diagrama de classes e do Wokwi (`WaterFlowSensor`, `EnergySensor`, `WifiMonitor`, `SdLogger` e `StatusLed`). | ⏳ Pendente: [`teste_agua_lcd_rgb.ino`](../src/firmware/teste_agua_lcd_rgb/teste_agua_lcd_rgb.ino) ainda tem 2.585 linhas. | Revisão do código; `CT114` |
-| 7 | *Firmware* | A inicialização espera o botão do `GPIO 32` em cinco etapas, e o nó fica parado depois de uma queda de energia. | Tornar o roteiro opcional (botão pressionado ao ligar) ou dar um tempo limite a cada etapa. | ⏳ Pendente | `CT106` |
-| 8 | *Firmware* | O *firmware* não usa *watchdog*. | Ativar o *watchdog* de tarefas do ESP32. | ⏳ Pendente | `CT106` |
-| 9 | *Firmware* | O `loop()` fica cerca de 1 s parado em `captureEnergyWindow()`, atualizando o LCD no meio da amostragem, e a conexão MQTT trava o `loop()` por alguns segundos. | Passar a amostragem de energia para uma tarefa do FreeRTOS ou para um *timer*, separada do LCD, da rede e do cartão SD. | ⏳ Pendente | Revisão do código |
-| 10 | *Firmware* | A interrupção do botão chama `digitalRead`, que não fica na IRAM, e usa `noInterrupts()`, que só bloqueia o núcleo atual. | Na interrupção, só registrar o evento; a leitura do pino passa para o `loop()`, e a variável compartilhada é protegida por *spinlock*. | ⏳ Pendente | Revisão do código |
-| 11 | *Firmware* | O "Buffer RAM" só conta as leituras perdidas, e a publicação usa QoS 0, sem fila de reenvio. | Criar uma fila real, em RAM ou no cartão SD, que reenvia as leituras depois da reconexão (`RF024`). | ⏳ Pendente | `CT107` |
-| 12 | *Firmware* | `RESET_CSV_ON_BOOT = true` apaga o histórico do cartão SD a cada reinício. | Desligar a opção e manter o CSV entre reinícios. | ⏳ Pendente: a constante continua `true`. | `CT107` |
-| 13 | *Firmware* | Sem rede AC, `evaluateMainsVoltage` devolve 220 V nominais, e a potência e o consumo saem como válidos. | Publicar a potência como `null`, com qualidade `indisponivel`, e não somar consumo quando a tensão não for medida (`RN12`). | ⏳ Pendente | `CT108` |
-| 14 | *Firmware* | Não há testes unitários das funções puras nem *sketches* de bancada para cada componente. | Criar testes unitários no computador (leitura de comandos, classificações e Welford) e um *sketch* para cada sensor e saída. | ⏳ Pendente | `CT114` |
-| 15 | *Backend* | O [`router.js`](../src/backend/src/http/router.js) tem cerca de 1.400 linhas em uma só cadeia de condicionais. | Dividir as rotas em módulos por recurso, com uma tabela de rotas. | ⏳ Pendente: o arquivo ainda tem 1.404 linhas. | `CT114` |
-| 16 | *Backend* | A senha padrão do *seed* (`InteliG05@2026`) está escrita no código. | Exigir que a senha inicial venha do `.env` e recusar a inicialização sem ela. | ✅ Corrigido no código: não há mais senha padrão, e a criação do banco falha sem a `SEED_DEFAULT_PASSWORD` no `.env`. Falta executar o `CT114`. | `CT114` |
-| 17 | *Backend* | O CORS padrão aceita qualquer origem (`*`). | Aceitar só a origem do *frontend*, definida no `.env`. | ✅ Corrigido no código: por padrão, a API aceita só `http://localhost:5173`, e outros endereços são definidos em `CORS_ORIGIN`, no `.env`. Falta executar o `CT109`. | `CT109` |
-| 18 | *Frontend* | O *build* de produção carrega logins simulados com a senha fixa `1234`. | Tirar os logins simulados do *build* de produção. | ⏳ Pendente | `CT110` |
-| 19 | *Frontend* | O painel de bancada ([`src/dashboard/index.html`](../src/dashboard/index.html)) é um segundo painel, que fala com o broker fora do *frontend* em React. | Juntar os dois painéis em uma única interface oficial em React. | ⏳ Pendente | Revisão do código |
+| 1 | Protótipo físico | O estado `offline` intermediário do `CT92` foi observado, mas não foi registrado em imagem. | Repetir a queda de rede e registrar o estado `offline` no console do EMQX Cloud e no *frontend*. | ✅ Corrigido: em 17/12/2026, na queda do *hotspot* com o nó no EMQX Cloud TLS 8883, o console mostrou o cliente como `Disconnected` e o painel React mostrou o nó como `Offline`, pelo *Last Will* (Imagem 59). | `CT105`; Imagem 59 |
+| 2 | Protótipo físico | A tela Sustentabilidade (EUI e WUI) e o mapa de andares da tela Início usam dados simulados. | Ligar as duas telas aos dados gravados no SQLite pelo nó físico. | ✅ Corrigido (`#227` / `!100` e `#209` / `!116`): a tela Sustentabilidade (incluindo exportação CSV, EUI, WUI, métricas por ocupante e CO2e) e o perfil/mapa de andares do Prédio Paulista na tela Início leem os dados reais persistidos pela API em SQLite. Os prédios `Prédio Berrini` e `Prédio Jardins` permanecem rotulados como `(demonstrativo)`. | `CT111`, `CT112`; Imagens 56 e 57 |
+| 3 | Protótipo físico | O BMP280 da bancada não mede umidade. | Trocar o módulo pelo BME280 previsto na lista de materiais (Seção 3.1.7) e incluir a umidade nas grandezas publicadas. O *firmware* já identifica o BME280 pelo Chip ID e mostra a umidade no LCD e no CSV. | Fora de escopo (`#199`): por decisão oficial do grupo, a bancada final fica com o BMP280 (Chip ID `0x58`), e o BME280 passa a ser o próximo passo. A umidade sai como `null`, com qualidade `indisponivel` (`RN12`), implementado em `#223` / `!115`. | `CT104` |
+| 4 | Protótipo físico | A comunicação entre o *frontend* e o *backend* não usa HTTPS. | Servir a API e o *frontend* por HTTPS (TLS), como já ocorre entre o nó, o broker e o *backend* (`RNF15`). | ⚠️ Parcial (`#228` / `!109`): o *backend* aceita certificado TLS via `HTTPS_KEY_PATH` e `HTTPS_CERT_PATH` (validado em `TLSv1.3` no `CT109`). Em bancada local, o *frontend* segue em HTTP; o uso de HTTPS no *frontend* depende de *proxy* reverso (Caddy/Nginx) em implantação, conforme o Manual. | `CT109` |
+| 5 | Protótipo físico | A Seção 4 não tem as conclusões finais do projeto. | Redigir a Seção 4 com os resultados desta seção. | ✅ Corrigido: a Seção 4 traz os resultados, os limites dos testes e as recomendações à JLL. | Seção 4 |
+| 6 | *Firmware* | O *firmware* tem cerca de 2.600 linhas e 80 variáveis globais em um único arquivo, sem classes. | Separar o código em arquivos `.h` e `.cpp`, com as classes do diagrama de classes e do Wokwi (`WaterFlowSensor`, `EnergySensor`, `WifiMonitor`, `SdLogger` e `StatusLed`). | ✅ Corrigido (`#224` / `!118`): o [`teste_agua_lcd_rgb.ino`](../src/firmware/teste_agua_lcd_rgb/teste_agua_lcd_rgb.ino) ficou com 161 linhas (`setup()` e `loop()`), e cada parte do nó virou uma classe com seu par `.h` e `.cpp` na mesma pasta, com os nomes do diagrama de classes e mais `AssetMonitor`, `EnvironmentVibrationSensor`, `LcdDashboard`, `ModeButton`, `MqttLink`, `NetworkCredentials`, `SystemHealth` e `BootSequence`. As regras sem dependência do Arduino ficaram em `Classifications.h`, `CommandParser.h`, `OfflineTelemetryQueue.h` e `WelfordStats.h`. Compilado sem erros no `CT114`. | Revisão do código; `CT114` |
+| 7 | *Firmware* | A inicialização espera o botão do `GPIO 32` em cinco etapas, e o nó fica parado depois de uma queda de energia. | Tornar o roteiro opcional (botão pressionado ao ligar) ou dar um tempo limite a cada etapa. | ✅ Corrigido no código (`#222` / `!108`): `BootSequence` avança automaticamente cada tela em 2 s (`BOOT_STEP_AUTO_ADVANCE_MS`, com o clique adiantando) e entra em modo diagnóstico só quando solicitado ao ligar, com limite de 60 s por etapa (`BOOT_STEP_DIAGNOSTIC_MAX_MS`) alimentando o *watchdog*. Validado na placa física em 17/12/2026: as 5 etapas avançaram sozinhas até `[SISTEMA PRONTO]` sem tocar no botão, mantendo 188 s contínuos sem reinício (`CT106`). Há *brownout* ao ligar o Wi-Fi após corte de alimentação, ainda a resolver. Na rodada no EMQX Cloud TLS, com o nó já ligado, não houve *brownout* nem *reset*. | `CT106` |
+| 8 | *Firmware* | O *firmware* não usa *watchdog*. | Ativar o *watchdog* de tarefas do ESP32. | ✅ Corrigido no código (`#222` / `!108`): `SystemHealth` ativa o *watchdog* de tarefas do ESP32 (`esp_task_wdt`, `WATCHDOG_TIMEOUT_S = 30 s`), alimentado no início do `loop()`, no *boot* e na leitura do cartão SD. Validado na placa física em 17/12/2026 (`[WATCHDOG] Ligado: reinicia o ESP32 se o loop travar por 30 s.`, 188 s sem reinício e *heap* estável em `170.968 B`). | `CT106` |
+| 9 | *Firmware* | O `loop()` fica cerca de 1 s parado em `captureEnergyWindow()`, atualizando o LCD no meio da amostragem, e a conexão MQTT trava o `loop()` por alguns segundos. | Passar a amostragem de energia para uma tarefa do FreeRTOS ou para um *timer*, separada do LCD, da rede e do cartão SD. | ⚠️ Parcialmente corrigido (`#222` / `!108`): a conexão MQTT passou para a tarefa dedicada `mqttConnect` do FreeRTOS (`MqttLink`, `MQTT_SOCKET_TIMEOUT_S = 2 s`), sem travar o `loop()`, e as chamadas de LCD/I²C saíram de dentro de `EnergySensor::captureWindow()`. A janela de amostragem de 1 s (`SAMPLE_WINDOW_US = 1.000.000 us`), porém, permanece síncrona no `loop()` (sem tarefa ou *timer* dedicado). | Revisão do código |
+| 10 | *Firmware* | A interrupção do botão chama `digitalRead`, que não fica na IRAM, e usa `noInterrupts()`, que só bloqueia o núcleo atual. | Na interrupção, só registrar o evento; a leitura do pino passa para o `loop()`, e a variável compartilhada é protegida por *spinlock*. | ✅ Corrigido no código (`#222` / `!108`): `ModeButton` substituiu `digitalRead()` e `noInterrupts()` por `gpio_ll_get_level()` (*inline* em IRAM), `TickType_t` do FreeRTOS e seção crítica com *spinlock* `portMUX_TYPE` (`portENTER_CRITICAL_ISR` / `portENTER_CRITICAL`). | Revisão do código |
+| 11 | *Firmware* | O "Buffer RAM" só conta as leituras perdidas, e a publicação usa QoS 0, sem fila de reenvio. | Criar uma fila real, em RAM ou no cartão SD, que reenvia as leituras depois da reconexão (`RF024`). | ✅ Corrigido no código (`#223` / `!115`): `OfflineTelemetryQueue.h` implementa fila circular estática em RAM (sem alocação dinâmica) de 60 entradas (6 ciclos completos de 10 grandezas), drenagem limitada a 5 mensagens por ciclo (`OFFLINE_MQTT_DRAIN_PER_CYCLE`, rajada máxima de 15 msgs frente ao teto de 30/s do *bridge*) e marcação `reenviada: true` (deduplicada por `RN17`). Fila circular validada no ESP32 em 17/12/2026 (`10/60` → `60/60`, `descartadas=320` aos 185 s); reenvio pós-reconexão validado em 17/12/2026 no EMQX Cloud TLS 8883: na queda de cerca de 3 min, 60 leituras retidas foram gravadas com `reenviada = 1` (60 de 60, até `18:19:13Z`) e 220 foram descartadas, porque quedas longas ainda excedem a fila (`CT107`). | `CT107`; `CT114` |
+| 12 | *Firmware* | `RESET_CSV_ON_BOOT = true` apaga o histórico do cartão SD a cada reinício. | Desligar a opção e manter o CSV entre reinícios. | ✅ Corrigido no código (`#223` / `!115`): `RESET_CSV_ON_BOOT = false` em `config.h`, preservando o histórico CSV no cartão SD entre reinícios (contagem de linhas em blocos de 64 B com limite de tempo e *reset* do *watchdog*). Validado no teste unitário (`CT114`); no ensaio físico de 17/12/2026 o módulo MicroSD reportou `AUSENTE` no SPI (`FilaSD=16/16`), faltando validar a persistência com cartão reconhecido (`CT107`). | `CT107`; `CT114` |
+| 13 | *Firmware* | Sem rede AC, `evaluateMainsVoltage` devolve 220 V nominais, e a potência e o consumo saem como válidos. | Publicar a potência como `null`, com qualidade `indisponivel`, e não somar consumo quando a tensão não for medida (`RN12`). | ✅ Corrigido no código (`#223` / `!115`): sem rede AC, `EnergySensor` mantém `mainsVoltageV` e `activePowerW` como `NAN` (publicados como `null` com qualidade `indisponivel`) e não integra `totalEnergyWh` (`RN12`). Nos ciclos sem sinal plausível na placa (`17/12/2026`), exibiu `--- V` / `--- W` e congelou `Consumo Acumulado`. Desvio encontrado com ZMPT101B desconectado: `GPIO 35` flutuante (`0,14–0,21 V` DC) capta picos até `3,155 V` porque `evaluateMainsVoltage` verifica só o teto `<= 3.050 mV` (`CT108`). | `CT108`; `CT114` |
+| 14 | *Firmware* | Não há testes unitários das funções puras nem *sketches* de bancada para cada componente. | Criar testes unitários no computador (leitura de comandos, classificações e Welford) e um *sketch* para cada sensor e saída. | ✅ Corrigido: 7 *sketches* individuais de bancada adicionados em [`src/firmware/testes_bancada/`](../src/firmware/testes_bancada/) (`#225` / `!103`), e suíte unitária em C++17 no PC adicionada em [`src/firmware/tests/`](../src/firmware/tests/) (`#226` / `!122`) importando diretamente os *headers* puros de produção (6/6 grupos, 150 asserções aprovadas). | `CT114` |
+| 15 | *Backend* | O [`router.js`](../src/backend/src/http/router.js) tem cerca de 1.400 linhas em uma só cadeia de condicionais. | Dividir as rotas em módulos por recurso, com uma tabela de rotas. | ✅ Corrigido (`#227` / `!100`): [`router.js`](../src/backend/src/http/router.js) caiu de 1.404 para 205 linhas com tabela declarativa e seis módulos por recurso em `src/backend/src/http/routes/` (`alertRoutes`, `authRoutes`, `deviceRoutes`, `propertyRoutes`, `streamRoutes` e `systemRoutes`). | `CT114` |
+| 16 | *Backend* | A senha padrão anteriormente escrita no código era usada pelo *seed*. | Exigir que a senha inicial venha do `.env` e recusar a inicialização sem ela. | ✅ Corrigido (`#228` / `!109`): não há mais senha padrão, e a criação do banco falha sem a `SEED_DEFAULT_PASSWORD` no `.env`. | `CT114` |
+| 17 | *Backend* | O CORS padrão aceita qualquer origem (`*`). | Aceitar só a origem do *frontend*, definida no `.env`. | ✅ Corrigido (`#228` / `!109`): por padrão, a API aceita só `http://localhost:5173`, e outros endereços são definidos em `CORS_ORIGIN`, no `.env`. Validado no `CT109`. | `CT109` |
+| 18 | *Frontend* | O *build* de produção carrega logins simulados com a senha fixa `1234`. | Tirar os logins simulados do *build* de produção. | ✅ Corrigido (`#229` / `!117`): o *login* simulado só existe no `npm run dev`, e o *build* sem `VITE_API_URL` mostra uma tela pedindo a configuração. Validado no `CT110`. | `CT110` |
+| 19 | *Frontend* | O painel de bancada (`src/dashboard/index.html`) é um segundo painel, que fala com o broker fora do *frontend* em React. | Juntar os dois painéis em uma única interface oficial em React. | ✅ Corrigido (`#229` / `!117`): a pasta `src/dashboard` foi removida, e o *frontend* em React é a única interface. | Revisão do código |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026), a partir da avaliação da Sprint 4.</sup>
@@ -3496,7 +3737,7 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 - botão no `GPIO 32`, com *debounce* RC;
 - módulo MicroSD no barramento SPI (`GPIO 5`, `18`, `19` e `23`).
 
-&ensp;&ensp;&ensp; Na montagem final não entrou nenhum sensor novo. Por decisão do grupo, a bancada final da POC fica com o BMP280, que mede só a temperatura. A medição física de umidade com o BME280 ficou fora do escopo desta entrega e é o próximo passo do projeto (ponto 3 do Quadro 59). O *firmware* continua preparado para ela: sem o sensor de umidade, a grandeza sai como `null`, com qualidade `indisponivel` (`RN12`). Para o transporte e a entrega no laboratório, a protoboard e os módulos ficam apoiados sobre uma caixa organizadora de plástico, e o ESP32 leva a etiqueta `T26-G5`. As Imagens 54 e 55 registram a bancada em 16/12/2026.
+&ensp;&ensp;&ensp; Para o vídeo de demonstração, o medidor ultrassônico azul TUF-2000M (*Ultrasonic Flow/Heat Meter*, *clamp-on*) foi acrescentado à bancada, com alimentação própria, em paralelo ao YF-S201. Nesta versão, ele não é lido pelo *firmware* oficial: sua medição aparece no próprio visor. Fora ele, não entrou nenhum sensor novo. Por decisão do grupo, a bancada final da POC fica com o BMP280, que mede só a temperatura. A medição física de umidade com o BME280 ficou fora do escopo desta entrega e é o próximo passo do projeto (ponto 3 do Quadro 59). O *firmware* continua preparado para ela: sem o sensor de umidade, a grandeza sai como `null`, com qualidade `indisponivel` (`RN12`). Para o transporte e a entrega no laboratório, a protoboard e os módulos ficam apoiados sobre uma caixa organizadora de plástico, e o ESP32 leva a etiqueta `T26-G5`. As Imagens 54 e 55 registram a bancada em 16/12/2026.
 
 <div align="center">
 
@@ -3526,7 +3767,7 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 &ensp;&ensp;&ensp; A versão final da plataforma mantém as telas da Seção 3.4.4 (Início, Tempo real, Histórico, Alertas, Chamados, Comandos, Prédio, Sustentabilidade e Manual) e acrescenta três itens pedidos para a Sprint 5:
 
-- a tela `/pessoa`, com o consumo de água e de energia por ocupante (`RF017`);
+- os indicadores por ocupante (`kWh/pessoa·dia` e `L/pessoa·dia`, `RF017`), integrados à tela Sustentabilidade em *"Ver mais indicadores"* e na tabela comparativa entre prédios (sem rota `/pessoa` separada);
 - o indicador de emissões em CO2e, calculado a partir do consumo de energia, para a análise de sustentabilidade da persona Alice Fritz;
 - as notificações ativas, que destacam os novos alertas na interface dos responsáveis, de acordo com o perfil e o escopo de cada usuário (`RF022`, `RN15`).
 
@@ -3534,9 +3775,9 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 <div align="center">
 
-**Imagem 56 - Tela `/pessoa` com o consumo por ocupante (`CT111`)**
+**Imagem 56 - Indicadores de consumo por ocupante e tabela comparativa na tela Sustentabilidade (`CT111`)**
 
-<img src="../assets/evidencias/final-frontend-pessoa.png" alt="Tela /pessoa do frontend com o consumo de água e de energia por ocupante do prédio no período selecionado" width="100%">
+<img src="../assets/evidencias/final-frontend-pessoa.png" alt="Tela Sustentabilidade do frontend logado como beatriz.nogueira com o bloco Ver mais indicadores expandido (energia e água por ocupante) e a tabela comparativa entre o Prédio Paulista (dados reais) e os prédios demonstrativos" width="100%">
 
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
 
@@ -3546,7 +3787,7 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 **Imagem 57 - Indicador de emissões em CO2e na tela Sustentabilidade (`CT112`)**
 
-<img src="../assets/evidencias/final-frontend-co2e.png" alt="Tela Sustentabilidade do frontend com o indicador de emissões em CO2e calculado a partir do consumo de energia gravado no banco" width="100%">
+<img src="../assets/evidencias/final-frontend-co2e.png" alt="Tela Sustentabilidade do frontend logado como alice.fritz no Prédio Paulista com origem em dados reais persistidos pela API, aviso de cobertura parcial, indicador de emissões em CO2e, fator de emissão SIN 2023 e gráficos diários" width="100%">
 
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
 
@@ -3554,9 +3795,9 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 <div align="center">
 
-**Imagem 58 - Notificações ativas de alerta na interface do técnico (`CT113`)**
+**Imagem 58 - Notificação ativa de alerta via SSE na interface do técnico (`CT113`)**
 
-<img src="../assets/evidencias/final-frontend-notificacoes.png" alt="Frontend logado como hank.almeida com a notificação de um novo alerta do nó ESP32-T26-G05 em destaque" width="100%">
+<img src="../assets/evidencias/final-frontend-notificacoes.png" alt="Frontend logado como hank.almeida com notificações ligadas, alerta crítico de vazão em 22,5 L/min no Prédio Paulista e aviso em destaque no canto inferior direito com botão Ver" width="100%">
 
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
 
@@ -3569,14 +3810,11 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 - a telemetria, a conexão com queda e reconexão, os comandos remotos e a rejeição de comandos inválidos não mudaram no *firmware* nem no *backend*;
 - as notificações ativas usam o caminho que a Figura 5 já mostra: o *backend* avalia as regras de alerta e entrega o alerta ao *frontend* pelo SSE.
 
-&ensp;&ensp;&ensp; Duas correções do Quadro 59 alteram os diagramas. Ao serem entregues, os arquivos SVG em [`assets/uml`](../assets/uml) e as fontes `.mmd` em [`document/outros`](outros) devem ser atualizados:
-
-- **HTTPS (ponto 4):** as mensagens entre o *frontend* e o *backend* passam de HTTP/JSON para HTTPS nas Figuras 5 e 7.
-- **Fila de reenvio (ponto 11):** a Figura 6 ganha o reenvio das leituras pendentes depois da reconexão.
+&ensp;&ensp;&ensp; Na entrega final da POC, os arquivos SVG das Figuras 5 a 8 permanecem os da Sprint 4. O fluxo revisado (*watchdog*, *Last Will* e HTTPS) está nas Figuras 9 e 10 (Seção 3.3.7). A atualização dos diagramas de sequência, com HTTPS nas Figuras 5 e 7 e o reenvio da fila na Figura 6, fica como próximo passo.
 
 #### Casos de teste da versão final
 
-&ensp;&ensp;&ensp; Os casos da versão final continuam a numeração da Seção 3.4.4 (`CT87` a `CT103`): são **11 casos, de `CT104` a `CT114`**. Cada caso verifica uma correção do Quadro 59 ou um item novo da plataforma. O ambiente é o do Quadro 54, com o BME280 no lugar do BMP280. Os casos das Seções 3.4.3 e 3.4.4 continuam valendo como regressão.
+&ensp;&ensp;&ensp; Os casos da versão final continuam a numeração da Seção 3.4.4 (`CT87` a `CT103`): são **11 casos, de `CT104` a `CT114`**. Cada caso verifica uma correção do Quadro 59 ou um item novo da plataforma. O ambiente é o do Quadro 54, mantendo o BMP280 (Chip ID `0x58`, somente temperatura) conforme a decisão de escopo do ponto 3 do Quadro 59 (`#199`); o BME280 fica como próximo passo. Em 17/12/2026, houve uma rodada inicial no plano B (Mosquitto local sem TLS, que não atende à `RNF15`) e a rodada final de confirmação no EMQX Cloud Serverless, com TLS na porta 8883, que atende à `RNF15`. Nessa rodada final, o *backend* de teste usou a credencial do dispositivo com `client_id` separado (`RN19`), porque o `.env` local, não versionado, estava com uma credencial não autorizada para a implantação. Os casos das Seções 3.4.3 e 3.4.4 continuam valendo como regressão.
 
 <div align="center">
 <sup>Quadro 60 - Casos de teste da versão final do protótipo (Sprint 5)</sup>
@@ -3584,17 +3822,17 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 | CT# | Pré-condições | Passos | Resultado esperado | Resultado obtido | Fluxo UML | Requisitos |
 | :---: | :--- | :--- | :--- | :--- | :---: | :--- |
-| **CT104** | BME280 instalado no lugar do BMP280; Monitor Serial aberto; nó conectado ao broker. | 1. Ligar o nó. 2. Aguardar dois ciclos de publicação. 3. Consultar `GET /api/devices/ESP32-T26-G05/latest`. | O Serial identifica o BME280 (Chip ID `0x60`) e mostra a temperatura e a umidade como `valida`. O LCD mostra `U:` com a umidade em %. O nó publica 10 grandezas por ciclo, incluindo a umidade em `.../umidade`, que aparece na API com unidade `%`. | ⏳ A executar | Figura 5 | `RF001`, `RF003`, `RF005`, `RN03` |
-| **CT105** | Pré-condição comum; nó conectado pelo hotspot; console do EMQX Cloud e *frontend* abertos. | 1. Desligar o hotspot. 2. Registrar o console do EMQX e o *frontend* durante a queda. 3. Religar o hotspot após 60 s. | Em até cerca de 22 s, o broker publica o *Last Will*, o nó some da lista de clientes do EMQX e o *frontend* mostra o nó `offline`. O *watchdog* abre o alerta de falta de comunicação. Com a rede de volta, o nó volta a `online` e o alerta é encerrado. | ⏳ A executar | Figura 6 | `RF014`, `RF043`, `RN11`, `RNF04` |
-| **CT106** | Nó em operação, publicando. | 1. Cortar a alimentação do nó e religá-la sem tocar no botão. 2. Aguardar 2 min. | O nó termina a inicialização sozinho, sem esperar o botão, e volta a publicar. O *watchdog* fica ativo, e o Serial registra a inicialização sem bloqueio. | ⏳ A executar | Figura 6 | `RF042`, `RNF04`, `RNF06` |
-| **CT107** | Cartão SD com leituras gravadas; nó conectado ao broker. | 1. Desligar o hotspot por 60 s. 2. Religar o hotspot. 3. Reiniciar o nó. 4. Abrir o CSV do cartão. | As leituras feitas durante a queda são reenviadas depois da reconexão e gravadas no *backend*, sem lacuna no histórico. O CSV mantém as linhas anteriores ao reinício. | ⏳ A executar | Figura 6 | `RF024`, `RF040`, `RNF06` |
-| **CT108** | Nó em operação sem rede AC no ZMPT101B; corrente circulando no SCT-013. | 1. Aguardar dois ciclos de publicação. 2. Abrir as mensagens de `.../tensao`, `.../potencia_aparente` e `.../consumo_acumulado`. | A tensão sai como `null` e `indisponivel`. A potência aparente também sai como `null` e `indisponivel`, sem o valor nominal de 220 V, e o consumo acumulado não aumenta. | ⏳ A executar | Figura 5 | `RF003`, `RF036`, `RN12` |
-| **CT109** | *Backend* e *frontend* configurados com certificado; `CORS_ORIGIN` igual à origem do *frontend*. | 1. Abrir o *frontend* pelo endereço `https://`. 2. Fazer *login*. 3. Enviar uma requisição à API a partir de outra origem. | O navegador mostra a conexão segura, e as requisições à API usam HTTPS. A requisição vinda da outra origem é bloqueada pelo CORS. | ⏳ A executar | Figuras 5 e 7 | `RNF15`, `RF013` |
-| **CT110** | *Build* de produção do *frontend* (`npm run build`). | 1. Tentar o *login* com um usuário simulado e a senha `1234`. 2. Procurar os usuários simulados nos arquivos do *build*. | O *login* é recusado, porque só a API autentica. Os usuários simulados não aparecem no *build*. | ⏳ A executar | — | `RF012`, `RF013` |
-| **CT111** | Pré-condição comum; prédio com área e número de ocupantes cadastrados. | 1. Entrar como `beatriz.nogueira`. 2. Abrir a tela `/pessoa` e escolher o período. | A tela mostra o consumo de água e de energia por ocupante, calculado com os dados gravados no banco para o período escolhido, com a unidade de cada grandeza. | ⏳ A executar | — | `RF016`, `RF017` |
-| **CT112** | Pré-condição comum; nó publicando há pelo menos 1 hora. | 1. Entrar como `alice.fritz`. 2. Abrir a tela Sustentabilidade do Prédio Paulista. | O consumo, o EUI, o WUI e o CO2e vêm do banco, e não de dados simulados. O CO2e é o consumo de energia do período multiplicado pelo fator de emissão informado na tela. | ⏳ A executar | — | `RF016`, `RF028`, `RF035` |
-| **CT113** | Pré-condição comum; `hank.almeida` e `beatriz.nogueira` conectados em navegadores diferentes. | 1. Provocar um alerta de atenção (vazão lenta). 2. Provocar um alerta crítico (vazão acima de 18 L/min). | O técnico recebe as duas notificações, e a gestora, só a do alerta crítico. Cada notificação aparece sem recarregar a página e leva ao chamado. | ⏳ A executar | Figura 5 | `RF021`, `RF022`, `RN15` |
-| **CT114** | Código com as correções do Quadro 59. | 1. Executar `npm test` em `src/backend` e em `src/frontend`. 2. Executar os testes unitários do *firmware* no computador. | Todos os testes são aprovados, sem falhas e sem testes ignorados. A divisão do `router.js` e a remoção da senha padrão não quebram nenhum teste da Sprint 4. | ⏳ A executar | — | `RNF18` |
+| **CT104** | BMP280 (Chip ID `0x58`) consolidado na bancada (`#199`); Monitor Serial aberto; nó conectado ao broker. | 1. Ligar o nó. 2. Aguardar dois ciclos de publicação. 3. Consultar `GET /api/devices/ESP32-T26-G05/latest`. | O Serial identifica o BMP280 (Chip ID `0x58`), mostra a temperatura como `valida` e a umidade como `indisponivel (BMP280)`. O LCD mostra `U:--.-%`. O nó publica 10 grandezas por ciclo, incluindo `.../umidade` com valor `null` e qualidade `indisponivel` (`RN12`, nunca `0`). | ⚠️ Parcial (17/12/2026): no EMQX Cloud TLS 8883, `GET /api/devices/ESP32-T26-G05/latest` retornou às `18:06:38Z` as 10/10 grandezas do dia, com `temperatura` `22,6 °C` (`valida`) e `umidade` `null` (`indisponivel`). No ensaio anterior (plano B), o Serial identificou o `BMP280` (`Chip ID=0x58`). Falta só conferir `U:--.-%` no LCD: o botão do `GPIO 32` não trocou de tela. | Figura 5 | `RF001`, `RF003`, `RF005`, `RN03`, `RN12` |
+| **CT105** | Pré-condição comum; nó conectado pelo *hotspot*; console do EMQX Cloud e *frontend* abertos. | 1. Desligar o *hotspot*. 2. Registrar o console do EMQX e o *frontend* durante a queda. 3. Religar o *hotspot* após 60 s. | Em até cerca de 22 s, o broker publica o *Last Will*, o nó some da lista de clientes do EMQX e o *frontend* mostra o nó `offline` (`Sem comunicação`). O *watchdog* abre o alerta de falta de comunicação. Com a rede de volta, o nó volta a `online` e o alerta é encerrado. | ✅ Aprovado (17/12/2026, EMQX Cloud TLS 8883): o *hotspot* foi desligado por volta de `18:15:00Z` (última leitura às `18:14:57Z`). O *watchdog* abriu o alerta `sem_comunicacao` às `18:15:14Z`, e o *Last Will* `offline` chegou às `18:15:21Z` (prazo aproximado de 22 s, porque o desligamento não foi cronometrado). O console do EMQX mostrou o cliente `Disconnected`, e o painel, o nó `Offline` (Imagem 59). O nó voltou a `online` às `18:17:58Z`, e o alerta foi encerrado às `18:18:02Z`. | Figura 6 | `RF014`, `RF043`, `RN11`, `RNF04` |
+| **CT106** | Nó em operação, publicando. | 1. Cortar a alimentação do nó e religá-la sem tocar no botão. 2. Aguardar 2 min. | O nó termina a inicialização sozinho, sem esperar o botão, e volta a publicar. O *watchdog* fica ativo, e o Serial registra a inicialização sem bloqueio. | ⚠️ Parcial (17/12/2026): após *reset*, sem tocar no botão, o nó concluiu a inicialização, ligou o *watchdog*, conectou ao Wi-Fi e ao broker e publicou 10/10 leituras, com um reinício por *brownout* no caminho. No corte real de alimentação (USB), entrou em reinícios sucessivos por *brownout* ao ligar o Wi-Fi; após a troca do cabo, ainda houve um *brownout* e o *boot* seguinte concluiu e voltou a publicar. Em ensaio anterior, sem rede, o nó rodou 188 s sem reinício. Na rodada no EMQX Cloud TLS não houve *brownout* nem *reset*, mas o corte de alimentação não foi repetido. A aprovação depende de repetir o corte com uma fonte de 5 V / 2 A. | Figura 6 | `RF042`, `RNF04`, `RNF06` |
+| **CT107** | Cartão SD com leituras gravadas; nó conectado ao broker. | 1. Desligar o *hotspot* por 60 s. 2. Religar o *hotspot*. 3. Reiniciar o nó. 4. Abrir o CSV do cartão. | As leituras feitas durante a queda são reenviadas depois da reconexão e gravadas no *backend*, sem lacuna no histórico. O CSV mantém as linhas anteriores ao reinício. | ⚠️ Parcial (17/12/2026, EMQX Cloud TLS 8883): na queda de cerca de 3 min, a fila RAM reteve 60 leituras e descartou 220. Após a reconexão, 60 de 60 foram gravadas com `reenviada = 1` na cópia do SQLite (reenvio concluído às `18:19:13Z`). Há lacuna no histórico, porque a queda excede a capacidade da fila (cerca de 30 s). O CSV não foi testado: o cartão MicroSD está `AUSENTE`. | Figura 6 | `RF024`, `RF040`, `RNF06` |
+| **CT108** | Nó em operação sem rede AC no ZMPT101B; corrente circulando no SCT-013. | 1. Aguardar dois ciclos de publicação. 2. Abrir as mensagens de `.../tensao`, `.../potencia_aparente` e `.../consumo_acumulado`. | A tensão sai como `null` e `indisponivel`. A potência aparente também sai como `null` e `indisponivel`, sem o valor nominal de 220 V, e o consumo acumulado não aumenta. | ⚠️ Parcial (17/12/2026): nos ciclos abaixo de `80 V` equivalentes (ex.: `0,00 mV RMS` e `113,16 mV RMS`), a placa exibiu `--- V (indisponivel)`, `--- W (indisponivel)` e manteve `Consumo Acumulado` inalterado (`0,0190 Wh` e `0,5912 Wh`). Com o ZMPT101B desconectado por defeito, porém, o `GPIO 35` flutuante (`Nivel DC = 0,14–0,21 V`) captou picos até `3,155 V` (`250–342 mV RMS`) e registrou `82,9–150,5 V`, pois `evaluateMainsVoltage` verifica apenas `<= 3.050 mV` (sem piso mínimo de *bias* DC). | Figura 5 | `RF003`, `RF036`, `RN12` |
+| **CT109** | *Backend* e *frontend* configurados com certificado; `CORS_ORIGIN` igual à origem do *frontend*. | 1. Abrir o *frontend* pelo endereço `https://`. 2. Fazer *login*. 3. Enviar uma requisição à API a partir de outra origem. | O navegador mostra a conexão segura, e as requisições à API usam HTTPS. A requisição vinda da outra origem é bloqueada pelo CORS. | ⚠️ Parcial (17/12/2026): *backend* executado com certificado autoassinado em `TLSv1.3` (`HTTP 200`), `Access-Control-Allow-Origin` liberado apenas para `http://localhost:5173` e omitido (`null`) para origem externa (`Vary: Origin`). O *frontend* em HTTPS depende de *proxy* reverso externo em implantação. | Figuras 5 e 7 | `RNF15`, `RF013` |
+| **CT110** | *Build* de produção do *frontend* (`npm run build`). | 1. Tentar o *login* com um usuário simulado e a senha `1234`. 2. Procurar os usuários simulados nos arquivos do *build*. | O *login* é recusado, porque só a API autentica. Os usuários simulados não aparecem no *build*. | ✅ Aprovado (17/12/2026): *builds* de produção gerados com e sem `VITE_API_URL` (`0` ocorrências de `1234`, `mockLogin`, `loginMock`, `SENHA_SIMULADA` ou `USUARIOS_SIMULADOS`); `src/dashboard/` removida (`!117`); `POST /api/auth/login` com `hank.almeida` e senha `1234` recusado com `HTTP 401`. | Não se aplica | `RF012`, `RF013` |
+| **CT111** | Pré-condição comum; prédio com área e número de ocupantes cadastrados. | 1. Entrar como `beatriz.nogueira`. 2. Abrir a aba Sustentabilidade, expandir *"Ver mais indicadores"* e a tabela comparativa e escolher o período. | A tela mostra o consumo de água e de energia por ocupante, calculado com os dados gravados no banco para o período escolhido, com a unidade de cada grandeza. | ⚠️ Parcial (17/12/2026): a tela carregou os 1.154 registros reais de bancada (03/12/2026, 120 ocupantes, 2.500 m²) como `beatriz.nogueira` com `kWh/pessoa·dia`, `L/pessoa·dia` e comparativo (Imagem 56). Como o consumo real da bancada nesse dia foi próximo de zero (`0,0002 kWh` e `0 L`), os cartões arredondam para zero e não demonstram visualmente o cálculo não nulo na captura (a fórmula é coberta pelos testes unitários do `CT114`). | Não se aplica | `RF016`, `RF017` |
+| **CT112** | Pré-condição comum; nó com leituras gravadas no banco. | 1. Entrar como `alice.fritz`. 2. Abrir a tela Sustentabilidade do Prédio Paulista. | O consumo, o EUI, o WUI e o CO2e vêm do banco, e não de dados simulados. O CO2e é o consumo de energia do período multiplicado pelo fator de emissão informado na tela. | ⚠️ Parcial (17/12/2026): validado como `alice.fritz` no Prédio Paulista com `origem: dados reais persistidos pela API`, aviso de cobertura parcial (`RN13`, 1 de 30 dias = `3%`, `100%` leitura automática) e fórmula `CO2e = energia (kWh) × 0,0385 kg CO2e/kWh` (SIN 2023/MCTI) exibida na tela (Imagem 57). Como o delta real da bancada em 03/12/2026 foi `0,0002 kWh` e `0 L`, os indicadores exibem `0 kWh` e `0 kg CO2e` na captura, sem demonstrar visualmente um valor não nulo (o cálculo é validado nos testes unitários do `CT114`). | Não se aplica | `RF016`, `RF028`, `RF035` |
+| **CT113** | Pré-condição comum; `hank.almeida` e `beatriz.nogueira` conectados em sessões SSE distintas. | 1. Provocar um alerta de atenção (3 leituras consecutivas de vazão lenta). 2. Provocar um alerta crítico (vazão acima de 18 L/min). | O técnico recebe as duas notificações, e a gestora, só a do alerta crítico. Cada notificação aparece sem recarregar a página e leva ao chamado. | ⚠️ Parcial (17/12/2026): via ingestão `POST /api/telemetry` (3× `vazao = 1,0 L/min` para `atencao` e 1× `22,5 L/min` para `critico`), `hank.almeida` recebeu ambos os eventos SSE e exibiu o aviso ativo em tela sem recarregar a página, com botão `Ver` (Imagem 58). Desvio observado frente à `RN15`: `beatriz.nogueira` (e `alice.fritz`) também receberam o evento SSE `atencao`, porque `canViewAlert` filtra por escopo fixo da propriedade e `deveNotificar` não filtra por perfil/severidade. | Figura 5 | `RF021`, `RF022`, `RN15` |
+| **CT114** | Código com as correções do Quadro 59. | 1. Executar `npm test` em `src/backend` e em `src/frontend`. 2. Executar os testes unitários do *firmware* no computador. | Todos os testes são aprovados, sem falhas e sem testes ignorados. A divisão do `router.js` e a remoção da senha padrão não quebram nenhum teste da Sprint 4. | ✅ Aprovado (17/12/2026): *backend* `38/38` testes aprovados; *frontend* `72/72` testes aprovados, `eslint .` sem erros e `vite build` concluído; *firmware* no PC (`#226`) `6/6` grupos / `150` asserções aprovadas sob `g++ -std=c++17 -Wall -Wextra -Werror -O2`; compilação ESP32 (`esp32:esp32:esp32`, sem `secrets.h`) concluída com `0` erros (`1.139.512 B` = `86%` Flash, `83.524 B` = `25%` SRAM). | Não se aplica | `RF010`, `RF019`, `RF027`, `RF029`, `RNF18` |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
@@ -3602,23 +3840,102 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 <div align="center">
 
-**Imagem 59 - Estado `offline` do nó no console do EMQX Cloud e no *frontend* durante a queda de rede (`CT105`)**
+**Imagem 59 - Console do EMQX Cloud (`Client Details`) com o cliente desconectado e painel React com o nó `Offline` durante a queda do *hotspot* (`CT105`)**
 
-<img src="../assets/evidencias/ct105-offline-broker-frontend.png" alt="Console do EMQX Cloud sem o cliente esp32-g5 conectado e frontend mostrando o nó ESP32-T26-G05 offline durante a queda do hotspot" width="100%">
+<img src="../assets/evidencias/ct105-offline-broker-frontend.png" alt="Na parte superior, página Client Details do console EMQX Cloud com o cliente ESP32-T26-G05-F720C0 como Disconnected; na parte inferior, painel React logado como beatriz.nogueira com o nó Offline, 7 de 10 grandezas válidas, 2 alertas ativos e última leitura às 15:14:57" width="100%">
 
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
 
 </div>
+
+#### Vídeo de demonstração da prova de conceito
+
+&ensp;&ensp;&ensp; O vídeo de demonstração (1 min 32 s) percorre o protótipo físico e a plataforma web. Na bancada, aparecem o medidor ultrassônico TUF-2000M, com os transdutores presos por fora do cano (sem cortar a tubulação), o sensor de vazão YF-S201 alimentando o reservatório e o sensor de corrente SCT-013. O LCD do nó mostra o estado da água com o aviso de limite excedido e, na tela de energia, a tensão, a corrente, a potência e o consumo acumulado. No painel, aparecem as leituras da aba Tempo real (vazão, volume acumulado, corrente, tensão, potência e consumo), o Histórico de corrente, volume acumulado e vazão, os chamados de alerta com o registro de ciência pelo técnico, a aba Comandos do gestor e a aba Sustentabilidade do analista.
+
+- **Link do vídeo de demonstração da POC (Google Drive):** [Vídeo de demonstração - Prova de Conceito do nó IoT](https://drive.google.com/drive/folders/1B_8HQLUltgX1YdOceoZorwpd91Q1HM4v?usp=sharing)
+
+&ensp;&ensp;&ensp; No vídeo, o TUF-2000M (*Ultrasonic Flow/Heat Meter*, *clamp-on*) é mostrado como medidor independente, com a leitura no próprio visor (estado `*R`, sinal normal). **Nota de esclarecimento sobre a narração:** embora o aparelho apareça integrado visualmente à bancada e seja citado junto ao conjunto do protótipo, nesta versão ele **não** é lido pelo ESP32 nem pelo *firmware* oficial; a vazão publicada no painel vem exclusivamente do YF-S201. A ligação da saída de pulsos do TUF-2000M ao ESP32 e a sua calibração por medição volumétrica são o próximo passo para usar a medição não invasiva no painel. O sistema não envia SMS nem e-mail: os alertas aparecem no painel, como notificação do navegador e na tela de chamados, e no visor do nó.
 
 #### Situação da versão final
 
-&ensp;&ensp;&ensp; Em 14/12/2026, os 19 pontos do Quadro 59 estavam pendentes no código, e os 11 casos do Quadro 60 ainda não tinham sido executados. As Imagens 54 e 55, da bancada, foram registradas em 16/12/2026. As Imagens 56 a 59 indicam onde cada evidência deve ser salva, mas os arquivos ainda não existem no repositório.
+&ensp;&ensp;&ensp; Em 17/12/2026, dos 19 pontos do Quadro 59, 16 estão corrigidos, 2 estão parcialmente corrigidos (pontos 4 e 9) e 1 foi formalizado como fora de escopo para a POC (ponto 3, BMP280/BME280); nenhum está pendente. Entre os corrigidos, os pontos 11, 12 e 13 mantêm limites de bancada: perda em quedas longas, cartão SD ausente e pino flutuante sem o módulo de tensão. No Quadro 60, os 11 casos foram executados: 3 estão aprovados (`CT105`, `CT110` e `CT114`) e 8 estão parciais (`CT104`, `CT106` a `CT109` e `CT111` a `CT113`), com as pendências registradas em cada caso. A rodada final foi concluída no EMQX Cloud, com TLS na porta 8883. As Imagens 54 e 55 (bancada) foram registradas em 16/12/2026, e as Imagens 56 a 59, em 17/12/2026.
 
-&ensp;&ensp;&ensp; Conforme cada correção for entregue, o Quadro 59 recebe a nova situação, com o número do *merge* ou da *issue*, e o caso do Quadro 60 recebe o resultado obtido, com a data e a imagem correspondente. As conclusões finais do projeto ficam na Seção 4 (ponto 5 do Quadro 59).
+&ensp;&ensp;&ensp; A Sprint 5 encerra-se em 17/12/2026 com essa situação. Os limites que permanecem e os próximos passos estão na Seção 4.
 
 ## <a name="c4"></a>4. Conclusões e Recomendações
 
-&ensp;Esta seção será desenvolvida ao final do projeto (Sprint 5), com a síntese dos resultados e as recomendações à JLL. Até a Sprint 4, o protótipo online já funciona de ponta a ponta, do sensor ao painel de cada perfil e de volta ao nó pelos comandos, e as conclusões parciais desses testes estão na Seção 3.4.4.
+&ensp;Esta seção corresponde às conclusões do template do projeto; a Seção 5 traz as referências. Ela responde a duas perguntas: como o protótipo atende aos objetivos do projeto e quais melhorias os testes das Seções 3.4.4 e 3.4.5 recomendam à JLL. A Seção 4.1 trata só do que foi validado na prova de conceito (POC), a 4.2 mostra os limites dos testes, e a 4.3 traz o roteiro para a implantação.
+
+### 4.1. Como o protótipo atende aos objetivos do projeto
+
+&ensp;O objetivo geral da JLL é integrar manutenção, consumo de água e energia e sustentabilidade, hoje acompanhados de forma manual e separada (Seção 1.1). Na escala da POC, com um nó e um prédio, o protótipo faz essa integração: o mesmo nó mede a condição do ativo e o consumo, e a mesma plataforma mostra as leituras, os alertas e os indicadores de sustentabilidade, sem digitação manual. O Quadro 73 liga cada objetivo ao que foi validado.
+
+<div align="center">
+<sup>Quadro 73 - Objetivos do projeto, o que a POC validou e a evidência</sup>
+</div>
+
+| Objetivo da JLL (Seção 1.1) | O que a POC validou | Evidência |
+| :--- | :--- | :--- |
+| Reduzir corretivas e agir pela condição real do ativo | O nó mede vazão, corrente, temperatura e vibração e sinaliza o problema no local. A plataforma abre o alerta, e o técnico registra a ciência. O alerta mostra a situação atual e não prevê falhas | `CT88`, `CT94`, `CT95` |
+| Dar visibilidade para decidir mais rápido | As leituras chegam ao painel sem recarregar a página, e cada perfil vê as telas do seu trabalho. Sem leituras por mais de 15 s, a plataforma avisa que o nó perdeu a comunicação | `CT91`, `CT92`, `CT113` |
+| Comparar edifícios e identificar desperdícios | A tela Sustentabilidade compara os prédios por EUI, WUI e consumo por ocupante, no mesmo período e nas mesmas unidades. O fluxo lento contínuo, sinal de vazamento, gera alerta de atenção | `CT94`, `CT111` |
+| Alinhar os edifícios a critérios ESG e LEED | Consumo, EUI, WUI e CO2e são calculados com dados reais do banco (1.154 leituras da bancada), e a tela informa a cobertura | `CT112` |
+| Controlar as contas de água e energia | O consumo fica gravado com data e origem e pode ser exportado em CSV para conferência com a fatura. A análise de tarifas não faz parte da POC | `CT103`, `CT114` |
+| Depender menos de terceiros e crescer aos poucos | Firmware, backend e frontend são próprios, divididos em módulos e com testes automatizados. A comunicação usa um padrão aberto (MQTT), e só o broker é um serviço contratado | `CT90`, `CT114` |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026).</sup>
+</div>
+
+&ensp;Para a proposta de valor da JLL (Seção 3.1.4), dois resultados pesam mais. O primeiro é a confiança no dado: um sensor desconectado é gravado como `null` e `indisponivel`, e não como zero (`CT89`, `CT97`), e um total com dias sem leitura aparece como parcial (`CT112`). O segundo é o ciclo completo do alerta: ele nasce da leitura, chega ao técnico, e a ciência volta ao display do nó (`CT94`).
+
+&ensp;No fechamento da Sprint 5, dos 43 requisitos funcionais, 24 estão implementados, 14 parciais e 5 planejados (Quadro 20). Os 17 casos de teste da Seção 3.4.4 foram aprovados. Dos 11 da Seção 3.4.5, 3 foram aprovados (`CT105`, `CT110` e `CT114`) e 8 ficaram parciais.
+
+### 4.2. Limites do que foi testado
+
+&ensp;A POC comprova que a solução funciona, e não quanto ela economiza em um prédio em operação. Os limites abaixo devem ser considerados antes de uma decisão de investimento:
+
+- **Escala:** há um nó físico em um prédio. Os prédios Berrini e Jardins são demonstrativos, e a comparação completa depende de instalar mais nós (`RF017`).
+- **Consumo medido:** as leituras reais cobrem 1 de 30 dias (3 %) e somam 0,0002 kWh e 0 L. O `CT112` confirma a origem real dos dados e a cobertura parcial, e os testes unitários (`CT114`) cobrem o cálculo; nenhum dos dois mede o desempenho de um edifício. Com consumo tão baixo, a tela mostra `0 kWh` e `0 kg CO2e`.
+- **Queda de rede:** a fila do nó guarda 60 leituras, cerca de 30 s, e a meta da `RNF05` é de 30 min. No `CT107`, na queda de cerca de 3 min com o EMQX Cloud TLS, a fila reteve 60 leituras e descartou 220, o que deixa lacuna no histórico. Com a rede de volta, as 60 foram gravadas com `reenviada = 1`. No mesmo ensaio (`CT105`), o *Last Will* `offline` chegou às `18:15:21Z`, e o nó reconectou às `18:17:58Z`. Além disso, as leituras saem em QoS 0, sem confirmação do broker, porque a biblioteca `PubSubClient` não publica em QoS 1.
+- **Energia:** o módulo de tensão `ZMPT101B` apresentou defeito. Com ele desconectado, a entrada solta do ESP32 gerou tensões falsas de 82,9 a 150,5 V (`CT108`). Na alimentação pela USB, a placa reiniciou por *brownout* ao ligar o Wi-Fi depois de um corte de energia (`CT106`).
+- **Água:** na inicialização, a tela da água mostra sempre `Pino 25: OK!`, porque o `YF-S201` não gera pulsos com a água parada. Um cabo solto só é percebido com a água passando.
+- **Umidade:** o `BMP280` mede só a temperatura. A umidade é publicada como `null` e `indisponivel` (`RN12`, `CT104`).
+- **Alertas e segurança:** a gestora também recebeu o alerta de atenção, que a `RN15` reserva aos técnicos (`CT113`). O backend aceita HTTPS, mas o frontend da bancada usa HTTP (`CT109`).
+- **Critérios de sucesso (Quadro 1):** a coleta automática foi atendida, com 100 % das leituras vindas de sensor. Os alertas e a comparação entre propriedades foram atendidos em parte. Ainda não foram medidos a exibição em até 5 s (o `CT69` registrou menos de 10 s), o teste contínuo de 8 h e a aprovação dos usuários da JLL com o questionário SUS.
+
+### 4.3. Recomendações à JLL
+
+&ensp;O Quadro 74 traz o roteiro recomendado, em três etapas. São passos ainda não validados na POC: cada um responde a um limite encontrado, e a última coluna mostra como confirmar que ele foi resolvido.
+
+<div align="center">
+<sup>Quadro 74 - Roteiro de implantação recomendado à JLL</sup>
+</div>
+
+| Etapa | Recomendação | Motivo | Como confirmar |
+| :--- | :--- | :--- | :--- |
+| 1. Antes do piloto | Medir a energia com o `PZEM-004T V4.0`, no lugar do `SCT-013` e do `ZMPT101B` | Entrega tensão, corrente, potência e energia já calibradas. Elimina a entrada que gerou tensões falsas e a amostragem que ainda ocupa o `loop()` por cerca de 1 s | Repetir o `CT108` e comparar com um medidor de referência |
+| 1. Antes do piloto | Ampliar a fila do nó para 30 min (360 ciclos, Seção 3.3.7) e publicar em QoS 1, com outra biblioteca MQTT | A fila atual enche em cerca de 30 s | `CT107` e `CT37`, com 99 % das leituras reenviadas |
+| 1. Antes do piloto | Trocar o `BMP280` pelo `BME280` | Acrescenta a umidade sem mudar o código, porque o firmware já reconhece o sensor e a grandeza já é publicada | `CT104` com a umidade `valida` |
+| 1. Antes do piloto | Servir o sistema por HTTPS, com certificado gerenciado em um proxy reverso | O login e os dados passam pela rede do prédio | `CT109` e `CT56` pelo endereço `https://` |
+| 1. Antes do piloto | Enviar ao gestor só os alertas críticos | Corrige o desvio da `RN15` | Repetir o `CT113` |
+| 2. Piloto (20 nós) | Montar o nó em placa dedicada (PCB) e caixa IP54, com fonte de 5 V / 2 A e instalação por eletricista | A protoboard fica exposta e tem mau contato, e a placa reiniciou quando alimentada pela USB do notebook | `CT38`, com 48 h sem reinício |
+| 2. Piloto (20 nós) | Medir a água com hidrômetro com selo do Inmetro e saída de pulsos. Onde o cano não puder ser cortado, avaliar o ultrassônico `TUF-2000M` | O `YF-S201` é um sensor de bancada, sem certificação | Comparar com um volume conhecido |
+| 2. Piloto (20 nós) | Medir o sinal Wi-Fi de cada ponto antes de instalar o nó | Na bancada, o sinal oscilou entre −68 e −92 dBm e gerou alertas repetidos | `CT45` (mínimo de −85 dBm) e `CT52` (cobertura de 95 %) |
+| 2. Piloto (20 nós) | Migrar o banco do SQLite para o PostgreSQL com TimescaleDB | A POC gravou os dados de um nó; o piloto grava os de 20 nós por 6 meses | `CT59`, sem perda a 20 mensagens por segundo |
+| 3. Expansão | Enviar os alertas por notificação push e SMS | Hoje, o aviso só aparece no nó e com o painel aberto | Parte remota do `CT40` |
+| 3. Expansão | Instalar nós em outros prédios e criar as telas de cadastro e de regras de alerta | Só um prédio tem dados reais, e os cadastros novos dependem da carga inicial ou da API | `CT111` com dois prédios reais e `CT55` |
+| 3. Expansão | Criar as funções planejadas: visão que cruza manutenção e consumo, comparação entre períodos, leitura manual, importação de CSV e impressão de alerta | Completam o `RF025`, o `RF026` e do `RF032` ao `RF034` | Verificações descritas no Quadro 20 |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026).</sup>
+</div>
+
+&ensp;O piloto de 20 nós está estimado em R$ 13.133,07 de investimento e R$ 178,94 por mês de operação (Seção 3.1.8). O `PZEM-004T`, o hidrômetro, a placa dedicada e a migração do banco não entram nessa conta.
+
+&ensp;**Testes a fazer no piloto.** Ficaram sem resultado registrado os casos `CT01` a `CT19` (simulador, conferidos só com o código), `CT25` a `CT27` e `CT30` a `CT34` (bancada) e `CT82` a `CT86` (comandos e sinalização no nó). Parte desses comportamentos apareceu em outros casos: sensor desconectado (`CT77`), queda da internet (`CT71`) e ciência do alerta (`CT94`). Entre os não funcionais, têm prioridade o `CT36` (dez quedas de rede), o `CT38` (48 h de operação), o `CT44` (tensão nos pinos) e o `CT59` (carga de 20 nós). No Quadro 18, 14 das 20 metas ainda são estimativas. Elas devem ser revistas com a JLL a partir dessas medições.
+
+&ensp;Em resumo, a POC mostra que a solução funciona do sensor ao painel e de volta ao nó, e serve de base para um piloto. Ela ainda não permite dizer quanto a JLL economizaria. O piloto deve responder a isso ao comparar o EUI, o WUI e as manutenções corretivas de cada prédio antes e depois da instalação. A referência é de cerca de R$ 6.525 por ano: se os 20 nós evitarem mais do que isso em desperdícios e falhas, o investimento se paga (Seção 3.1.8.4).
 
 ## <a name="c5"></a>5. Referências
 
@@ -3714,7 +4031,7 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 <a name="ref46"></a>46. BOSCH SENSORTEC. **BME280**: combined humidity and pressure sensor: data sheet. Documento BST-BME280-DS002-24. Reutlingen: Bosch Sensortec, 2024. Disponível em: https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf. Acesso em: 23 out. 2026.
 
-<a name="ref47"></a>47. YHDC. **SCT-013-000**: split-core current transformer: datasheet. [*S. l.*]: YHDC, [2016?]. Disponível em: https://cdn.sparkfun.com/assets/d/0/e/9/9/SCT-013-000-2.pdf. Acesso em: 23 out. 2026. Folha de dados da série SCT-013, que inclui o modelo SCT-013-030 usado no protótipo.
+<a name="ref47"></a>47. YHDC. **SCT013-030**: current transformer: product specification. [*S. l.*]: YHDC, 7 ago. 2015. Disponível em: https://cdn.eicom.ru/media/PDF/5605856.pdf. Acesso em: 16 dez. 2026.
 
 <a name="ref48"></a>48. PHIPPS ELECTRONICS. **YF-S201**: water flow sensor: datasheet. [*S. l.*]: Phipps Electronics, 2024. Disponível em: https://www.phippselectronics.com/wp-content/uploads/2024/04/YF-S201-Datasheet.pdf. Acesso em: 23 out. 2026.
 
@@ -3798,6 +4115,8 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 <a name="ref88"></a>88. BAI LING ELECTRONICS. **Vibration sensor switch SW-18015P/20P**: product details specification. Dongguan: Bai Ling Electronics, 2011. Disponível em: https://cdn.shopify.com/s/files/1/0672/9409/files/vibratio-sensor-datasheet.pdf. Acesso em: 2 dez. 2026.
 
+<a name="ref89"></a>89. AÇÃO EDUCATIVA; CONHECIMENTO SOCIAL. **Relatório Inaf Brasil 2024**: alfabetismo: do analógico ao digital. São Paulo: Ação Educativa, 2025. Disponível em: https://alfabetismofuncional.org.br/wp-content/uploads/2026/04/relatorio-inaf-digital.pdf. Acesso em: 15 dez. 2026.
+
 
 ## <a name="c6"></a>6. Anexos
 
@@ -3845,7 +4164,7 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 </div>
 
-&ensp;Matematicamente, V<sub>C</sub> só chegaria a V<sub>0</sub> com tempo infinito. Na prática, a partir de cerca de 5τ a diferença (0,7 %) fica abaixo da resolução usual de um multímetro, a corrente é praticamente nula e o capacitor se comporta como um circuito aberto em corrente contínua. Nesse ponto considera-se que o circuito atingiu o regime permanente.
+&ensp;Matematicamente, V<sub>C</sub> só chegaria a V<sub>0</sub> com tempo infinito. Na prática, a partir de cerca de 5τ a diferença (0,7 %, ou 0,03 V) é maior que a resolução do multímetro usado (0,01 V, o menor passo do visor), mas menor que a exatidão dele (± 0,09 V, o quanto a leitura pode se afastar do valor real, seção 6.1.3). A corrente é praticamente nula e o capacitor se comporta como um circuito aberto em corrente contínua. Nesse ponto considera-se que o circuito atingiu o regime permanente.
 
 #### 6.1.2 Projeto e Cálculo
 
@@ -4124,14 +4443,14 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 | τ do ajuste, multímetro (V<sub>∞</sub> = 4,59 V) | 67,2 ± 0,6 | +11,6 % | +14,8 % |
 | τ do ajuste, serial (V<sub>∞</sub> = 4,86 V) | 72,0 ± 0,3 | +19,6 % | +23,0 % |
 
-<sup>Os τ do ajuste incluem o efeito da fuga. Fonte: elaborado pelos autores (2026).</sup>
+<sup>Os τ teóricos vêm dos valores dos componentes; os demais são calculados a partir das tensões medidas. Fonte: elaborado pelos autores (2026).</sup>
 
 </div>
 
 &ensp;Resposta à pergunta do roteiro: pelo critério de 63,2 % de V<sub>0</sub>, τ<sub>exp</sub> ficou entre 76,3 s e 78,5 s, de 27 % a 30 % acima dos 60,19 s projetados; considerando só o início da curva, entre 71 s e 73 s (de 19 % a 22 % acima). O circuito carregou mais devagar que o previsto em todos os métodos. Pelo critério de 63,2 % e pela inclinação inicial, o valor fica fora da faixa de 50 s a 70 s do projeto, que vale para o dimensionamento e não para a medição.
 
 **3. Ajuste com patamar livre:**
-&ensp;A Imagem 66 mostra o ajuste aos dois conjuntos: para o multímetro, V<sub>∞</sub> = 4,59 ± 0,02 V e τ = 67,2 ± 0,6 s (R<sup>2</sup> = 0,999); para o serial, V<sub>∞</sub> = 4,86 ± 0,01 V e τ = 72,0 ± 0,3 s (R<sup>2</sup> = 0,9998). O desvio quadrático médio cai de 0,42 V e 0,32 V (curva nominal) para 0,043 V e 0,023 V: a forma exponencial descreve bem a carga quando se aceita um patamar abaixo de 5 V. Os resíduos não são aleatórios (chegam a 0,11 V no multímetro perto de 300 s), porque a fuga de um eletrolítico não se comporta como um resistor ideal.
+&ensp;A Imagem 66 mostra o ajuste aos dois conjuntos: para o multímetro, V<sub>∞</sub> = 4,59 ± 0,02 V e τ = 67,2 ± 0,6 s (R<sup>2</sup> = 0,999); para o serial, V<sub>∞</sub> = 4,86 ± 0,01 V e τ = 72,0 ± 0,3 s (R<sup>2</sup> = 0,9998). O desvio quadrático médio cai de 0,42 V e 0,32 V (curva nominal) para 0,043 V e 0,023 V: a forma exponencial descreve bem a carga quando se aceita um patamar abaixo de 5 V. Os resíduos não são aleatórios (chegam a 0,11 V no multímetro perto de 300 s), possivelmente porque a fuga de um eletrolítico não se comporta como um resistor ideal (**hipótese**).
 
 <div align="center">
 
@@ -4146,11 +4465,19 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 **4. Fontes potenciais de erro:**
 
 1. **Capacitância acima da nominal.** A inclinação inicial depende só de R<sub>eq</sub> e C. Com R<sub>eq,medida</sub> = 26,62 kΩ, τ<sub>ini</sub> = 71,4 s e 73,2 s correspondem a C ≈ 2680 µF e 2750 µF (de +22 % a +25 % sobre 2200 µF), e o ajuste leva a valores semelhantes (cerca de 2750 µF e 2790 µF). A incerteza dessa estimativa é da ordem de 5 % (100 a 130 µF). O valor fica no limite da tolerância usual de ±20 % dos eletrolíticos (2640 µF); com resistores de ±5 % e capacitor de ±20 %, o τ esperado vai de 45,7 s a 75,8 s (de 46,8 s a 70,3 s com a resistência medida). Essa é a principal **hipótese** para a subida inicial mais lenta; não foi confirmada porque C não foi medido com capacímetro.
-2. **Corrente de fuga e carga do multímetro.** No regime permanente, a corrente que ainda atravessa R<sub>eq</sub>, I = (V<sub>0</sub> - V<sub>∞</sub>)/R<sub>eq</sub>, é a que escapa em paralelo com o capacitor: cerca de 15 µA no ensaio do multímetro e 5 µA no serial, o equivalente a resistências de cerca de 300 kΩ e 890 kΩ. Do total do multímetro, até 4,6 µA (30 %) vão para o próprio instrumento (entrada de pelo menos 1 MΩ<sup>[60](#ref60)</sup>); os 11 µA restantes, o dobro do ensaio serial, seriam fuga do capacitor. Com a fuga do ensaio serial, o multímetro baixaria o patamar só até 4,73 V, e não até 4,59 V; os 0,14 V que sobram são comparáveis à exatidão do instrumento (± 0,09 V) e podem vir de uma fuga maior nessa coleta. Nas repetições seriais o valor em 300 s subiu a cada rodada (4,78 V, 4,82 V e 4,84 V), compatível com a fuga do eletrolítico caindo a cada carga (**hipótese**; testá-la exigiria repetir o ensaio com o multímetro depois de várias cargas). A fuga explica o patamar baixo, mas não a subida inicial lenta: em paralelo com o capacitor, ela até encurta a constante de tempo efetiva, τ' = (R<sub>eq</sub> ∥ R<sub>fuga</sub>) C; o cruzamento de 3,16 V só atrasa porque a curva tende a um patamar mais baixo.
+2. **Corrente de fuga e carga do multímetro.** No regime permanente, a corrente que ainda atravessa R<sub>eq</sub>, I = (V<sub>0</sub> - V<sub>∞</sub>)/R<sub>eq</sub>, seria a que escapa em paralelo com o capacitor: cerca de 15 µA no ensaio do multímetro e 5 µA no serial, o equivalente a resistências de cerca de 300 kΩ e 890 kΩ. Do total do multímetro, até 4,6 µA (30 %) vão para o próprio instrumento (entrada de pelo menos 1 MΩ<sup>[60](#ref60)</sup>); os 11 µA restantes, o dobro do ensaio serial, seriam fuga do capacitor. Com a fuga do ensaio serial, o multímetro baixaria o patamar só até 4,73 V, e não até 4,59 V; os 0,14 V que sobram são comparáveis à exatidão do instrumento (± 0,09 V) e podem vir de uma fuga maior nessa coleta. Nas repetições seriais o valor em 300 s subiu a cada rodada (4,78 V, 4,82 V e 4,84 V), compatível com a fuga do eletrolítico caindo a cada carga (**hipótese**; testá-la exigiria repetir o ensaio com o multímetro depois de várias cargas). A fuga explicaria o patamar baixo, mas não a subida inicial lenta: em paralelo com o capacitor, ela até encurta a constante de tempo efetiva, τ' = (R<sub>eq</sub> ∥ R<sub>fuga</sub>) C; o cruzamento de 3,16 V só atrasaria porque a curva tende a um patamar mais baixo. A corrente de fuga não foi medida diretamente, e os valores deste item são calculados a partir do patamar do ajuste.
 3. **Tolerância dos resistores.** A resistência equivalente medida é menor que a nominal (26,6 kΩ contra 27,4 kΩ), o que tenderia a acelerar a carga. Logo, os resistores não explicam o τ maior.
 4. **Leitura e tempo.** O ADC de 10 bits tem passos de 4,88 mV e usa a linha de 5 V da USB como referência; o multímetro tem exatidão de cerca de ± 0,09 V perto de 4,6 V, e a diferença de 0,16 V entre as coletas em 300 s é cerca do dobro disso. Quatro leituras do vídeo exigiram deslocamento de quadro, o disparo do serial atrasa cerca de 0,4 s (seção 6.1.4), o que aumenta um pouco o τ do serial, e a fonte (4,98 V a 5,00 V) foi tomada como 5,00 V, com efeito de até 0,4 %. São efeitos menores que os dos itens 1 e 2.
 
-&ensp;Conclui-se que o experimento reproduziu a forma exponencial da carga, mas não o valor de τ projetado: a constante de tempo medida foi de 76 s a 78 s pelo critério de 63,2 % de V<sub>0</sub> e de 71 s a 73 s pela inclinação inicial, contra 60,19 s calculados. As causas mais prováveis são a capacitância real acima da nominal (de +22 % a +27 %) e a corrente de fuga, que baixou o patamar para algo entre 4,6 V e 4,9 V, com parte dela vindo do próprio multímetro no seu ensaio. O projeto cumpriu seu papel: o paralelo de R<sub>1</sub> com R<sub>2</sub> reduziu τ de 352 s para a faixa de 60 s. A tolerância do eletrolítico, porém, basta para tirar τ da faixa de ±10 s mesmo com os resistores medidos, e a Tabela 2 não oferece R<sub>2</sub> menor que 33 kΩ para compensar. Como melhoria, recomenda-se medir a capacitância com capacímetro antes da montagem, repetir o ensaio com outro capacitor e medir a corrente de fuga diretamente.
+**5. Conclusão:**
+&ensp;O experimento reproduziu a forma exponencial da carga, mas não o valor de τ projetado. A conclusão separa o que foi medido, o que foi calculado e o que é hipótese:
+
+- **Medido:** em 300 s, a tensão chegou a 4,65 V (multímetro) e 4,81 V (serial), abaixo dos 4,97 V previstos. Os resistores medidos têm valor menor que o nominal e, por isso, não explicam a carga mais lenta.
+- **Calculado a partir das medidas:** a constante de tempo ficou entre 76,3 s e 78,5 s pelo critério de 63,2 % de V<sub>0</sub> e entre 71 s e 73 s pela inclinação inicial, contra 60,19 s do projeto.
+- **Hipóteses:** capacitância real acima da nominal, para a subida inicial lenta, e corrente de fuga somada à carga do multímetro, para o patamar abaixo de 5 V. Nenhuma foi confirmada, porque a capacitância e a corrente de fuga não foram medidas.
+- **Limite da comparação:** a coleta do multímetro foi única e teve o instrumento em paralelo com o capacitor; a serial é a média de três repetições sem ele. Como as condições foram diferentes, não é possível dizer quanto cada fator pesou na diferença de 0,16 V entre as duas.
+
+&ensp;O projeto cumpriu seu papel: o paralelo de R<sub>1</sub> com R<sub>2</sub> reduziu τ de 352 s para a faixa de 60 s. A tolerância do eletrolítico, porém, basta para tirar τ da faixa de ±10 s mesmo com os resistores medidos, e a Tabela 2 não oferece R<sub>2</sub> menor que 33 kΩ para compensar. Como melhoria, recomenda-se medir a capacitância com capacímetro e a corrente de fuga diretamente, repetir o ensaio com outro capacitor e fazer as duas coletas nas mesmas condições, com o mesmo número de repetições.
 
 #### 6.1.8 Vídeo Demonstrativo
 

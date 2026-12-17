@@ -18,7 +18,9 @@ npm run dev      # http://localhost:5173
 npm test         # regras de exibição e validações (RN11, RN12, RF030)
 ```
 
-Sem `VITE_API_URL`, o painel usa **dados simulados**: aparece a etiqueta "dados simulados" no topo.
+Sem `VITE_API_URL`, o `npm run dev` usa **dados simulados**: entre com `arthur.gestor`, `arthur.analista` ou `arthur.tecnico`
+e a senha `1234`, e aparece a etiqueta "dados simulados" no topo. Esse login de demonstração só existe no modo de desenvolvimento:
+o *build* de produção (`npm run build`) sem `VITE_API_URL` mostra apenas uma tela pedindo a configuração.
 Para demonstrar os estados do nó, use os cenários na URL:
 
 | URL | Estado exibido |
@@ -40,9 +42,13 @@ Entre com um usuário do seed (`hank.almeida`, `beatriz.nogueira` ou `alice.frit
 | Alertas e chamados | `GET /api/alerts` + SSE (evento `alert`); ciência por `POST /api/alerts/{id}/ack`, só técnico (RN18), que o backend também publica no nó |
 | Comandos | `POST` e `GET /api/devices/{id}/commands` + SSE (evento `command`); só gestor (RN18) |
 | Sessão | token Bearer em todas as chamadas; token recusado (30 min sem uso) volta ao login |
-| Perfil do prédio, sustentabilidade, comentários e chat | continuam simulados até os cards deles |
+| Perfil do prédio | `GET` e `PUT /api/properties/{id}/profile` |
+| Sustentabilidade | `GET /api/properties/{id}/sustainability` e `GET /api/properties/{id}/export.csv` |
+| Comentários e chat | sem rota no backend: ficam salvos só no navegador, com aviso na tela |
 
-Os prédios Berrini e Jardins não têm nó no backend e seguem simulados, com a etiqueta "dados simulados".
+Os prédios Berrini e Jardins não têm nó no backend e usam dados demonstrativos, com a etiqueta "dados simulados", também no
+*build* de produção, para o comparativo da Sustentabilidade. Esses dados ficam em arquivos separados, baixados só quando um desses
+prédios é aberto.
 
 ## Stack completa (nó → broker → backend → painel)
 
@@ -73,7 +79,10 @@ a ciência fica registrada só no sistema.
 src/
 ├── config/grandezas.js        # grandezas, unidades e faixas de severidade (RN08, RN09, RN24)
 ├── services/api.js            # camada única de dados (API real ou mock) e conexão SSE
-├── services/mockTelemetria.js # dados simulados
+├── services/mockLogin.js      # login de demonstração, só no npm run dev
+├── services/mockTelemetria.js # dados simulados (npm run dev e prédios demonstrativos)
+├── services/mockSustentabilidade.js # relatório de sustentabilidade dos prédios demonstrativos
+├── services/mockColaboracao.js # comentários e chat salvos no navegador
 ├── hooks/useTelemetria.js     # leituras pelo SSE, com consulta periódica de reserva
 ├── utils/conversoesApi.js     # conversão das respostas do backend para o formato do painel
 ├── utils/comandos.js          # status, bloqueio e confirmação dos comandos remotos (RF030)

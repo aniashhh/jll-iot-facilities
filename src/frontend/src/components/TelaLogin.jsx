@@ -3,6 +3,33 @@ import { usuarioDaSessao } from '../config/acesso.js'
 import { entrar } from '../services/api.js'
 import './Acesso.css'
 
+// Build de produção sem VITE_API_URL: em vez do login, explica como ligar o painel à API (#229).
+export function TelaConfiguracao() {
+  const tituloId = useId()
+  return (
+    <section className="acesso" aria-labelledby={tituloId}>
+      <LogosAcesso />
+      <h1 id={tituloId}>Painel sem API configurada</h1>
+      <p className="feedback erro" role="alert">Este build não sabe o endereço do backend, então não há como entrar.</p>
+      <ol className="acesso-passos">
+        <li>Em <code>src/frontend/.env</code>, preencha <code>VITE_API_URL</code> com a URL da API (local: <code>http://127.0.0.1:3001</code>).</li>
+        <li>Gere o build de novo com <code>npm run build</code>.</li>
+      </ol>
+      <p className="discreto">Detalhes no <code>README.md</code> do frontend e na Seção 4.6 do manual.</p>
+    </section>
+  )
+}
+
+function LogosAcesso() {
+  return (
+    <div className="acesso-logos">
+      <img src="/jll.svg" alt="JLL" className="logo-jll" />
+      <span className="logos-divisor" aria-hidden="true" />
+      <img src="/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" className="logo-inteli" />
+    </div>
+  )
+}
+
 // Tela de entrada com login e senha. O perfil (técnico, gestor ou analista) vem da resposta do login.
 export function TelaLogin({ aoEntrar, aviso }) {
   const [login, setLogin] = useState('')
@@ -35,11 +62,7 @@ export function TelaLogin({ aoEntrar, aviso }) {
   const descricaoErro = erro ? erroId : undefined
   return (
     <section className="acesso" aria-labelledby={tituloId}>
-      <div className="acesso-logos">
-        <img src="/jll.svg" alt="JLL" className="logo-jll" />
-        <span className="logos-divisor" aria-hidden="true" />
-        <img src="/inteli.png" alt="Inteli - Instituto de Tecnologia e Liderança" className="logo-inteli" />
-      </div>
+      <LogosAcesso />
       <h1 id={tituloId}>Monitoramento de Facilities</h1>
       <p className="discreto">JLL Corporate Solutions · Entre com o seu login</p>
       {aviso && !erro && <p className="feedback" role="status">{aviso}</p>}

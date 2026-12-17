@@ -52,3 +52,7 @@
 *.sqlite-wal
 src/backend/certs/
 node_modules/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db

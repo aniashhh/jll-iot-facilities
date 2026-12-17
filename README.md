@@ -45,7 +45,7 @@ Falhas de leitura nunca viram consumo zero: ficam como lacunas no histórico, o 
 
 O projeto é um protótipo funcional, montado em bancada, desenvolvido no Módulo 4 do Inteli em parceria com a JLL.
 
-**Vídeo de demonstração:** o link será adicionado na Sprint 5.
+**Vídeo de demonstração:** [assista ao vídeo da solução no Google Drive](https://drive.google.com/drive/folders/1B_8HQLUltgX1YdOceoZorwpd91Q1HM4v?usp=sharing). *Nota:* o medidor ultrassônico azul TUF-2000M (*Ultrasonic Flow/Heat Meter*) exibido no vídeo opera de forma independente apenas no próprio visor e não é lido pelo ESP32; a vazão exibida no painel vem do sensor YF-S201.
 
 ## 📁 Estrutura de pastas
 
@@ -58,7 +58,7 @@ Dentre os arquivos e pastas presentes na raiz do projeto, definem-se:
 - <b>src</b>: todo o código-fonte do projeto, separado por componente da arquitetura:
   - <b>backend</b>: API REST, SSE, ponte MQTT, regras de alerta e banco SQLite (Node.js);
   - <b>frontend</b>: painel web com as visões por perfil (React e Vite);
-  - <b>firmware</b>: código do nó ESP32 e protótipo do simulador Wokwi (Arduino/C++).
+  - <b>firmware</b>: código Arduino/C++, com o nó ESP32 (<b>teste_agua_lcd_rgb</b>), os testes de bancada de cada sensor (<b>testes_bancada</b>), a simulação no Wokwi (<b>simulacao_wokwi</b>), os testes unitários em C++17 no PC para os <i>headers</i> puros (<b>tests</b>) e a coleta do experimento RC no Arduino Uno (<b>coleta_rc_uno</b>).
 
 - <b>README.md</b>: arquivo que serve como guia e explicação geral sobre o projeto (o mesmo que você está lendo agora).
 
@@ -129,10 +129,16 @@ npm --prefix src/backend test
 npm --prefix src/frontend test
 npm --prefix src/frontend run lint
 npm --prefix src/frontend run build
+make -C src/firmware/tests test   # opcional, requer g++
 ```
 
 ## 🗃 Histórico de lançamentos
 
+* 0.5.0 - 18/12/2026
+    * *Firmware* do nó dividido em classes, com *watchdog*, fila de reenvio das leituras feitas sem rede e compilação sem `secrets.h`, além de *sketches* de bancada para cada sensor e atuador e testes unitários no PC (`src/firmware/tests/`).
+    * *Backend* com rotas separadas por recurso, perfil do prédio salvo no banco, sem senha padrão no código, com CORS restrito e suporte opcional a HTTPS.
+    * Painel web com a Sustentabilidade ligada à API, notificações de alerta e tutorial, sem login simulado no *build* de produção; o painel de bancada (`src/dashboard`) foi removido.
+    * README completo com o vídeo da POC, arquitetura refinada, versão final do protótipo na documentação e manual de instruções revisado.
 * 0.4.0 - 04/12/2026
     * Novos sensores de temperatura (BMP280) e vibração (HW-072) no nó físico.
     * *Backend* com banco SQLite, ponte MQTT, regras de alerta, API REST e atualização em tempo real (SSE).

@@ -202,7 +202,7 @@
   <text x="1070" y="385" class="blk-spec" style="font-size:9.72px">Protótipo: EMQX Cloud Serverless | Pub/Sub | Credencial própria por cliente (RN19)</text>
   <text x="1070" y="402" class="blk-text" style="font-size:9.72px">• Telemetria (Pub a cada 5 s, JSON RN04): jll/{propriedade}/{device_id}/{grandeza}</text>
   <text x="1070" y="418" class="blk-text" style="font-size:8.96px">  QoS 1 na arquitetura alvo; no protótipo, QoS 0 (PubSubClient) + cópia no SD a 1 Hz (RN26)</text>
-  <text x="1070" y="434" class="blk-text" style="font-size:9.16px">• Status e Last Will (QoS 1, retain — RF043/RN11): jll/{propriedade}/{device_id}/status</text>
+  <text x="1070" y="434" class="blk-text" style="font-size:9.16px">• Status e Last Will (QoS 1, retain — RF014): jll/{propriedade}/{device_id}/status</text>
   <text x="1070" y="450" class="blk-text" style="font-size:9.72px">  Publica "online" ao conectar; se cair sem se despedir, o broker publica "offline".</text>
   <text x="1070" y="466" class="blk-pin">• Comandos (Sub QoS 1 — RF030/RF031): jll/{propriedade}/{device_id}/cmd</text>
 

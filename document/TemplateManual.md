@@ -38,8 +38,11 @@ A JLL (Jones Lang LaSalle) é uma empresa global de serviços profissionais espe
 | 04/12/2026 | 1.11 | Pedro Melo | Revisão final da Sprint 4: atualiza as seções 1.1, 1.2 e 4.6 para o *backend* que já recebe as leituras pelo broker, renumera a pinagem como Figura 1.8, troca a foto repetida da Figura 2.5 pela do sensor de vibração, corrige a referência do BME280, ajusta a conferência do HW-072 para toda semana e padroniza as legendas. Revisa a linguagem das seções 1, 2 e 6 (termo simples primeiro e nome técnico entre parênteses) e cria a subseção 1.4 com a Tabela 1.4 de termos, atendendo ao feedback da Sprint 3. |
 | 04/12/2026 | 1.12 | Pedro Melo | Inclui na subseção 5.1.1 o toque longo no botão (segurar 3 s e soltar), que apaga e acende a luz do visor, e o caso do visor sem luz na Tabela 5.3. |
 | 15/12/2026 | 2.0 | André Fischer | Versão final. Inclui na seção 5.2 as melhorias da Sprint 5 (consumo por pessoa, CO2e, tutorial por aba, avisos de alerta e perfil do prédio), torna obrigatório o preenchimento da `SEED_DEFAULT_PASSWORD` e acrescenta a opção de HTTPS na seção 4, registra a decisão de encapsulamento nas seções 2 e 3 e substitui o texto provisório da seção 7 por um guia de solução de problemas. A lista abaixo detalha cada alteração e o feedback que a motivou (#212). |
+| 16/12/2026 | 2.1 | Enzo Bezerra | Remove o painel web de bancada (`src/dashboard`), substituído pela aplicação web, das seções 1.1, 1.2, 4.2 e 4.5, e descreve a tela de configuração do painel publicado sem `VITE_API_URL` (#229). |
+| 17/12/2026 | 2.2 | Enzo Bezerra | Aponta as bibliotecas do firmware para a Tabela 4.1, já que o `libraries.txt` passou a ser só da simulação no Wokwi (`src/firmware/simulacao_wokwi/`), e passa a versão mínima do Node.js para 22.13, exigida pelo `node:sqlite` (#217). |
+| 17/12/2026 | 2.3 | Grupo 5 | Consolida a Seção 7, de solução de problemas (#211), as correções de operação e de descarte apontadas nas avaliações dos Artefatos 13 e 15 (#230) e a revisão final (#240), incluindo nota sobre o medidor demonstrativo TUF-2000M (Seção 1.1) e correção do link da referência `[9]` (Hirose U.FL). |
 
-### Alterações da versão 2.0 e feedbacks atendidos
+### Alterações da versão 2.x e feedbacks atendidos
 
 | Origem | Feedback ou ponto revisado | Alteração feita no manual | Onde |
 | :--- | :--- | :--- | :--- |
@@ -47,7 +50,7 @@ A JLL (Jones Lang LaSalle) é uma empresa global de serviços profissionais espe
 | Avaliação da Sprint 4 | A comunicação entre o painel e o *backend* não usa HTTPS. | Nova subseção com a publicação por HTTPS, por meio de um proxy reverso, e a porta 443 na lista de portas. | Seção 4.6.5 e Tabela 1.2.4 |
 | Avaliação da Sprint 4 | A API aceita chamadas de qualquer origem (CORS aberto). | A API passa a aceitar só o endereço do painel, com a orientação de trocá-lo fora da avaliação local. | Tabela 4.4 e Seção 4.6.5 |
 | Avaliação da Sprint 4 | A tela Sustentabilidade usa dados simulados. | O aviso de que os números são de demonstração foi mantido e passa a cobrir os indicadores novos. | Seção 5.2.6 |
-| Avaliação da Sprint 4 | Depois de uma queda de energia, o nó fica parado na conferência inicial, e o arquivo do cartão recomeça do zero. | Os dois casos entram no guia de solução de problemas, com o que fazer em cada um. | Tabela 7.1 |
+| Avaliação da Sprint 4 | Depois de uma queda de energia, o nó fica parado na conferência inicial, e o arquivo do cartão recomeça do zero. | O firmware foi corrigido: as telas da partida avançam sozinhas, e o arquivo do cartão continua de onde parou. O guia de solução de problemas mostra o que fazer se algo parecido ocorrer. | Tabelas 7.1 e 7.3 |
 | Revisão da arquitetura | Faltava justificar o protótipo sem caixa definitiva. | Nota com a decisão de usar a protoboard na prova de conceito e orientações para a placa (PCB) em caixa IP54 na implantação. | Seções 2 e 3.2 e Tabela 3.1 |
 | Revisão da arquitetura | O broker Mosquitto local sem TLS não atende ao RNF15. | Ressalva explícita junto à descrição do plano B. | Seção 1.2.4 |
 | Revisão da arquitetura | O aviso `offline` do broker era confundido com a detecção de falta de comunicação. | Requisitos corrigidos (RF014 para o `offline`; RF043 e RN11 para a falta de leituras) e explicação de qual das duas situações abre alerta. | Seções 1.2.4 e 5.2.5 e Tabela 5.7 |
@@ -56,8 +59,13 @@ A JLL (Jones Lang LaSalle) é uma empresa global de serviços profissionais espe
 | Melhorias da Sprint 5 | Usabilidade do painel. | Descrição do botão **Como usar** e das informações recolhidas em cada aba. | Seções 5.2.1 a 5.2.5 |
 | Melhorias da Sprint 5 | Notificações de alerta. | Explicação de onde o aviso aparece, quem o recebe e o que ainda não é enviado. | Seção 5.2.4 |
 | Melhorias da Sprint 5 | Persistência do perfil do prédio. | Indicação do que já é guardado pelo *backend* e do que ainda fica só no navegador. | Seção 5.2.1 e Tabela 1.2.3 |
-| Revisão final | A seção 7 tinha apenas um texto provisório. | Guia de solução de problemas do nó e do painel. | Seção 7 e Tabelas 7.1 e 7.2 |
-| Revisão final | Conferência de numeração e links. | Figuras, tabelas, remissões, imagens e links internos conferidos; novas Tabelas 5.11, 7.1 e 7.2, nova lista de referências na seção 5 e troca do link dos Ecopontos de São Paulo, que estava fora do ar (Seção 6.5). | Todo o manual |
+| Revisão final | A seção 7 tinha apenas um texto provisório. | Guia de solução de problemas do nó, da rede, do cartão e do painel, com o passo a passo e quando acionar o suporte. | Seção 7 e Tabelas 7.1 a 7.4 |
+| Revisão final | Conferência de numeração e links. | Figuras, tabelas, remissões, imagens e links internos conferidos; novas Tabelas 5.11 e 7.1 a 7.4, nova lista de referências na seção 5 e troca do link dos Ecopontos de São Paulo, que estava fora do ar (Seção 6.5). | Todo o manual |
+| Avaliação da Sprint 4 (Art. 13) | Não estava claro se a umidade passa a ser enviada. | O texto informa que as 10 grandezas são publicadas e que, com o BMP280, `umidade` sai como `null` e `indisponivel`; a medição exige o BME280. | Seções 1.1, 1.2.4 e 5.2.7 |
+| Avaliação da Sprint 4 (Art. 13) | O visor não diferenciava a tensão de referência da tensão medida. | Sem tensão medida, o LCD mostra `---V` e `---W`, sem a referência de 220 V. | Seção 2.4 (passo 7), Tabela 3.3 (item 6) e Tabela 5.2 |
+| Avaliação da Sprint 4 (Art. 13) | Havia duas instruções incompatíveis para `4.WiFi: SEM REDE`. | Instrução única: não desligar o nó e aguardar a conexão em segundo plano. | Tabela 3.3 (item 3) e Seção 5.1.1 |
+| Avaliação da Sprint 4 (Art. 15) | O descarte citava o SCT-013-000, tinha limites de vida útil pouco claros e misturava hardware e software. | Referência corrigida para o SCT-013-030, limites das estimativas declarados, instrução para apagar a flash do ESP32 e revogar as credenciais, confirmação prévia de aceitação pelo recebedor e separação entre componentes físicos e software. | Seção 6 e [levantamento de descarte](outros/levantamento_materiais_vida_util_descarte.md) |
+| Revisão final (#240) | O link da referência `[9]` (Hirose U.FL) retornava 404, e o medidor ultrassônico azul do vídeo de demonstração precisava de nota de escopo. | URL atualizada para `https://www.hirose.com/en/product/series/U.FL` e nota adicionada esclarecendo que o `TUF-2000M` é demonstrativo, independente e não conectado ao ESP32. | Seção 1.1 e Seção 6 (ref. `[9]`) |
 
 ---
 
@@ -66,9 +74,9 @@ A JLL (Jones Lang LaSalle) é uma empresa global de serviços profissionais espe
 Esta seção apresenta os recursos necessários para construir e utilizar o nó de monitoramento da solução. A subseção 1.1 identifica os componentes físicos e as ferramentas de desenvolvimento, indicando a situação de cada um. A subseção 1.2 explica como os elementos se comunicam e quais requisitos a rede do local de instalação precisa atender. A subseção 1.3 mostra a que pino do ESP32 cada componente está ligado, e a 1.4 explica, em palavras simples, os termos técnicos usados no manual.
 
 ### 1.1. Componentes Externos
-O nó de monitoramento utiliza uma placa ESP32, o pequeno computador que comanda o nó (microcontrolador), para coletar e processar dados de consumo de água e energia, de temperatura e umidade do ambiente e de vibração dos equipamentos. Ele envia pela rede Wi-Fi as medições de água, energia, temperatura e vibração para um servidor de mensagens (broker MQTT) e recebe comandos pelo mesmo caminho (Seção 1.2.4). A umidade só é enviada quando o sensor instalado for o BME280; o módulo da bancada não mede umidade. Além disso, apresenta todas as medições localmente no visor (LCD) e em duas luzes (LEDs) e as grava no cartão de memória (microSD), o que mantém o registro mesmo quando o nó fica sem rede.
+O nó de monitoramento utiliza uma placa ESP32, o pequeno computador que comanda o nó (microcontrolador), para coletar e processar dados de consumo de água e energia, de temperatura do ambiente e de vibração dos equipamentos. Ele envia as medições pela rede Wi-Fi para um servidor de mensagens (broker MQTT) e recebe comandos pelo mesmo caminho (Seção 1.2.4). **O protótipo não tem sensor físico de umidade:** o nó publica essa grandeza sem valor e marcada como indisponível, para que o sistema já esteja pronto quando houver um sensor. Além disso, apresenta todas as medições localmente no visor (LCD) e em duas luzes (LEDs) e as grava no cartão de memória (microSD), o que mantém o registro mesmo quando o nó fica sem rede.
 
-Na Sprint 4, o protótipo físico ganhou os dois sensores que faltavam: o módulo de temperatura GY-BME/BMP280 e o HW-072, que percebe a vibração de motores e bombas. Para a compra, prefira o BME280, que mede temperatura e umidade. A bancada usa o BMP280, que mede só temperatura, e por isso a umidade aparece como `--.-%` no visor. Os dois sensores funcionam com 3,3 V e são ligados direto ao ESP32, sem passar pelo conversor de nível, que continua servindo só ao LCD. O sensor de temperatura usa os mesmos dois fios de dados do LCD, e cada um responde por um "endereço" próprio, então um não atrapalha o outro. O HW-072 dá um sinal a cada tremida; o nó conta esses sinais e mostra a vibração em pulsos por segundo.
+Na Sprint 4, o protótipo físico ganhou os dois sensores que faltavam: o módulo de temperatura GY-BME/BMP280 e o HW-072, que percebe a vibração de motores e bombas. O chip instalado é o BMP280, que mede só temperatura; por isso, a umidade aparece como `--.-%` no visor. Medir a umidade exige trocar o módulo por um BME280, o que fica como próximo passo, fora do escopo desta versão. O BMP280 e o HW-072 funcionam com 3,3 V e são ligados direto ao ESP32, sem passar pelo conversor de nível, que continua servindo só ao LCD. O sensor de temperatura usa os mesmos dois fios de dados do LCD, e cada um responde por um "endereço" próprio, então um não atrapalha o outro. O HW-072 dá um sinal a cada tremida; o nó conta esses sinais e mostra a vibração em pulsos por segundo.
 
 A Tabela 1.1 registra os componentes e acessórios da montagem de bancada, com a função, a quantidade efetivamente usada, as especificações essenciais para a compra ou a substituição e a situação de cada item. Ela inclui o filtro do botão, um resistor e um capacitor que evitam que um único aperto seja contado mais de uma vez por causa da tremida do contato (filtro RC de *debounce*), e a luz que mostra a conexão (LED de conectividade). As quantidades correspondem à montagem da bancada na Sprint 4 e devem ser conferidas com o material físico antes da replicação. As Figuras 1.1 a 1.6, apresentadas após a tabela, mostram os componentes montados.
 
@@ -82,14 +90,14 @@ A Tabela 1.1 registra os componentes e acessórios da montagem de bancada, com a
 | :--- | :--- | :---: | :--- | :--- |
 | ESP32-WROOM-32U (T26-G5), 38 pinos, com antena externa | Lê os sensores, processa as medições, controla a interface local, publica a telemetria e recebe comandos. | 1 | DevKitC V4; Wi-Fi 2,4 GHz; lógica de 3,3 V (máx. 3,6 V nos pinos); conector U.FL para antena de 3 dBi. | **Montado**. Conecta-se ao Wi-Fi, mede o sinal, publica as medições em JSON no broker MQTT e assina o tópico de comandos (Seção 1.2.4). |
 | Protoboard de 830 pontos | Base para montagem e interligação do circuito. | 1 | 830 pontos, com barramentos laterais de alimentação. | **Montada**; barramentos de alimentação contínuos. |
-| Sensor de temperatura e umidade BME280 (módulo GY-BME/BMP280) | Mede a temperatura e a umidade do ambiente do ativo (casa de máquinas, climatização). | 1 | −40 a 85 °C (±1 °C); 0 a 100 % UR (±3 %); alimentação de 3,3 V; I²C no endereço `0x76`; também mede pressão, que não é usada. | **Montado** na Sprint 4; ligado aos mesmos dois fios de dados do visor, nos pinos 21 e 22 da placa (barramento I²C), por 4 jumpers macho-fêmea (VIN, GND, SDA e SCL). O módulo da bancada veio com o chip BMP280, que mede só temperatura; a umidade fica como indisponível até a troca por um BME280, que o firmware reconhece automaticamente. |
+| Sensor de temperatura BMP280 (módulo GY-BME/BMP280) | Mede a temperatura do ambiente do ativo (casa de máquinas, climatização). | 1 | −40 a 85 °C (±1 °C); alimentação de 3,3 V; I²C no endereço `0x76`; também mede pressão, que não é usada. | **Montado** na Sprint 4; ligado aos mesmos dois fios de dados do visor, nos pinos 21 e 22 da placa (barramento I²C), por 4 jumpers macho-fêmea (VIN, GND, SDA e SCL). Não mede umidade, que fica como indisponível (Seção 1.2.4). |
 | Sensor de vibração HW-072 | Detecta a vibração de motores e bombas e permite calcular a taxa de disparos de vibração. | 1 | Módulo digital com saída `DO` e potenciômetro de ajuste da sensibilidade; alimentação de 3,3 V. | **Montado** na Sprint 4 no pino 27 da placa (GPIO 27), com fios próprios, por 3 jumpers macho-fêmea (VCC, GND e DO). O programa do nó (*firmware*) conta cada disparo na hora em que ele acontece e informa a vibração em pulsos por segundo. Para medir a vibração real, o módulo deve ser fixado rigidamente à carcaça do equipamento. |
 | Sensor de fluxo YF-S201 | Mede o fluxo e o volume de água por pulsos. | 1 | Rosca de 1/2"; 1 a 30 L/min; 450 pulsos por litro (f = 7,5 × Q); alimentação de 5 V. | **Montado**; alimentado em 5 V, com divisor resistivo para adequar o sinal a 3,3 V (GPIO 25). |
 | Transformador de corrente SCT-013-030 | Mede corrente elétrica de forma não invasiva. | 1 | 0 a 30 A na entrada para 0 a 1 V na saída; resistor de carga interno; plugue P2. | **Montado**; abraça somente um condutor do circuito (GPIO 34). |
 | Conector jack P2 fêmea estéreo de 3,5 mm | Conecta o SCT-013-030 à malha de medição. | 1 | 3,5 mm, estéreo. | **Montado**. |
 | Módulo de tensão AC LM358 / ZMPT101B | Mede a forma de onda da tensão para o cálculo de potência e consumo elétrico. | 1 | Entrada de 0 a 250 V AC isolada por transformador; saída analógica centrada em 1,65 V; alimentação de 3,3 V. | **Montado** (GPIO 35). |
 | Display LCD 16×2 com interface I²C | Exibe medições e telas de diagnóstico do nó. | 1 | 16 colunas × 2 linhas; módulo PCF8574; alimentação de 5 V; I²C no endereço `0x27`. | **Montado**; ligado ao ESP32 pelo conversor de nível lógico. |
-| Conversor de nível lógico bidirecional de 4 canais | Adapta os níveis de 3,3 V e 5 V entre ESP32 e LCD. | 1 | 4 canais bidirecionais, 3,3 V ↔ 5 V. | **Montado**; atende apenas ao LCD, pois o BME280 e o HW-072 operam em 3,3 V. |
+| Conversor de nível lógico bidirecional de 4 canais | Adapta os níveis de 3,3 V e 5 V entre ESP32 e LCD. | 1 | 4 canais bidirecionais, 3,3 V ↔ 5 V. | **Montado**; atende apenas ao LCD, pois o BMP280 e o HW-072 operam em 3,3 V. |
 | LED RGB difuso de 5 mm, cátodo comum | Sinaliza a severidade das medições. | 1 | 5 mm, difuso, cátodo comum. | **Montado**; usa três resistores de 220 Ω (cores na Tabela 1.2.1). |
 | LED vermelho de conectividade, 5 mm | Sinaliza o estado da conexão do nó com a rede e o broker. | 1 | 5 mm, difuso, vermelho. | **Montado** no GPIO 26; usa resistor limitador de 220 Ω (estados na Tabela 1.2.1). |
 | Botão tátil de 6×6 mm | Permite alternar as telas do LCD e avançar o diagnóstico de inicialização. | 1 | 6 × 6 × 5 mm, normalmente aberto. | **Montado** no pino 32 da placa (GPIO 32), com um resistor de 10 kΩ e um capacitor de 2,2 µF que filtram a tremida do contato (filtro RC de *debounce*). |
@@ -98,20 +106,21 @@ A Tabela 1.1 registra os componentes e acessórios da montagem de bancada, com a
 | Capacitor eletrolítico de 10 µF | Desacopla a referência DC de 1,65 V da malha do SCT-013-030. | 1 | 10 µF; qualquer tensão nominal a partir de 25 V (25 V na bancada). | **Montado**; a lista de materiais do projeto cota o modelo de 50 V, equivalente nesta aplicação de 3,3 V. |
 | Capacitor eletrolítico de 2,2 µF | Compõe o filtro do botão, que ignora a tremida do contato (*debounce*). | 1 | 2,2 µF, 50 V. | **Montado**; com o resistor de 10 kΩ, faz cada toque contar uma vez só. |
 | Jumpers macho-macho (M-M) | Interligam os componentes nos pontos da protoboard. | 15 | 20 cm. | **Montados**, conforme a lista de materiais; incluem as ligações do filtro RC e do LED de conectividade. |
-| Jumpers macho-fêmea (M-F) | Conectam módulos externos à protoboard. | 20 | 20 cm. | **Montados**: 4 para o LCD, 6 para o módulo MicroSD, 3 para o módulo de tensão, 4 para o BME280 e 3 para o HW-072. |
+| Jumpers macho-fêmea (M-F) | Conectam módulos externos à protoboard. | 20 | 20 cm. | **Montados**: 4 para o LCD, 6 para o módulo MicroSD, 3 para o módulo de tensão, 4 para o BMP280 e 3 para o HW-072. |
 | Módulo leitor MicroSD SPI | Grava localmente os dados em arquivo CSV. | 1 | Interface SPI; alimentação de 3,3 V. | **Montado**. |
 | Cartão microSDHC de 32 GB | Armazena localmente os dados registrados pelo nó. | 1 | 32 GB, classe 10, UHS-I, formatado em FAT32 (mínimo exigido: 4 GB). | **Montado**. |
 | Fonte de alimentação 5 V / 2 A com saída micro-USB | Alimenta a placa e a montagem. | 1 | 5 V, 2 A (mínimo exigido: 5 V / 1 A). | **Utilizada** na bancada. |
 | Cabo USB com conector micro-USB | Alimenta o ESP32 e permite gravação do firmware e comunicação serial. | 1 | Micro-USB com linhas de dados, 2 m. | **Utilizado** na bancada. |
-| Arduino IDE, pacote ESP32 para Arduino e bibliotecas listadas em `src/firmware/libraries.txt` | Permitem compilar e gravar o firmware executado pelo microcontrolador. | - | Inclui LiquidCrystal I2C, PubSubClient, Adafruit BME280, Adafruit BMP280 e Adafruit Unified Sensor. | **Utilizados**. |
+| Arduino IDE, pacote ESP32 para Arduino e bibliotecas da Tabela 4.1 | Permitem compilar e gravar o firmware executado pelo microcontrolador. | - | Inclui LiquidCrystal I2C, PubSubClient, Adafruit BME280, Adafruit BMP280 e Adafruit Unified Sensor. | **Utilizados**. |
 | Wokwi | Simula o circuito para validar a lógica antes da montagem física. | - | Simulador on-line. | **Utilizado** na etapa de simulação. |
-| Broker MQTT EMQX Cloud (plano *Serverless*) | Recebe as medições publicadas pelo nó e entrega a ele os comandos enviados pelo painel. | - | TLS na porta 8883 (nó) e WebSocket seguro na porta 8084 (painel). | **Utilizado** na bancada (Seção 1.2.4). |
-| Painel web de bancada (`src/dashboard/index.html`) | Mostra as leituras e o estado do nó a distância e envia comandos, conectado direto ao broker. | - | Página HTML aberta no navegador, sem servidor próprio. | **Utilizado** como ferramenta de teste na bancada. |
+| Broker MQTT EMQX Cloud (plano *Serverless*) | Recebe as medições publicadas pelo nó e entrega a ele os comandos enviados pelo painel. | - | TLS na porta 8883 (nó e *backend*). | **Utilizado** na bancada (Seção 1.2.4). |
 | Aplicação web: *backend* (`src/backend`) e painel (`src/frontend`) | Recebe as leituras pelo broker, guarda o histórico, gera os alertas e mostra tudo aos usuários; envia os comandos ao nó. | - | *Backend* em Node.js com banco SQLite; painel em React aberto no navegador (Seções 1.2.5 e 4.6). | **Utilizada** na bancada; roda em um computador da equipe. O nó continua medindo e gravando no microSD mesmo sem ela. |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026), com base no esquema da bancada e na lista de materiais do projeto.</sup>
 </div>
+
+> **Nota sobre o vídeo de demonstração:** no vídeo da prova de conceito aparece também o medidor ultrassônico azul **TUF-2000M** (*Ultrasonic Flow/Heat Meter*, *clamp-on*), preso externamente à tubulação em paralelo ao YF-S201. Ele é opcional e demonstrativo, possui alimentação própria e leitura apenas no visor local, **não** faz parte da montagem elétrica deste manual e **não** é lido pelo ESP32 nesta versão.
 
 #### Registro fotográfico dos componentes
 A Figura 1.1 apresenta todos os componentes externos do nó lado a lado, o que ajuda a conferir o material antes da montagem. Na parte superior está o cabo de força, que leva a tensão da rede ao módulo ZMPT101B; à esquerda, o transformador de corrente SCT-013-030 com seu cabo e o conector P2; no centro, a protoboard com o ESP32 e os componentes discretos; e, à direita, o sensor de fluxo YF-S201, o display LCD 16×2 e o cabo USB de alimentação e gravação.
@@ -174,7 +183,7 @@ A Figura 1.5 mostra o display LCD 16×2 com o módulo I²C soldado na parte tras
 
 </div>
 
-As Figuras 1.1 a 1.5 registram a montagem da Sprint 3. A Figura 1.6 mostra os dois sensores incluídos no protótipo físico da Sprint 4: no canto inferior esquerdo, o módulo HW-072 (vibração), com o LED indicador aceso, ligado por 3 jumpers macho-fêmea ao 3,3 V, ao GND e ao pino 27 da placa; no canto inferior direito, o módulo de temperatura GY-BME/BMP280, ligado por 4 jumpers macho-fêmea ao 3,3 V, ao GND e aos pinos 21 e 22 da placa (SDA e SCL), os mesmos usados pelo visor LCD. Na instalação definitiva, o BME280 deve ficar exposto ao ar do ambiente monitorado, longe de fontes de calor como o próprio regulador do ESP32, e o HW-072 deve ser parafusado ou colado à carcaça do motor ou da bomba, porque uma fixação frouxa amortece a vibração e distorce a leitura.
+As Figuras 1.1 a 1.5 registram a montagem da Sprint 3. A Figura 1.6 mostra os dois sensores incluídos no protótipo físico da Sprint 4: no canto inferior esquerdo, o módulo HW-072 (vibração), com o LED indicador aceso, ligado por 3 jumpers macho-fêmea ao 3,3 V, ao GND e ao pino 27 da placa; no canto inferior direito, o módulo de temperatura GY-BME/BMP280, ligado por 4 jumpers macho-fêmea ao 3,3 V, ao GND e aos pinos 21 e 22 da placa (SDA e SCL), os mesmos usados pelo visor LCD. Na instalação definitiva, o sensor de temperatura deve ficar exposto ao ar do ambiente monitorado, longe de fontes de calor como o próprio regulador do ESP32, e o HW-072 deve ser parafusado ou colado à carcaça do motor ou da bomba, porque uma fixação frouxa amortece a vibração e distorce a leitura.
 
 <div align="center">
 
@@ -194,9 +203,9 @@ Os sensores e periféricos estão ligados ao ESP32 por fios, sem uso da rede. O 
 
 **Dois fios de dados compartilhados (barramento I²C).** O visor LCD e o sensor de temperatura usam os mesmos dois fios de dados, ligados aos pinos 21 e 22 da placa (SDA, que leva os dados, e SCL, que marca o ritmo). Cada aparelho responde só ao seu próprio número de identificação (endereço, listado na Tabela 1.2.1), e o programa do nó encontra os dois sozinho, então um não atrapalha o outro. O sensor de vibração HW-072 não usa esses fios: ele fica no pino 27 e manda um sinal a cada tremida; o programa conta esses sinais e calcula a vibração em pulsos por segundo. Para que os fios de dados e os sensores funcionem:
 
-* **Níveis de tensão (RNF21):** o BME280 e o HW-072 são alimentados em 3,3 V e ligados direto aos pinos do ESP32. Só o LCD, que trabalha em 5 V, passa pela plaquinha que adapta 3,3 V e 5 V (conversor de nível lógico). Nunca ligue um sensor ao lado de 5 V dessa plaquinha.
-* **Troca do sensor de temperatura:** o programa do nó procura o sensor nos dois endereços usados pelos fabricantes e reconhece automaticamente se o chip é um BME280 (temperatura e umidade) ou um BMP280 (só temperatura). Por isso, módulos de outros fabricantes funcionam sem ajuste. O módulo da bancada usa o chip BMP280; com ele, a umidade aparece como indisponível.
-* **Comprimento dos fios:** os dois fios de dados funcionam bem só em distâncias curtas. Mantenha os jumpers do BME280 com até 20 cm, como na bancada. O HW-072, por ter saída digital simples, tolera fios um pouco mais longos para ser fixado no equipamento, mas um fio solto ou muito longo capta ruído; nesse caso, o firmware marca a leitura de vibração como inválida.
+* **Níveis de tensão (RNF21):** o BMP280 e o HW-072 são alimentados em 3,3 V e ligados direto aos pinos do ESP32. Só o LCD, que trabalha em 5 V, passa pela plaquinha que adapta 3,3 V e 5 V (conversor de nível lógico). Nunca ligue um sensor ao lado de 5 V dessa plaquinha.
+* **Troca do sensor de temperatura:** o programa do nó procura o sensor nos dois endereços usados pelos fabricantes e reconhece automaticamente se o chip é um BME280 (temperatura e umidade) ou um BMP280 (só temperatura). Por isso, módulos de outros fabricantes funcionam sem ajuste. O protótipo usa o BMP280; com ele, a umidade aparece como indisponível.
+* **Comprimento dos fios:** os dois fios de dados funcionam bem só em distâncias curtas. Mantenha os jumpers do BMP280 com até 20 cm, como na bancada. O HW-072, por ter saída digital simples, tolera fios um pouco mais longos para ser fixado no equipamento, mas um fio solto ou muito longo capta ruído; nesse caso, o firmware marca a leitura de vibração como inválida.
 * **Falha de um sensor:** se um sensor não responder, a grandeza dele fica em branco no arquivo CSV do microSD e, nas grandezas publicadas por MQTT, é enviada com `valor` nulo e `qualidade` `indisponivel`, nunca como zero (RN12). As demais medições continuam funcionando.
 
 <div align="center">
@@ -211,7 +220,7 @@ Os sensores e periféricos estão ligados ao ESP32 por fios, sem uso da rede. O 
 | Transformador de corrente SCT-013-030 | Sinal analógico (ADC1) | GPIO 34 | Sinal deslocado para a referência de 1,65 V. |
 | Módulo de tensão ZMPT101B / LM358 | Sinal analógico (ADC1) | GPIO 35 | Usa um dos pinos de leitura analógica que continuam funcionando com o Wi-Fi ligado (ADC1). |
 | Display LCD 16×2 | Barramento I²C (comunicação por 2 fios: dados e relógio) | GPIO 21 (SDA) e GPIO 22 (SCL) | Endereço `0x27` (ou `0x3F`, detectado automaticamente); passa pelo conversor de nível lógico, pois opera em 5 V. |
-| Sensor de temperatura e umidade BME280 | Barramento I²C (o mesmo do LCD) | GPIO 21 (SDA) e GPIO 22 (SCL) | Endereço `0x76` (ou `0x77`, detectado automaticamente); alimentado em 3,3 V e ligado direto ao ESP32. Mede temperatura (°C) e umidade (%); com o chip BMP280 da bancada, a umidade fica indisponível. |
+| Sensor de temperatura BMP280 | Barramento I²C (o mesmo do LCD) | GPIO 21 (SDA) e GPIO 22 (SCL) | Endereço `0x76` (ou `0x77`, detectado automaticamente); alimentado em 3,3 V e ligado direto ao ESP32. Mede só temperatura (°C); a umidade fica indisponível. |
 | Sensor de vibração HW-072 | Entrada digital, com cada pulso contado na hora (interrupção) | GPIO 27 | Alimentado em 3,3 V e ligado direto ao ESP32. Cada disparo da saída `DO` é contado, e a vibração é informada em pulsos por segundo. |
 | Módulo leitor MicroSD | Comunicação rápida por 4 fios (SPI) | GPIO 5, 18, 19 e 23 (função de cada fio na Tabela 2.3) | Grava uma linha por segundo no arquivo CSV com as medições. |
 | Botão de troca de telas | Entrada digital | GPIO 32 | Um resistor de 10 kΩ e um capacitor de 2,2 µF filtram a tremida do contato (filtro RC de *debounce*), para que cada toque troque uma única tela. |
@@ -262,14 +271,14 @@ Subsolos e casas de máquinas têm concreto e estruturas metálicas que enfraque
 7. Com o nó conectado, confira no painel web o cartão **Sinal Wi-Fi (RSSI)**. Ele recebe o mesmo valor publicado pelo nó (grandeza `rssi`) e usa as mesmas faixas da Tabela 1.2.2, o que permite acompanhar o sinal a distância depois da instalação, sem abrir o LCD.
 
 #### 1.2.4. Comunicação com o broker MQTT sobre TLS (RF006, RNF15 e RNF23)
-O firmware publica as medições em um broker MQTT pela conexão Wi-Fi e recebe comandos pelo mesmo broker, conforme a arquitetura da Seção 3.3.5 da documentação do projeto. Na bancada, o broker é o EMQX Cloud (plano *Serverless*). Ele atende ao nó, ao *backend* da aplicação web (Seção 1.2.5) e ao painel web de bancada (`src/dashboard/index.html`), usado como ferramenta de teste; cada um usa usuário e senha próprios. Os parâmetros da comunicação são:
+O firmware publica as medições em um broker MQTT pela conexão Wi-Fi e recebe comandos pelo mesmo broker, conforme a arquitetura da Seção 3.3.5 da documentação do projeto. Na bancada, o broker é o EMQX Cloud (plano *Serverless*). Ele atende ao nó e ao *backend* da aplicação web (Seção 1.2.5), cada um com usuário e senha próprios. Os parâmetros da comunicação são:
 
-* **Transporte e porta:** MQTT 3.1.1 sobre TLS 1.2 ou superior, na porta 8883 (RNF15), com usuário e senha próprios de cada dispositivo (RN19) e *keepalive* de 15 s. O painel de bancada usa WebSocket seguro (`wss`) na porta 8084, caminho `/mqtt`, com um usuário próprio, diferente do usuário do nó. A porta 1883, sem TLS, é admitida apenas como plano B, em um broker Mosquitto local de bancada. **Esse plano B não atende ao RNF15**, porque as mensagens e as senhas trafegam sem criptografia, e não deve ser usado na implantação.
+* **Transporte e porta:** MQTT 3.1.1 sobre TLS 1.2 ou superior, na porta 8883 (RNF15), com usuário e senha próprios de cada dispositivo (RN19) e *keepalive* de 15 s. A porta 1883, sem TLS, é admitida apenas como plano B, em um broker Mosquitto local de bancada. **Esse plano B não atende ao RNF15**, porque as mensagens e as senhas trafegam sem criptografia, e não deve ser usado na implantação.
 * **Sincronização de horário:** o nó consulta os servidores NTP `pool.ntp.org` e `time.google.com` (UDP, porta 123) para gerar o `timestamp` em UTC, no formato ISO 8601. O campo `ts_confiavel` indica se o relógio já foi sincronizado (RF002 e RN02).
 * **Intervalo de publicação:** uma mensagem por grandeza a cada 5 s (padrão), ajustável de 1 a 60 s, sem reiniciar o nó, pelo comando `intervalo_publicacao` (RF030).
 * **Qualidade de serviço (QoS):** as leituras periódicas são publicadas em QoS 0, isto é, sem confirmação de entrega, porque a biblioteca PubSubClient usada no ESP32 só publica nesse nível; por isso, o nó grava uma linha por segundo no microSD, que funciona como cópia local das leituras. O status `offline` (*Last Will*) usa QoS 1 com retenção, e o tópico de comandos é assinado em QoS 1, o que faz o broker reentregar o comando até o nó confirmar o recebimento.
 * **Tópicos (RF006):**
-  * **Telemetria (publicação):** `jll/{propriedade}/{device_id}/{grandeza}`, por exemplo `jll/prop-01/ESP32-T26-G05/vazao`. As 9 grandezas publicadas são `vazao`, `volume_acumulado`, `corrente`, `tensao`, `potencia_aparente`, `consumo_acumulado`, `rssi`, `temperatura` (°C) e `vibracao` (pulsos por segundo). A umidade não é publicada: o módulo BMP280 da bancada não a mede, e ela aparece como indisponível só no LCD e no CSV do microSD. Os limites de alerta de temperatura e vibração ainda serão definidos com a JLL; até lá, essas duas grandezas não geram alerta (RN06).
+  * **Telemetria (publicação):** `jll/{propriedade}/{device_id}/{grandeza}`, por exemplo `jll/prop-01/ESP32-T26-G05/vazao`. As 10 grandezas publicadas são `vazao`, `volume_acumulado`, `corrente`, `tensao`, `potencia_aparente`, `consumo_acumulado`, `rssi`, `temperatura` (°C), `umidade` (%) e `vibracao` (pulsos por segundo). Como o protótipo não tem sensor de umidade (Seção 1.1), `umidade` sai sempre com `valor` nulo (`null`) e `qualidade` `indisponivel`, nunca como zero (RN12). Assim, o formato das mensagens não muda quando um BME280 for instalado. Os limites de alerta de temperatura e vibração ainda serão definidos com a JLL; até lá, essas duas grandezas não geram alerta (RN06).
   * **Status do nó e *Last Will* (publicação retida, RF014):** `jll/{propriedade}/{device_id}/status`. O nó publica `online` ao se conectar e registra `offline` como *Last Will*, que o broker publica se o nó perder a conexão de forma abrupta. A falta de leituras é outra verificação, feita pelo *backend* (RF043 e RN11, Seção 1.2.5).
   * **Comandos remotos (assinatura, RF030 e RF031):** `jll/{propriedade}/{device_id}/cmd`. O nó assina esse tópico a cada conexão e aceita dois comandos em JSON:
     * `{"comando":"intervalo_publicacao","valor":10}` muda o intervalo de publicação para 10 s (valores inteiros de 1 a 60);
@@ -277,15 +286,15 @@ O firmware publica as medições em um broker MQTT pela conexão Wi-Fi e recebe 
 
     Qualquer outro formato é recusado e registrado no Monitor Serial com o motivo (por exemplo, `[CMD REJEITADO] valor fora da faixa ou invalido`), sem alterar o funcionamento do nó.
 * **Campos do JSON publicado (RNF23, RF005 e RN04):** `device_id`, `sensor_id`, `grandeza`, `valor` (ou `null` quando a leitura é inválida ou indisponível, nunca zero, RN12), `unidade`, `timestamp`, `ts_confiavel`, `qualidade` (`valida`, `invalida` ou `indisponivel`), `origem` (`bancada_fisica`) e `reenviada` (`false`).
-* **Credenciais:** no nó, o endereço do broker, a porta, o usuário e a senha ficam no arquivo `secrets.h`, fora do código versionado (RF006 e RNF12). Use credenciais diferentes para o nó, para o painel de bancada e para o *backend* (RN19), de modo que a senha de um não dê acesso como os outros.
+* **Credenciais:** no nó, o endereço do broker, a porta, o usuário e a senha ficam no arquivo `secrets.h`, fora do código versionado (RF006 e RNF12). Use credenciais diferentes para o nó e para o *backend* (RN19), de modo que a senha de um não dê acesso como os outros.
 * **Rede do local:** a rede Wi-Fi do prédio precisa permitir que o nó acesse o broker na porta 8883 e os servidores NTP na porta 123. Redes que exigem login por página web (*captive portal*) não são compatíveis com o ESP32 sem configuração adicional. As portas usadas pelos demais componentes estão na Tabela 1.2.4.
-* **Reconexão:** se a sessão com o broker cair, o nó a restabelece automaticamente, com espera crescente de 5 s a 60 s entre as tentativas, assina de novo o tópico de comandos e continua gravando as leituras no MicroSD.
+* **Reconexão:** se a sessão com o broker cair, o nó a restabelece automaticamente, com espera crescente de 5 s a 60 s entre as tentativas, assina de novo o tópico de comandos e continua gravando as leituras no MicroSD. Enquanto está sem conexão, ele guarda na memória as últimas 60 leituras (cerca de 30 s no intervalo padrão) e as publica quando a sessão volta; só nessas o campo `reenviada` sai como `true`.
 
 #### 1.2.5. Comunicação com a aplicação web (*backend* e *frontend*)
-Na Sprint 4, a solução ganhou uma aplicação web que substituirá o painel de bancada como interface dos usuários da JLL. Ela tem duas partes:
+Na Sprint 4, a solução ganhou uma aplicação web, que é a interface dos usuários da JLL. Na Sprint 5, ela substituiu o painel de bancada usado nos testes. A aplicação tem duas partes:
 
 * **Backend** (`src/backend`): serviço em Node.js que se conecta ao broker como cliente MQTT com TLS, recebe as mensagens do nó, valida cada leitura, a grava em um banco de dados SQLite, gera os alertas e oferece uma API REST (interface por requisições HTTP com respostas em JSON) para o *frontend* consultar os dados e enviar comandos.
-* **Frontend** (`src/frontend`): painel em React, aberto no navegador, com leituras em tempo real, gráficos de histórico, lista de alertas com registro de ciência e envio do comando de intervalo de publicação. Sem o endereço da API configurado (Seção 4.6), ele funciona com dados simulados e avisa isso no topo da tela.
+* **Frontend** (`src/frontend`): painel em React, aberto no navegador, com leituras em tempo real, gráficos de histórico, lista de alertas com registro de ciência e envio do comando de intervalo de publicação. Sem o endereço da API configurado (Seção 4.6), o painel em desenvolvimento (`npm run dev`) usa dados simulados e avisa isso no topo da tela, e o painel publicado mostra só uma tela pedindo essa configuração.
 
 O nó **não se comunica diretamente com a aplicação web**: ele continua falando apenas com o broker, como descrito na Seção 1.2.4. O caminho completo de uma leitura e de um comando aparece na Figura 1.7 e é descrito nos passos logo abaixo dela.
 
@@ -319,8 +328,7 @@ As interfaces entre as partes e a situação atual de cada uma estão resumidas 
 | *Backend* ↔ broker EMQX Cloud | MQTT sobre TLS, porta 8883; filtro `jll/#` | Leituras e status do nó (entrada); comandos para `.../cmd` (saída) | **Implementado**; o *backend* assina `jll/#` com usuário próprio (configurado no `.env`: `MQTT_BROKER_URL`, `MQTT_USERNAME`, `MQTT_PASSWORD`, `MQTT_TOPIC_FILTER`), grava as leituras e publica os comandos no tópico `.../cmd` com QoS 1. |
 | *Backend* ↔ banco de dados | Arquivo local SQLite em modo WAL (sem rede) | Dispositivos, sensores, leituras, mensagens rejeitadas, alertas e comandos | **Implementado**; o banco já tem cadastrados o nó `ESP32-T26-G05` e as dez grandezas, incluindo `temperatura`, `umidade` e `vibracao` (esta em pulsos por segundo, a unidade do HW-072). |
 | *Frontend* → *backend* | HTTP com mensagens em JSON (API REST); porta 3001 por padrão | Última leitura de cada grandeza, histórico, alertas, ciência de alertas e comandos | **Implementado no *backend***: `GET /health`, `GET /api/devices/:id/latest` (última leitura), `GET /api/devices/:id/readings` (histórico), `GET /api/alerts`, `POST /api/alerts/:id/ack` (ciência), `GET` e `POST /api/devices/:id/commands`, `GET /api/stream` (atualização em tempo real por SSE), login e rotas de propriedades. **Integrado no *frontend***: login, tempo real (`/latest` e SSE), histórico, alertas, ciência de alertas e envio do comando de intervalo usam a API quando `VITE_API_URL` está preenchida (Seção 4.6). O *backend* também já guarda o perfil do prédio (`GET` e `PUT /api/properties/:id/profile`). **Pendente no *frontend***: ligar a aba **Prédio** a essa rota; os relatórios de sustentabilidade, os comentários e o chat continuam com dados simulados. |
-| Navegador → *frontend* | HTTP; porta 5173 no ambiente de desenvolvimento | Páginas e scripts do painel | **Implementado**; sem a variável `VITE_API_URL`, o painel usa dados simulados e mostra a etiqueta "dados simulados" no topo. |
-| Painel de bancada → broker | MQTT sobre WebSocket seguro (`wss`), porta 8084, caminho `/mqtt` | Leituras e status (entrada); comandos (saída) | **Utilizado** como ferramenta de teste na bancada. |
+| Navegador → *frontend* | HTTP; porta 5173 no ambiente de desenvolvimento | Páginas e scripts do painel | **Implementado**; sem a variável `VITE_API_URL`, o `npm run dev` usa dados simulados e mostra a etiqueta "dados simulados" no topo, e o painel publicado mostra uma tela pedindo a configuração. |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026), com base no código de <code>src/backend</code> e <code>src/frontend</code>.</sup>
@@ -344,7 +352,6 @@ As interfaces entre as partes e a situação atual de cada uma estão resumidas 
 | Navegador do usuário | Servidor do *backend* | HTTP - TCP 3001 (padrão) | Consultar dados e enviar comandos pela API. |
 | Navegador do usuário | Servidor do *frontend* | HTTP - TCP 5173 (desenvolvimento) | Carregar o painel. |
 | Navegador do usuário | Proxy reverso com HTTPS (Seção 4.6.5) | HTTPS - TCP 443 | Carregar o painel e acessar a API por um único endereço criptografado, no lugar das portas 3001 e 5173. |
-| Navegador do painel de bancada | Broker EMQX Cloud | WebSocket seguro - TCP 8084 | Testes de bancada. |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
@@ -365,7 +372,7 @@ Esta subseção mostra a que pino do ESP32 cada componente está ligado e quais 
 
 </div>
 
-A Tabela 1.3 apresenta a mesma pinagem coluna por coluna, com o condicionamento de sinal de cada ligação. Ela segue as constantes de pinos definidas no firmware (`src/firmware/teste_agua_lcd_rgb/teste_agua_lcd_rgb.ino`); se um componente mudar de pino, o firmware e esta tabela devem ser atualizados juntos.
+A Tabela 1.3 apresenta a mesma pinagem coluna por coluna, com o condicionamento de sinal de cada ligação. Ela segue as constantes de pinos definidas no firmware (`src/firmware/teste_agua_lcd_rgb/config.h`); se um componente mudar de pino, o firmware e esta tabela devem ser atualizados juntos.
 
 <div align="center">
 
@@ -610,7 +617,7 @@ O sensor de temperatura usa os mesmos dois fios de dados do LCD (barramento I²C
 3. **`SDA`** ao furo **`f14`** do bloco superior (**GPIO 21**).
 4. **`SCL`** ao furo **`f17`** do bloco superior (**GPIO 22**).
 
-O módulo da bancada usa o chip BMP280, que mede apenas temperatura; a umidade aparece como indisponível. Se ele for trocado por um BME280, que também mede umidade, a ligação é a mesma e o programa do nó reconhece o novo chip automaticamente. Posicione o sensor longe do ESP32 e do regulador de tensão, que aquecem durante o funcionamento e alterariam a leitura.
+O módulo usa o chip BMP280, que mede apenas temperatura; a umidade aparece como indisponível. Em uma versão futura com o BME280, que também mede umidade, a ligação é a mesma, e o programa do nó reconhece o novo chip automaticamente. Posicione o sensor longe do ESP32 e do regulador de tensão, que aquecem durante o funcionamento e alterariam a leitura.
 
 #### Etapa 6: Sensor de vibração (HW-072)
 
@@ -749,9 +756,9 @@ Antes de ligar o nó pela primeira vez, siga a sequência abaixo. Ela energiza p
 2. **Teste de curto.** Com o multímetro na escala de continuidade, encoste as pontas na linha +5 V e na linha GND e, depois, na linha +3,3 V e na linha GND. O multímetro **não deve apitar**. Se apitar, há um curto: localize-o antes de prosseguir.
 3. **Primeira energização, só em baixa tensão.** Com o cabo de força do módulo de tensão **fora da tomada**, conecte o cabo USB ao ESP32 (pelo computador ou pela fonte de 5 V / 2 A). Se algum componente esquentar, apresentar cheiro de queimado ou se o LED de alimentação do ESP32 não acender, desconecte o cabo imediatamente e revise a montagem.
 4. **Medição das tensões.** Com o multímetro na escala de tensão contínua, meça entre cada barramento e o GND. A linha +5 V deve marcar entre 4,7 V e 5,2 V e a linha +3,3 V, entre 3,2 V e 3,4 V. Meça também o ponto médio da malha do SCT-013-030, que deve ficar perto de 1,65 V.
-5. **Autodiagnóstico do firmware.** Com o programa gravado (*firmware*, Seção 4), o nó executa uma sequência de verificações no LCD na inicialização, e cada toque no botão avança para o próximo item: cartão MicroSD (`1.Cartao SD: OK!`), sensor de água (`2.Agua YF-S201`), sensores de energia (`3.SCT+LM358: OK!`) e Wi-Fi (`4.WiFi Validado!`). Se aparecer `1.SD: NAO DETECT` ou `3.ERRO ENERGIA!`, desligue o nó e revise as ligações da Etapa 10 ou das Etapas 2 e 3, respectivamente. A tela de mensagens da Arduino IDE (Monitor Serial, em 115200 baud) informa também se o sensor de temperatura foi encontrado.
-6. **Sensores de temperatura e de vibração.** Depois do autodiagnóstico, toque no botão até chegar à tela de ambiente do LCD. A linha de cima mostra a temperatura e a umidade (por exemplo, `T:27.6C U:--.-%`; com o chip BMP280 da bancada, a umidade aparece como `--.-%`), e a de baixo, o estado da vibração (por exemplo, `Vib:NORM  0.0Hz`). Toque levemente o HW-072: o estado deve mudar para `LEVE` ou `ALTA`. Se a temperatura aparecer como `--.-C` ou a vibração como `Vib:ERRO (P27)!`, desligue o nó e revise as Etapas 5 e 6.
-7. **Conexão à rede elétrica.** Só depois que todos os itens anteriores estiverem corretos, conecte o cabo de força do módulo de tensão à tomada, sem tocar nos bornes. A tela de energia do LCD deve passar a mostrar a tensão da rede (cerca de 127 V ou 220 V, conforme o local).
+5. **Autodiagnóstico do firmware.** Com o programa gravado (*firmware*, Seção 4), o nó executa uma sequência de verificações no LCD na inicialização. Cada tela avança sozinha em 2 s, e um toque no botão adianta; para ler com calma, use o modo diagnóstico (Seção 5.1.1). Os itens são: cartão MicroSD (`1.Cartao SD: OK!`), sensor de água (`2.Agua YF-S201`), sensores de energia (`3.SCT+LM358: OK!`) e Wi-Fi (`4.WiFi Validado!`). Se aparecer `1.SD: NAO DETECT` ou `3.ERRO ENERGIA!`, desligue o nó e revise as ligações da Etapa 10 ou das Etapas 2 e 3, respectivamente. Com `4.WiFi: SEM REDE`, não desligue o nó: ele continua tentando conectar (Seção 5.1.1). A tela de mensagens da Arduino IDE (Monitor Serial, em 115200 baud) informa também se o sensor de temperatura foi encontrado.
+6. **Sensores de temperatura e de vibração.** Depois do autodiagnóstico, toque no botão até chegar à tela de ambiente do LCD. A linha de cima mostra a temperatura e a umidade, que aparece sempre como `--.-%`, porque o protótipo não a mede (por exemplo, `T:27.6C U:--.-%`), e a de baixo, o estado da vibração (por exemplo, `Vib:NORM  0.0Hz`). Toque levemente o HW-072: o estado deve mudar para `LEVE` ou `ALTA`. Se a temperatura aparecer como `--.-C` ou a vibração como `Vib:ERRO (P27)!`, desligue o nó e revise as Etapas 5 e 6.
+7. **Conexão à rede elétrica.** Só depois que todos os itens anteriores estiverem corretos, conecte o cabo de força do módulo de tensão à tomada, sem tocar nos bornes. Na tela de energia do LCD, os traços `---V` e `---W` devem dar lugar à tensão medida (perto de `127V` ou `220V`, conforme o local) e à potência. Os traços indicam que nenhuma tensão está sendo medida: se continuarem, confira se a tomada tem energia. O nó nunca mostra uma tensão estimada.
 
 Com a montagem conferida, o nó está pronto para ser configurado (Seção 4) e instalado no local definitivo (Seção 3). As mensagens de erro do LCD e suas causas mais prováveis estão na Tabela 5.3, e os demais problemas, na Seção 7.
 
@@ -776,7 +783,7 @@ Antes de levar o nó a campo, confirme com o responsável pelo edifício que o l
 | **Ponto de energia de 5 V** | Tomada de 127 V ou 220 V a até 1,5 m do ponto do nó, para a fonte de 5 V / 2 A com saída micro-USB (mínimo de 5 V / 1 A, RNF24). O módulo de tensão usa uma segunda tomada, de preferência do mesmo circuito do condutor medido pelo SCT-013-030 (Seção 3.3.2); um adaptador de duas saídas atende aos dois. | Conferir a tensão da tomada com o multímetro e se ela não é comandada por interruptor ou temporizador, que desligariam o nó. |
 | **Cobertura Wi-Fi** | Rede de 2,4 GHz com RSSI de −85 dBm ou mais no ponto exato do nó; o ideal é −67 dBm ou mais (Tabela 1.2.2 e RNF22). A rede deve liberar as portas 8883 (broker) e 123 (NTP) e não pode exigir login por página web (*captive portal*). | Seguir o procedimento da Seção 1.2.3 **antes de fixar o nó** e registrar o RSSI medido. |
 | **Proteção contra umidade** | O ponto do nó não pode ter gotejamento, respingos, condensação ou risco de alagamento. O protótipo não tem caixa de proteção própria (a protoboard e o ESP32 ficam expostos); por isso, deve ser abrigado em uma caixa plástica com tampa, acima do nível do piso e longe de ralos, registros e conexões hidráulicas. Na implantação definitiva, a exigência passa a ser a caixa IP54 (Seção 3.2). | Inspecionar o teto, as paredes e a tubulação acima do ponto e procurar manchas de infiltração e marcas de água no piso. |
-| **Temperatura e ventilação** | Ambiente sem exposição direta ao sol e afastado de saídas de ar quente, caldeiras e superfícies aquecidas, dentro da faixa de operação dos componentes (−40 °C a 85 °C para o ESP32 e o BME280). | Medir a temperatura do local com a tela de ambiente do LCD ou com um termômetro. |
+| **Temperatura e ventilação** | Ambiente sem exposição direta ao sol e afastado de saídas de ar quente, caldeiras e superfícies aquecidas, dentro da faixa de operação dos componentes (−40 °C a 85 °C para o ESP32 e o BMP280). | Medir a temperatura do local com a tela de ambiente do LCD ou com um termômetro. |
 | **Proximidade do ativo** | O nó deve ficar ao lado do ativo, porque os sensores se ligam à protoboard por cabos curtos: os jumpers dos sensores de temperatura e de vibração têm 20 cm, e os cabos do YF-S201 e do SCT-013-030 são os de fábrica. Extensões de cabo não foram validadas no protótipo. | Medir a distância entre o ponto do nó e cada ponto de acoplamento dos sensores (Seção 3.3). |
 | **Autorização e equipe** | Autorização do responsável pelo edifício. A abertura do quadro elétrico deve ser feita por profissional habilitado, conforme a NR-10, e o corte da tubulação para o sensor de água, por encanador, com o registro fechado. | Agendar a instalação com o responsável e confirmar a presença dos profissionais necessários. |
 
@@ -819,7 +826,7 @@ Acople todos os sensores com o nó **desligado** e com o cabo de força do módu
 | Transformador de corrente SCT-013-030 | Corrente (A) | Em volta de **um único condutor** (fase) do circuito do ativo, no quadro elétrico | Garra do próprio sensor, fechada até a trava | Não invasiva: não exige cortar o condutor |
 | Módulo de tensão ZMPT101B / LM358 | Tensão (V) | Tomada do mesmo circuito ou da mesma fase do condutor medido | Cabo de força com plugue | Não invasiva |
 | Sensor de fluxo YF-S201 | Vazão (L/min) e volume (L) | Trecho de tubulação de água de 1/2" que abastece o ativo | Conexões roscadas de 1/2" com fita veda-rosca | **Invasiva**: exige fechar o registro e abrir a tubulação |
-| Sensor de temperatura GY-BME/BMP280 | Temperatura (°C) e umidade (%) | Ar do ambiente do ativo, fora da caixa do nó | Abraçadeira ou fita dupla face em suporte fixo | Não invasiva |
+| Sensor de temperatura GY-BME/BMP280 | Temperatura (°C) | Ar do ambiente do ativo, fora da caixa do nó | Abraçadeira ou fita dupla face em suporte fixo | Não invasiva |
 | Sensor de vibração HW-072 | Vibração (pulsos por segundo) | Parte fixa da carcaça do motor ou da bomba | Abraçadeira ou fita dupla face de alta fixação, rente à carcaça | Não invasiva |
 
 <div align="center">
@@ -916,12 +923,12 @@ O checklist da Tabela 3.3 confirma, **no próprio local e sem ferramentas além 
 | :---: | :--- | :--- | :--- | :--- |
 | 1 | Segurança | Caixa do nó, cabos e bornes do módulo de tensão | Caixa fechada e firme; cabos presos e sem tensão; nenhum cobre aparente; quadro elétrico fechado | Retire o cabo de força da tomada e corrija antes de seguir (Seção 3.4). |
 | 2 | Alimentação | LED de alimentação do ESP32 e LCD | LED da placa aceso e LCD com caracteres legíveis | Confira a fonte, o cabo micro-USB e a tomada; se o LCD acender sem caracteres, ajuste o contraste (Etapa 7 da Seção 2.3). |
-| 3 | Autodiagnóstico | Telas de inicialização do LCD | `1.Cartao SD: OK!`, `3.SCT+LM358: OK!` e `4.WiFi Validado!` | Desligue o nó e revise as ligações indicadas na Seção 2.4, passo 5. |
+| 3 | Autodiagnóstico | Telas de inicialização do LCD | `1.Cartao SD: OK!`, `3.SCT+LM358: OK!` e `4.WiFi Validado!` | `1.SD: NAO DETECT` ou `3.ERRO ENERGIA!`: desligue o nó e revise as ligações indicadas na Seção 2.4, passo 5. `4.WiFi: SEM REDE`: **não desligue o nó**; ele entra sozinho no uso normal e continua tentando conectar. Aguarde cerca de 1 min e confira o item 4 (Seção 5.1.1). Revise a rede e a senha (Seção 4.3) só se aparecer `4.WiFi SEM SSID` ou se o nó continuar sem rede. |
 | 4 | Conectividade | LED de conectividade (vermelho) | **Aceso** fixo | **Piscando:** a rede bloqueia o broker (porta 8883); **apagado:** sem Wi-Fi. Revise a Seção 1.2.3. |
 | 5 | Sinal Wi-Fi | Tela de Wi-Fi do LCD | `WiFi:Estv` ou `WiFi:Inst`, com RSSI de −85 dBm ou mais, e `MQTT:OK` na linha de baixo | Com `WiFi:Crit` ou `WiFi Desconect.`, não deixe o nó no ponto (Seção 3.2, passo 3). |
-| 6 | Energia | Tela de energia do LCD, com o equipamento ligado | Tensão perto da nominal da tomada (cerca de 127 V ou 220 V) e corrente maior que zero | Corrente perto de 0 A: confira se a garra abraça só a fase e está travada (Seção 3.3.1). `ALERTA SCT CLIP!`: plugue P2 mal encaixado ou corrente acima de 30 A. `ERRO P35`: revise o módulo de tensão. |
+| 6 | Energia | Tela de energia do LCD, com o equipamento ligado | Tensão medida perto da nominal da tomada (`127V` ou `220V`) e corrente maior que zero | `---V` e `---W`: nenhuma tensão medida; confira se o cabo de força está na tomada e se ela tem energia. Corrente perto de 0 A: confira se a garra abraça só a fase e está travada (Seção 3.3.1). `ALERTA SCT CLIP!`: plugue P2 mal encaixado ou corrente acima de 30 A. `ERRO P35`: revise o módulo de tensão. |
 | 7 | Água | Tela de água do LCD, com uma torneira aberta e depois fechada | Vazão maior que zero com a torneira aberta, voltando a zero quando ela é fechada | Sem vazão: confira a seta do YF-S201 e o registro (Seção 3.3.3). `ERRO AGUA (P25)!`: fio solto no sensor. |
-| 8 | Ambiente | Tela de ambiente do LCD | Temperatura coerente com a do local (por exemplo, `T:27.6C`); com o chip BMP280, a umidade aparece como `--.-%` | `--.-C`: revise o sensor de temperatura (Etapa 5 da Seção 2.3). |
+| 8 | Ambiente | Tela de ambiente do LCD | Temperatura coerente com a do local (por exemplo, `T:27.6C`); a umidade aparece sempre como `--.-%`, porque o protótipo não a mede | `--.-C`: revise o sensor de temperatura (Etapa 5 da Seção 2.3). |
 | 9 | Vibração | Tela de ambiente do LCD, com o equipamento parado e depois ligado | `Vib:NORM` parado e `LEVE` ou `ALTA` com o equipamento em funcionamento | Sem mudança: fixe o HW-072 mais rente à carcaça (Seção 3.3.5). `Vib:ERRO (P27)!`: revise a ligação do sensor. |
 | 10 | LED RGB | Cor do LED RGB | **Verde** com o equipamento ligado (operação normal); **vermelho fixo** com tudo parado (repouso) | **Roxo:** falha de sensor ou botão preso; confira a tela que mostra o erro; **amarelo** ou **laranja:** vazão fora do esperado, confira se há vazamento (Tabela 1.2.1). |
 | 11 | Gravação local | Tela do SD do LCD | `SD:OK Gravando1s`, com o número de registros aumentando | `SD:ERRO SemCabo!`: desligue o nó e revise o módulo MicroSD (Etapa 10 da Seção 2.3). |
@@ -948,7 +955,7 @@ O firmware é compilado e gravado pela Arduino IDE, em um computador com Windows
 
 1. Instale a **Arduino IDE 2** a partir do site oficial do Arduino.
 2. Instale o pacote de placas do ESP32: em **Tools › Board › Boards Manager**, procure por `esp32` e instale o pacote **esp32 by Espressif Systems**. Se ele não aparecer na lista, inclua o endereço `https://espressif.github.io/arduino-esp32/package_esp32_index.json` em **File › Preferences › Additional boards manager URLs** e repita a busca<sup>[1](#ref-c1)</sup>.
-3. Instale as bibliotecas externas da Tabela 4.1 em **Tools › Manage Libraries**, procurando cada uma pelo nome. As demais bibliotecas usadas pelo firmware (`WiFi`, `WiFiClientSecure`, `Wire`, `SPI`, `SD` e `Ticker`) já vêm no pacote do ESP32. A lista completa também está em `src/firmware/libraries.txt`.
+3. Instale as bibliotecas externas da Tabela 4.1 em **Tools › Manage Libraries**, procurando cada uma pelo nome. As demais bibliotecas usadas pelo firmware (`WiFi`, `WiFiClientSecure`, `Wire`, `SPI`, `SD` e `Ticker`) já vêm no pacote do ESP32.
 4. Conecte o ESP32 ao computador pelo cabo micro-USB, que precisa ter linhas de dados (cabos só de carga não são reconhecidos). A placa usa o conversor USB-serial **CP2102**; se nenhuma porta nova aparecer em **Tools › Port**, instale o *driver* CP210x da Silicon Labs e reconecte o cabo.
 5. Em **Tools › Board**, selecione **ESP32 Dev Module** e, em **Tools › Port**, a porta em que o ESP32 apareceu (por exemplo, `COM5` no Windows ou `/dev/ttyUSB0` no Linux).
 
@@ -967,7 +974,7 @@ O firmware é compilado e gravado pela Arduino IDE, em um computador com Windows
 | Adafruit Unified Sensor | Adafruit | Mais recente | Dependência das duas bibliotecas da Adafruit. |
 
 <div align="center">
-<sup>Fonte: Material produzido pelos autores (2026), com base em <code>src/firmware/libraries.txt</code> e no firmware do protótipo físico.</sup>
+<sup>Fonte: Material produzido pelos autores (2026), com base nos <code>#include</code> do firmware do protótipo físico (<code>src/firmware/teste_agua_lcd_rgb/</code>).</sup>
 </div>
 
 ### 4.2. Preparação do broker MQTT (EMQX Cloud)
@@ -976,14 +983,14 @@ O nó publica as medições no broker EMQX Cloud, no plano *Serverless*, que só
 
 1. Abra o *deployment* do projeto e, na página **Overview**, anote o **Address** (endereço do broker) e confirme a porta **8883** para MQTT sobre TLS.
 2. Na mesma página, baixe o **certificado da CA** (autoridade certificadora) do *deployment*. Ele permite que o ESP32 confirme que está falando com o broker verdadeiro (Seção 4.3, passo 4).
-3. Em **Access Control › Authentication**, crie um **usuário e uma senha exclusivos para cada nó** (RN19). Não reaproveite o usuário do painel de bancada nem o do *backend*: cada um tem o seu, de modo que a senha de um não dê acesso como os outros (Seção 1.2.4).
+3. Em **Access Control › Authentication**, crie um **usuário e uma senha exclusivos para cada nó** (RN19). Não reaproveite o usuário do *backend*: cada um tem o seu, de modo que a senha de um não dê acesso como os outros (Seção 1.2.4).
 4. Guarde o usuário e a senha em local seguro, como o cofre de senhas da equipe. Eles serão digitados apenas no `secrets.h` do computador que grava o firmware.
 
 ### 4.3. Configuração da rede e das credenciais (`secrets.h`)
 
 A rede Wi-Fi e os dados do broker ficam em um arquivo separado do código, o `secrets.h`, que **não é enviado ao Git** (ele está no `.gitignore`). No repositório fica apenas o modelo `secrets.example.h`, com valores de exemplo (RF004, RF006 e RNF12).
 
-1. Na pasta `src/firmware/teste_agua_lcd_rgb/`, copie o arquivo `secrets.example.h` e renomeie a cópia para **`secrets.h`**, na mesma pasta do `teste_agua_lcd_rgb.ino`. Sem esse arquivo, a compilação para com a mensagem `Arquivo secrets.h nao encontrado: copie secrets.example.h para secrets.h e preencha os valores.`
+1. Na pasta `src/firmware/teste_agua_lcd_rgb/`, copie o arquivo `secrets.example.h` e renomeie a cópia para **`secrets.h`**, na mesma pasta do `teste_agua_lcd_rgb.ino`. Sem esse arquivo, a compilação continua com os valores de exemplo do `secrets.example.h`: o nó funciona sem rede, só com LCD, LED e cartão SD, e o Monitor Serial avisa que o broker não está configurado. Com os avisos do compilador ligados (**File › Preferences › Compiler warnings**), a compilação também mostra o aviso `secrets.h nao encontrado: compilando com secrets.example.h (Wi-Fi e MQTT desligados ate criar o secrets.h).`
 2. Abra o `secrets.h` e substitua os valores de exemplo conforme a Tabela 4.2. Mantenha as aspas em volta dos textos.
 3. Confira se a rede é de **2,4 GHz** e usa senha simples (**WPA2-Personal**). O ESP32 não se conecta a redes de 5 GHz nem a redes com login por usuário e senha individuais (WPA2-Enterprise) ou por página web (*captive portal*); nesses casos, peça à TI do prédio uma rede de 2,4 GHz dedicada aos dispositivos ou, apenas em testes, use o roteador do celular em 2,4 GHz.
 4. Para que o ESP32 valide o broker, abra no bloco de notas o certificado da CA baixado na Seção 4.2, junte todas as linhas em uma só, trocando cada quebra de linha por `\n`, e cole o resultado na linha do `SECRET_MQTT_CA_CERT`, retirando as duas barras (`//`) do início dela. Sem essa linha, a conexão continua criptografada, mas o nó **não confere a identidade do broker** e mostra um aviso no Monitor Serial (Tabela 4.3).
@@ -1012,21 +1019,21 @@ A rede Wi-Fi e os dados do broker ficam em um arquivo separado do código, o `se
 
 Enquanto o `SECRET_WIFI_SSID` estiver vazio ou com o valor de exemplo, o nó não tenta se conectar ao Wi-Fi; enquanto o endereço, o usuário ou a senha do broker estiverem com os valores de exemplo, ele considera o broker não configurado e não tenta se conectar a ele. Nos dois casos, a leitura dos sensores, o LCD, os LEDs e a gravação no MicroSD seguem funcionando normalmente.
 
-**Identificação do nó.** O identificador do nó e o da propriedade não ficam no `secrets.h`, e sim no início do `teste_agua_lcd_rgb.ino`, nas constantes `DEVICE_ID` (padrão `"ESP32-T26-G05"`) e `MQTT_PROPERTY_ID` (padrão `"prop-01"`). Eles formam os tópicos MQTT do nó, como `jll/prop-01/ESP32-T26-G05/vazao` (Seção 1.2.4). Ao preparar um nó novo, altere essas duas constantes antes da gravação: cada nó deve ter um `DEVICE_ID` único, igual ao identificador com que ele foi cadastrado na plataforma, e o `MQTT_PROPERTY_ID` deve corresponder ao edifício onde ele será instalado.
+**Identificação do nó.** O identificador do nó e o da propriedade não ficam no `secrets.h`, e sim no arquivo `config.h`, na mesma pasta, nas constantes `DEVICE_ID` (padrão `"ESP32-T26-G05"`) e `MQTT_PROPERTY_ID` (padrão `"prop-01"`). Eles formam os tópicos MQTT do nó, como `jll/prop-01/ESP32-T26-G05/vazao` (Seção 1.2.4). Ao preparar um nó novo, altere essas duas constantes antes da gravação: cada nó deve ter um `DEVICE_ID` único, igual ao identificador com que ele foi cadastrado na plataforma, e o `MQTT_PROPERTY_ID` deve corresponder ao edifício onde ele será instalado.
 
 ### 4.4. Gravação do firmware no ESP32
 
-1. Na Arduino IDE, abra **File › Open** e selecione `src/firmware/teste_agua_lcd_rgb/teste_agua_lcd_rgb.ino`. O arquivo precisa estar dentro de uma pasta com o mesmo nome (`teste_agua_lcd_rgb`), junto do `secrets.h`.
+1. Na Arduino IDE, abra **File › Open** e selecione `src/firmware/teste_agua_lcd_rgb/teste_agua_lcd_rgb.ino`. O arquivo precisa estar dentro de uma pasta com o mesmo nome (`teste_agua_lcd_rgb`), junto do `secrets.h` e dos arquivos `.h` e `.cpp` do firmware, que a IDE abre como abas.
 2. Clique em **Verify** (✓) para compilar. A compilação deve terminar sem erros; se aparecer a falta de uma biblioteca, instale-a conforme a Tabela 4.1.
 3. Com o ESP32 conectado e a porta selecionada (Seção 4.1, passo 5), clique em **Upload** (→). A gravação leva cerca de 1 min e termina com a mensagem `Hard resetting via RTS pin...`.
 4. Se a gravação parar em `Connecting........`, mantenha pressionado o botão **BOOT** do ESP32 até a gravação começar e solte-o em seguida.
 5. Abra o **Monitor Serial** (**Tools › Serial Monitor**) e ajuste a velocidade para **115200 baud**. Pressione o botão **EN** (ou **RST**) do ESP32 para reiniciá-lo e acompanhar as mensagens desde a inicialização.
 
-A troca da rede Wi-Fi, das credenciais do broker ou da identificação do nó exige editar o `secrets.h` ou o `.ino` e **gravar o firmware de novo**, repetindo esta seção.
+A troca da rede Wi-Fi, das credenciais do broker ou da identificação do nó exige editar o `secrets.h` ou o `config.h` e **gravar o firmware de novo**, repetindo esta seção.
 
 ### 4.5. Verificação da conexão
 
-Depois da gravação, o nó executa o autodiagnóstico no LCD; cada toque no botão de troca de telas avança um passo (Seção 2.4, passo 5). A conexão está correta quando os três indicadores da Tabela 4.3 (o LED de conectividade, o LCD e o Monitor Serial) mostram o resultado esperado.
+Depois da gravação, o nó executa o autodiagnóstico no LCD; cada tela avança sozinha em 2 s, e um toque no botão de troca de telas adianta o passo (Seção 2.4, passo 5). A conexão está correta quando os três indicadores da Tabela 4.3 (o LED de conectividade, o LCD e o Monitor Serial) mostram o resultado esperado.
 
 <div align="center">
 
@@ -1045,7 +1052,7 @@ Depois da gravação, o nó executa o autodiagnóstico no LCD; cada toque no bot
 <sup>Fonte: Material produzido pelos autores (2026), com base nas mensagens do firmware do protótipo físico.</sup>
 </div>
 
-Como conferência final, abra o painel da aplicação web (Seção 4.6) ou, para um teste rápido sem servidor, o painel web de bancada (`src/dashboard/index.html`, com um usuário próprio do painel, conforme `src/dashboard/instruções.md`) e confira se o nó aparece como `online` e se os cartões das grandezas são atualizados a cada intervalo de publicação (5 s por padrão). Com isso, o nó está pronto para a instalação em campo (Seção 3), onde o sinal deve ser medido novamente no ponto definitivo (Seção 1.2.3).
+Como conferência final, abra o painel da aplicação web (Seção 4.6) e confira se o nó aparece como `online` e se os cartões das grandezas são atualizados a cada intervalo de publicação (5 s por padrão). Com isso, o nó está pronto para a instalação em campo (Seção 3), onde o sinal deve ser medido novamente no ponto definitivo (Seção 1.2.3).
 
 ### 4.6. Configuração da aplicação web e vínculo do nó
 
@@ -1055,7 +1062,7 @@ A aplicação web tem duas partes, apresentadas na Seção 1.2.5: o ***backend**
 
 #### 4.6.1. Pré-requisitos
 
-1. **Node.js 22.5 ou superior**, que já inclui o `npm`. O *backend* usa o banco SQLite embutido nessa versão do Node.js e não precisa de outras instalações. Confira com `node --version`.
+1. **Node.js 22.13 ou superior**, que já inclui o `npm`. O *backend* usa o banco SQLite embutido nessa versão do Node.js e não precisa de outras instalações. Confira com `node --version`.
 2. Uma cópia do repositório do projeto no computador (`git clone`), com acesso ao terminal. No Windows, os comandos abaixo funcionam no **Git Bash**, instalado com o Git.
 3. As portas **3001** (API) e **5173** (painel) livres no computador.
 
@@ -1103,7 +1110,7 @@ A aplicação web tem duas partes, apresentadas na Seção 1.2.5: o ***backend**
 | `src/backend/.env` | `INGEST_API_KEY` | `trocar-chave-ingestao-bancada-g05` | Chave que autoriza o envio de leituras à API (RN19), usada na Seção 4.6.4. Escolha uma chave própria, longa e aleatória. |
 | `src/backend/.env` | `RATE_LIMIT_*`, `MAX_SSE_CLIENTS` e `SSE_HEARTBEAT_MS` | Valores numéricos | Manter: limitam o número de requisições e de conexões em tempo real. |
 | `src/backend/.env` | `MQTT_BROKER_URL`, `MQTT_USERNAME`, `MQTT_PASSWORD` e `MQTT_TOPIC_FILTER` | `mqtts://seu-deployment.emqxsl.com:8883`, `backend-g5`, `trocar-por-senha-segura` e `jll/#` | Endereço do broker (Seção 4.2) e usuário próprio do *backend*, diferente do usuário do nó (RN19). Crie esse usuário no console do EMQX Cloud antes de iniciar o *backend*; sem ele, o *backend* não recebe as leituras do nó. |
-| `src/frontend/.env` | `VITE_API_URL` | Vazia | `http://127.0.0.1:3001`. Vazia, o painel usa dados simulados. |
+| `src/frontend/.env` | `VITE_API_URL` | Vazia | `http://127.0.0.1:3001`. Vazia, o `npm run dev` usa dados simulados e o painel publicado mostra a tela de configuração. |
 | `src/frontend/.env` | `VITE_DEVICE_ID` | `ESP32-T26-G05` | O mesmo `DEVICE_ID` gravado no firmware (Seção 4.3). |
 
 <div align="center">
@@ -1202,7 +1209,7 @@ O *backend* pode atender HTTPS diretamente, com a chave e o certificado indicado
    npm run build
    ```
 
-   O resultado fica na pasta `src/frontend/dist`. Não deixe `VITE_API_URL` vazia: o painel seria publicado com dados simulados e logins de demonstração.
+   O resultado fica na pasta `src/frontend/dist`. Não deixe `VITE_API_URL` vazia: o painel publicado mostraria só uma tela pedindo essa configuração, sem login.
 4. Instale o Caddy e crie um arquivo chamado `Caddyfile`, trocando o endereço e o caminho da pasta:
 
    ```text
@@ -1256,7 +1263,7 @@ Toda a navegação no visor é feita por **um único botão preto**:
 * **Apagar ou acender a luz do visor:** com o nó já medindo, **segure o botão, conte até 3 e solte** (entre 3 e 5 segundos). A luz de fundo do visor apaga e a tela fica a mesma; repita o gesto para acender. Nada muda enquanto você segura: a luz só apaga ou acende quando o botão é solto. O nó continua medindo e enviando as leituras com a luz apagada, e a luz volta acesa sempre que o nó é religado. Se o botão ficar apertado por mais de 5 segundos, aparece o aviso de botão preso (item seguinte) e a luz não muda.
 * **Aviso de botão preso:** se o botão ficar pressionado sem parar por **mais de 5 segundos** (por exemplo, se a tampa da caixa encostar nele ou cair sujeira na peça), o visor mostra `ALERTA P32:CURTO` na linha de cima e `Botao Preso GND!` na de baixo (`P32` é o código interno desse botão), e o LED maior fica **roxo**. Assim que o botão é liberado, o visor e o LED voltam ao normal sozinhos, sem precisar desligar o nó.
 
-Sempre que o nó recebe energia, ele passa por **cinco telas de conferência inicial** antes de entrar na medição contínua. Essas telas **ficam paradas** para o técnico ler com calma: cada toque curto no botão preto avança para o passo seguinte, conforme a Tabela 5.1.
+Sempre que o nó recebe energia, ele passa por **cinco telas de conferência inicial** antes de entrar na medição contínua. Cada tela **avança sozinha em 2 segundos**, conforme a Tabela 5.1, e um toque curto no botão preto adianta o passo. Assim, depois de uma queda de energia, o nó volta a medir sem ajuda. Para ler as telas com calma, use o **modo diagnóstico**: ligue o nó com o botão preto apertado e solte-o assim que o visor mostrar `Modo Diagnostico` / `Solte o botao` (antes de 5 segundos). Nesse modo, cada tela espera o seu toque por até 1 minuto.
 
 <div align="center">
 
@@ -1266,21 +1273,21 @@ Sempre que o nó recebe energia, ele passa por **cinco telas de conferência ini
 
 | Passo | O que aparece no visor (2 linhas) | Cor do LED maior | O que significa e o que fazer |
 | :---: | :--- | :---: | :--- |
-| **1** | `Ola, Tecnico!` <br> `Click P32 p/Prox` | Verde | Confirma que a placa e o visor ligaram (`P32` indica o botão preto). Dê um toque no botão para iniciar as conferências. |
-| **2** | `1.Cartao SD: OK!` / `FAT32 Pronto! >` <br> *(ou `1.SD: NAO DETECT` / `RAM Ativa (P32>)`)* | Verde <br> *(ou Vermelho)* | Indica se o cartão MicroSD está pronto para gravar. Se aparecer `NAO DETECT` e você precisar da gravação local, desligue o nó e confira o encaixe do cartão (Seção 5.1.4); se quiser usar o nó mesmo sem cartão, toque no botão para seguir. |
-| **3** | `2.Agua YF-S201` <br> `Pino 25: OK!  >` | Amarelo | Confirma a entrada do sensor de água e acende o amarelo como teste visual do LED. Toque no botão para avançar. |
+| **1** | `Ola, Tecnico!` <br> `Click P32 p/Prox` | Verde | Confirma que a placa e o visor ligaram (`P32` indica o botão preto). As conferências começam em seguida. |
+| **2** | `1.Cartao SD: OK!` / `FAT32 Pronto! >` <br> *(ou `1.SD: NAO DETECT` / `RAM Ativa (P32>)`)* | Verde <br> *(ou Vermelho)* | Indica se o cartão MicroSD está pronto para gravar. Se aparecer `NAO DETECT` e você precisar da gravação local, desligue o nó e confira o encaixe do cartão (Seção 5.1.4); se quiser usar o nó mesmo sem cartão, não é preciso fazer nada. |
+| **3** | `2.Agua YF-S201` <br> `Pino 25: OK!  >` | Amarelo | Confirma a entrada do sensor de água e acende o amarelo como teste visual do LED. |
 | **4** | `3.SCT+LM358: OK!` / `34:1.7V  35:1.7V` <br> *(ou `3.ERRO ENERGIA!` / `34:x.xV  35:x.xV`)* | Verde <br> *(ou Vermelho)* | Confere a referência elétrica da garra de corrente e do módulo de tensão (valores normais ficam perto de `1.6V` a `1.7V`). Com `3.ERRO ENERGIA!`, retire primeiro o cabo de força da tomada, desligue a fonte e revise o plugue P2 da garra e os cabos do módulo de tensão (Seção 2.3). |
-| **5** | `4.WiFi Validado!` / `OK!  -60dBm P32>` <br> *(ou `4.WiFi: SEM REDE` / `Modo offline P32`)* | Azul <br> *(ou Vermelho)* | Mostra `4.Modulo WiFi / Conectando...` por até 4 s e informa se já conectou e a força do sinal (`dBm`). Se aparecer `4.WiFi SEM SSID`, a rede ainda não foi configurada (Seção 4.3). Toque mais uma vez no botão para iniciar o uso normal. |
+| **5** | `4.WiFi Validado!` / `OK!  -60dBm P32>` <br> *(ou `4.WiFi: SEM REDE` / `Modo offline P32`)* | Azul <br> *(ou Vermelho)* | Mostra `4.Modulo WiFi / Conectando...` por até 4 s e informa se já conectou e a força do sinal (`dBm`). Se aparecer `4.WiFi SEM SSID`, a rede ainda não foi configurada (Seção 4.3). Depois desta tela, o nó entra sozinho no uso normal, com ou sem rede. |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026), com base nas telas de partida do nó físico.</sup>
 </div>
 
-**Dica prática na partida do Wi-Fi:** a espera do Passo 5 dura apenas **4 segundos**, mas muitas redes prediais e roteadores de celular levam de **30 segundos a 1 minuto** para concluir a conexão. Por isso, se aparecer `4.WiFi: SEM REDE`, **não aperte o botão de reiniciar da placa**: dê mais um toque no botão preto para entrar no uso normal e aguarde cerca de 1 minuto acompanhando a Tela 1 ou o LED vermelho menor. O nó tenta conectar sozinho em segundo plano a cada **15 segundos**, sem parar as medições.
+**Dica prática na partida do Wi-Fi:** a espera do Passo 5 dura apenas **4 segundos**, mas muitas redes prediais e roteadores de celular levam de **30 segundos a 1 minuto** para concluir a conexão. Por isso, se aparecer `4.WiFi: SEM REDE`, **não desligue o nó nem aperte o botão de reiniciar da placa**: ele entra sozinho no uso normal. Aguarde cerca de 1 minuto acompanhando a Tela 1 ou o LED vermelho menor. O nó tenta conectar em segundo plano a cada **15 segundos**, sem parar as medições. Revise o nome e a senha da rede (Seção 4.3) só se aparecer `4.WiFi SEM SSID` ou se o nó continuar sem rede depois desse tempo.
 
 #### 5.1.2. Leitura das cinco telas do visor LCD (RF039 e RNF03)
 
-Depois do quinto toque da partida, o nó entra em operação contínua e atualiza os números a cada **1 segundo**. **As telas nunca mudam sozinhas por tempo**: o visor permanece fixo na tela escolhida e avança em círculo a cada toque curto no botão preto (**Tela 1 -> Tela 2 -> Tela 3 -> Tela 4 -> Tela 5 -> volta para a Tela 1**). A Tabela 5.2 mostra como ler cada uma delas.
+Depois da quinta tela da partida, o nó entra em operação contínua e atualiza os números a cada **1 segundo**. **No uso normal, as telas nunca mudam sozinhas por tempo**: o visor permanece fixo na tela escolhida e avança em círculo a cada toque curto no botão preto (**Tela 1 -> Tela 2 -> Tela 3 -> Tela 4 -> Tela 5 -> volta para a Tela 1**). A Tabela 5.2 mostra como ler cada uma delas.
 
 <div align="center">
 
@@ -1292,7 +1299,7 @@ Depois do quinto toque da partida, o nó entra em operação contínua e atualiz
 | :---: | :--- | :--- | :--- |
 | **Tela 1** <br> Wi-Fi e nuvem | `WiFi:Estv -60dBm` <br> `MQTT:OK Pub:  4s` | Linha 1: qualidade e força do sinal Wi-Fi (`dBm`). <br> Linha 2: conexão com a nuvem (`MQTT`) e segundos desde o último envio (`Pub`). | Sinal (RN24): **`Estv`** (`-67 dBm` ou melhor, estável), **`Inst`** (`-68` a `-85 dBm`, instável), **`Crit`** (abaixo de `-85 dBm`, crítico) ou **`WiFi Desconect.`**. <br> Nuvem: **`MQTT:OK`** (enviando; `--s` antes do 1º envio) ou **`MQTT:OFF`** (`SemRede` sem Wi-Fi; `S/Pub` sem envio ainda; `P: 18s` segundos desde o último envio antes da queda). |
 | **Tela 2** <br> Água | `Agua:NORMAL` <br> `V: 6.4L/m C:1.8L` | Linha 1: situação do fluxo de água. <br> Linha 2: **`V:`** vazão do momento (`L/min`) e **`C:`** volume acumulado (`L`) desde que o nó ligou. | Situação (RN08): **`PARADO`** (abaixo de `0,2 L/min`), **`LENTO`** (`0,2` a `2,9 L/min`, atenção para gotejamento ou vazamento), **`NORMAL`** (`3,0` a `18,0 L/min`) e **`LIMITE_EXC`** (acima de `18,0 L/min`, crítico para vazão excessiva ou rompimento). |
-| **Tela 3** <br> Energia elétrica | `E:NORM C: 0.25Wh` <br> `220V 2.15A  473W` | Linha 1: **`E:`** situação elétrica e **`C:`** energia acumulada (`Wh`) desde que o nó ligou. <br> Linha 2: tensão (`V`), corrente (`A`) e potência (`W`). | Situação (RN09): **`PARA`** (equipamento parado, até `0,05 A`), **`NORM`** (`0,06` a `16,00 A`) e **`SOBR`** (alerta de sobrecarga acima de `16,00 A`). Sem cabo de força na tomada, o visor usa `220V` só como referência local e envia a tensão como indisponível ao painel web. |
+| **Tela 3** <br> Energia elétrica | `E:NORM C: 0.25Wh` <br> `220V 2.15A  473W` | Linha 1: **`E:`** situação elétrica e **`C:`** energia acumulada (`Wh`) desde que o nó ligou. <br> Linha 2: tensão (`V`), corrente (`A`) e potência (`W`). | Situação (RN09): **`PARA`** (equipamento parado, até `0,05 A`), **`NORM`** (`0,06` a `16,00 A`) e **`SOBR`** (alerta de sobrecarga acima de `16,00 A`). <br> **Tensão medida:** número perto de `127V` ou `220V`, conforme a tomada. <br> **Sem tensão** (cabo de força fora da tomada ou tomada sem energia): `---V 2.15A ---W`. A corrente continua valendo, mas a potência não é calculada e o consumo em `Wh` não aumenta. No painel web, a tensão aparece como indisponível. |
 | **Tela 4** <br> Cartão MicroSD | `SD:OK Gravando1s` <br> `Reg:#115  12.4KB` | Linha 1: confirma a gravação de 1 linha por segundo. <br> Linha 2: **`Reg:#`** total de linhas gravadas e tamanho do arquivo (`KB`). | **`SD:OK Gravando1s`** indica cartão funcionando normalmente. Se o cartão sair do lugar ou falhar, muda para **`SD:ERRO SemCabo!`** (Tabela 5.3). |
 | **Tela 5** <br> Ambiente e vibração | `T:27.6C U:--.-%` <br> `Vib:NORM   0.0Hz` | Linha 1: **`T:`** temperatura do ar (`°C`) e **`U:`** umidade (`%`). <br> Linha 2: **`Vib:`** estado e disparos de vibração por segundo (`Hz`). | Na bancada atual, o módulo instalado mede apenas temperatura; por isso **`U:--.-%`** fica sempre com traços e nunca como zero (RN12). Vibração: **`NORM`** (`0,0` a `0,9 Hz`), **`LEVE`** (`1,0` a `4,9 Hz`) e **`ALTA`** (`5,0 Hz` ou mais). |
 
@@ -1344,7 +1351,7 @@ Na Figura 5.2 vemos a Tela 2 em um teste real de gotejamento: a primeira linha d
 | Tela 3 (Energia) | `ERRO P34:SOLTO/0`, `ERRO P34:CURTO3V` ou `ERRO P34:x.xxV / Ajustar 2x 10k` | Conector da garra de corrente solto ou componentes da malha da garra mal encaixados na placa. | Retirar primeiro o cabo de força da tomada, desligar a fonte de 5 V e revisar o conector da garra e seus resistores (Seção 2.3, Etapa 2). |
 | Tela 3 (Energia) | `ALERTA SCT CLIP!` <br> `Checar Plugue P2` | Plugue P2 da garra mal encaixado ou corrente do circuito acima do limite de `30 A` do sensor. | Conferir se o plugue P2 entrou até o fim e se a corrente nominal do equipamento não passa de `30 A` (Seção 3.3.1). |
 | Tela 3 (Energia) | `ERRO P35:CURTO3V` <br> `Checar LM358 OUT` | Mau contato nos jumpers de saída ou alimentação do módulo de tensão. | Retirar primeiro o cabo de força da tomada, desligar a fonte de 5 V e revisar os três fios do módulo de tensão (Seção 2.3, Etapa 3). |
-| Tela 4 (MicroSD) | `SD:ERRO SemCabo!` <br> `RAM:#030 P5..P23` | Cartão MicroSD fora do slot, não formatado em FAT32 ou com fio solto no módulo leitor. | O nó tenta reconhecer o cartão a cada 10 s; se persistir, desligar o nó e revisar o encaixe do cartão e dos seis fios do leitor (Seção 5.1.4). |
+| Tela 4 (MicroSD) | `SD:ERRO SemCabo!` <br> `RAM:#016 P5..P23` | Cartão MicroSD fora do slot, não formatado em FAT32 ou com fio solto no módulo leitor. | O nó tenta reconhecer o cartão a cada 10 s; se persistir, desligar o nó e revisar o encaixe do cartão e dos seis fios do leitor (Seção 5.1.4). |
 | Tela 5 (Ambiente) | `T:--.-C` ou `Vib:ERRO (P27)!` | `T:--.-C`: cabo solto no sensor de temperatura. `Vib:ERRO (P27)!`: fio solto gerando ruído no sensor de vibração. | Desligar o nó e conferir os quatro fios do sensor de temperatura ou os três fios do sensor de vibração (Seção 2.3, Etapas 5 e 6). |
 
 <div align="center">
@@ -1370,8 +1377,8 @@ Os dois LEDs permitem bater o olho na caixa do nó e saber o estado geral antes 
 | **LED maior colorido** | **Laranja fixo** | Alerta crítico de água: vazão acima de `18,0 L/min` (`Agua:LIMITE_EXC`), indício de rompimento ou registro aberto além do normal. | Conferir imediatamente a tubulação e o equipamento atendido e abrir a Tela 2 do visor. |
 | **LED maior colorido** | **Amarelo fixo** | Atenção na água: vazão baixa contínua entre `0,2` e `2,9 L/min` (`Agua:LENTO`), indício de vazamento ou gotejamento. *(Na partida, aparece no Passo 3 como teste).* | Conferir na Tela 2 se a vazão continua ativa com os pontos de consumo fechados. |
 | **LED maior colorido** | **Verde fixo** | Operação normal: água circulando na faixa normal (`3,0` a `18,0 L/min`) ou água parada com o equipamento elétrico em uso (acima de `5 W`). *(Na partida, indica etapa aprovada).* | Nada; funcionamento dentro do esperado. |
-| **LED maior colorido** | **Vermelho fixo** | No uso normal, indica **equipamento em repouso**: sem passagem de água (abaixo de `0,2 L/min`) e sem consumo elétrico relevante (até `5 W`). *(Na partida, indica pendência na etapa exibida).* | Se o equipamento estiver desligado, é o estado esperado. Se deveria estar funcionando, conferir a Tela 2 e a Tela 3. |
-| **LED maior colorido** | **Azul fixo** | Aparece apenas no Passo 5 da conferência inicial quando o Wi-Fi conecta. | Dar um toque no botão preto para entrar nas telas normais. |
+| **LED maior colorido** | **Vermelho fixo** | No uso normal, indica **equipamento em repouso**: sem passagem de água (abaixo de `0,2 L/min`) e sem consumo elétrico relevante (até `5 W`). *(Na partida, indica pendência na etapa exibida).* | Se o equipamento estiver desligado, é o estado esperado. Se deveria estar funcionando, conferir a Tela 2 e a Tela 3: com `---V`, o nó não calcula a potência, e o LED fica vermelho mesmo com o equipamento ligado. |
+| **LED maior colorido** | **Azul fixo** | Aparece apenas no Passo 5 da conferência inicial quando o Wi-Fi conecta. | Nada; o nó entra sozinho nas telas normais. |
 | **LED vermelho menor** <br> *(conexão com a rede)* | **Aceso fixo** | Conectado ao Wi-Fi do prédio e enviando dados normalmente para o servidor na nuvem. | Nada; telemetria e comandos remotos estão ativos. |
 | **LED vermelho menor** | **Piscando** *(2 vezes por segundo)* | Conectado ao Wi-Fi do prédio, mas sem conexão com o servidor na nuvem. | Se o nó acabou de ligar, aguardar até 1 min; se continuar piscando, conferir na Seção 4.5 a liberação da rede e as credenciais. |
 | **LED vermelho menor** | **Apagado** | Sem conexão com o Wi-Fi do prédio. | O nó segue medindo e gravando no cartão MicroSD; conferir na Tela 1 se a rede está disponível (Seção 4.5). |
@@ -1399,15 +1406,15 @@ Enquanto está ligado, o nó grava automaticamente **uma linha por segundo** no 
 
 </div>
 
-Essa gravação local é a fonte oficial para recuperar leituras de períodos em que o Wi-Fi do prédio caiu: como o protótipo atual ainda não reenvia sozinho ao painel web as linhas gravadas enquanto esteve desconectado (Seção 5.2.7), o intervalo sem internet aparece como lacuna no gráfico de **Histórico** do painel, mas fica registrado segundo a segundo no cartão.
+Essa gravação local é a fonte oficial para recuperar leituras de períodos em que o Wi-Fi do prédio caiu. Quando a conexão volta, o nó reenvia sozinho ao painel web só as últimas leituras, cerca de 30 s no intervalo padrão (Seção 5.2.7). Em quedas mais longas, o restante do período aparece como lacuna no gráfico de **Histórico** do painel, mas fica registrado segundo a segundo no cartão.
 
-Se o cartão não estiver inserido ou apresentar mau contato (`SD:ERRO SemCabo! / RAM:#030 P5..P23` na Tela 4), o nó **não trava nem interrompe o envio por Wi-Fi** (RNF06): ele tenta reconhecer o cartão novamente a cada **10 segundos** e usa o número `RAM:#...` apenas para contar quantos segundos ficaram sem registro no cartão durante a falha (essas linhas contadas durante a ausência do cartão não são copiadas para o arquivo depois).
+Se o cartão não estiver inserido ou apresentar mau contato (`SD:ERRO SemCabo! / RAM:#016 P5..P23` na Tela 4), o nó **não trava nem interrompe o envio por Wi-Fi** (RNF06): ele tenta reconhecer o cartão novamente a cada **10 segundos**. Enquanto isso, guarda na memória só as últimas 16 linhas (cerca de 16 segundos) e as grava no arquivo quando o cartão volta; o número `RAM:#...` mostra quantas linhas estão guardadas. As linhas mais antigas que essas se perdem.
 
 **Passo a passo para retirar o cartão e abrir o arquivo no computador:**
 
 1. **Nunca retire nem encaixe o cartão com o nó ligado:** puxar o cartão durante uma gravação de 1 segundo pode corromper o arquivo ou exigir nova formatação.
 2. **Desligue o nó na ordem segura (Seção 6.1):** em campo, retire **primeiro** o cabo de força do módulo de tensão da tomada e só depois desconecte a fonte USB de 5 V.
-3. **Retire o cartão antes de religar o nó (cuidado importante desta versão):** na configuração atual de bancada, toda vez que o nó inicia com o cartão encaixado, ele recria o arquivo `dados_sensores.csv` do zero, começando novamente na amostra `1` para acompanhar o contador do visor. Portanto, se você precisar recuperar dados após uma queda de rede ou um ensaio, **desligue a alimentação, retire o cartão imediatamente e copie o arquivo no computador antes de religar o nó com o cartão dentro**.
+3. **Retire o cartão do leitor.** Religar o nó não apaga os dados: ele continua o mesmo arquivo `dados_sensores.csv` e só cria outro quando não encontra nenhum no cartão. Para começar um arquivo novo, copie o atual para o computador (passo 4) e depois apague-o do cartão.
 4. **Abra o arquivo `dados_sensores.csv` no computador:** insira o cartão em um leitor ou adaptador USB e copie o arquivo para o computador. Ele pode ser aberto no Excel, no LibreOffice Calc, no Google Planilhas ou no Bloco de Notas. Como os campos são separados por **vírgula (`,`)** e os decimais usam **ponto (`.`)**, no Excel em português abra por **Dados › De Texto/CSV** e selecione o delimitador **Vírgula** para cada coluna ficar separada corretamente.
 5. **Recoloque o cartão com o nó desligado:** encaixe o cartão no leitor azul com os contatos dourados voltados para a placa até sentir o clique da trava, religue a fonte de 5 V (e por último o cabo de força do módulo de tensão) e confirme a mensagem `1.Cartao SD: OK!` no Passo 2 da partida.
 
@@ -1427,9 +1434,9 @@ amostra,device_id,origem,uptime_s,vazao_l_min,volume_acumulado_l,estado_agua,off
 
 | Grupo | Colunas no arquivo CSV | O que cada coluna informa |
 | :--- | :--- | :--- |
-| **Identificação e tempo** | `amostra`, `device_id`, `origem`, `uptime_s` | Número sequencial da linha desde que o nó ligou (`1, 2, 3...`), identificador do nó (`ESP32-T26-G05`), origem do registro (`bancada_fisica`) e tempo em segundos desde que o nó foi energizado (`uptime_s`). |
+| **Identificação e tempo** | `amostra`, `device_id`, `origem`, `uptime_s` | Número sequencial da linha no arquivo (`1, 2, 3...`), que continua quando o nó é religado, identificador do nó (`ESP32-T26-G05`), origem do registro (`bancada_fisica`) e tempo em segundos desde que o nó foi energizado (`uptime_s`). |
 | **Água** | `vazao_l_min`, `volume_acumulado_l`, `estado_agua` | Vazão do segundo em `L/min` (fica vazia se houver erro no cabo do sensor), volume acumulado em `L` e estado (`PARADO`, `LENTO`, `NORMAL` ou `LIMITE_EXCEDIDO`). |
-| **Energia elétrica** | `offset_sct_v`, `corrente_rms_a`, `tensao_ac_v`, `potencia_ativa_w`, `consumo_acumulado_wh`, `estado_energia` | Tensão de referência da malha da garra em `V` (útil para diagnóstico técnico, normal perto de `1,65 V`), corrente em `A` e potência em `W` (ficam vazias se houver erro elétrico), tensão em `V`, consumo acumulado em `Wh` e estado (`PARADO`, `NORMAL`, `ALERTA_SOBRECARGA` ou `ERRO_SENSOR`). |
+| **Energia elétrica** | `offset_sct_v`, `corrente_rms_a`, `tensao_ac_v`, `potencia_ativa_w`, `consumo_acumulado_wh`, `estado_energia` | Tensão de referência da malha da garra em `V` (útil para diagnóstico técnico, normal perto de `1,65 V`), corrente em `A` (vazia se houver erro elétrico), tensão em `V` e potência em `W` (vazias também quando o visor mostra `---V`), consumo acumulado em `Wh` e estado (`PARADO`, `NORMAL`, `ALERTA_SOBRECARGA` ou `ERRO_SENSOR`). |
 | **Rede Wi-Fi** | `wifi_status`, `wifi_rssi_dbm` | Classificação do sinal (`Estavel`, `Instavel`, `Critico` ou `Desconectado`) e intensidade medida em `dBm` (`0` quando desconectado). |
 | **Ambiente e vibração** | `temperatura_c`, `umidade_pct`, `vibracao_pulsos_s`, `estado_vibracao` | Temperatura em `°C`, umidade em `%` (vazia no módulo atual de bancada), vibração em disparos por segundo e classificação (`NORMAL`, `VIBRACAO_LEVE`, `VIBRACAO_ALTA` ou `ERRO_RUIDO`). |
 
@@ -1720,11 +1727,11 @@ Alguns cuidados ajudam a não tirar conclusões erradas dos números do painel.
 
 * **O valor da tela é o do último envio.** O painel mostra a leitura mais recente que o nó publicou, com o horário embaixo do cartão. Pequenas diferenças em relação ao LCD do nó são normais, porque o LCD acompanha a medição no local e o painel só recebe uma leitura a cada intervalo de publicação.
 * **Nó sem comunicação.** Com a etiqueta **Sem comunicação** ou **Offline** (Tabela 5.7), os cartões continuam mostrando os últimos valores recebidos, com o horário deles, e não os valores de agora (RN11).
-* **Queda do Wi-Fi.** Sem rede, o nó continua medindo e gravando as leituras no cartão MicroSD (Seção 5.1.4). Nesta versão, porém, essas leituras ainda não são reenviadas ao painel quando a conexão volta: o período aparece como lacuna no **Histórico**, e os valores dele só podem ser consultados no arquivo CSV do cartão.
+* **Queda do Wi-Fi.** Sem rede, o nó continua medindo e gravando as leituras no cartão MicroSD (Seção 5.1.4). Quando a conexão volta, ele reenvia ao painel só as últimas 60 leituras, cerca de 30 s no intervalo padrão de 5 s. O restante do período aparece como lacuna no **Histórico** e só pode ser consultado no arquivo CSV do cartão.
 * **Valor estranho por causa da instalação.** Corrente perto de 0 A com o equipamento ligado costuma indicar que a garra do sensor abraça a fase e o neutro juntos; vazão zero com a água correndo costuma indicar o sensor de fluxo instalado com a seta ao contrário. A forma correta de instalar cada sensor está na Seção 3.3, e o checklist da Tabela 3.3 ajuda a conferir.
 * **Cartão colorido sem alerta aberto.** A cor do cartão muda a cada leitura, mas o alerta de atenção só abre depois de 3 leituras seguidas fora da faixa (RN07). Um cartão laranja por um instante, sem alerta na aba Alertas ou Chamados, indica uma oscilação isolada.
 * **Leitura inválida, indisponível ou ausente.** Essas leituras nunca aparecem como zero: ficam como lacuna no gráfico e não entram nos alertas nem nas médias (RN10 e RN12). Se uma grandeza ficar assim por muito tempo, confira a ligação do sensor (Seção 3.3 e Tabela 5.3).
-* **Umidade e temperatura.** O módulo instalado na bancada (BMP280) mede só a temperatura, com precisão de cerca de 1 °C (Tabela 1.1); por isso, a umidade aparece sempre como **Sem leitura**.
+* **Umidade e temperatura.** O protótipo não tem sensor físico de umidade: o módulo instalado (BMP280) mede só a temperatura, com precisão de cerca de 1 °C (Tabela 1.1). O nó publica a umidade sem valor e como indisponível (Seção 1.2.4), e o painel mostra **Sem leitura no momento**. Medir a umidade com um BME280 é um próximo passo, fora do escopo desta versão.
 * **Vibração em pulsos por segundo.** O sensor HW-072 informa quantas vezes vibrou em cada segundo, não a força da vibração (Seção 1.2.1). O número serve para comparar o equipamento com o comportamento normal dele mesmo: um aumento constante ao longo dos dias no Histórico é sinal de desgaste.
 
 Para falhas do nó, da conexão ou do painel, consulte também a Seção 7.
@@ -1759,7 +1766,7 @@ Esta seção segue a ordem de prioridade da PNRS: primeiro **reaproveitar**, dep
 O protótipo atual não usa pilhas nem baterias. Se uma versão futura incluir bateria, ela deverá ser retirada do equipamento e entregue em um ponto de coleta de pilhas e baterias, conforme a Resolução CONAMA nº 401/2008<sup>[4](#ref-m4)</sup>.
 
 > **Resumo para quem vai descartar o nó:**
-> 1. Desligue tudo e apague o cartão microSD (Seção 6.1).
+> 1. Desligue tudo, apague o cartão microSD e a memória do ESP32 e cancele as senhas do nó (Seção 6.1).
 > 2. Separe as placas, o display, os LEDs e a fonte, que contêm materiais tóxicos ou carga perigosa, e os capacitores, os cabos e o cartão, que exigem cuidado no manuseio (Seção 6.2).
 > 3. Teste o que pode ser reaproveitado (Seção 6.4).
 > 4. Entregue o restante em um ponto de recebimento de eletroeletrônicos, nunca no lixo comum (Seção 6.5).
@@ -1770,8 +1777,9 @@ O protótipo atual não usa pilhas nem baterias. Se uma versão futura incluir b
 3. **Aguarde cerca de 1 minuto** após desligar para que os capacitores eletrolíticos se descarreguem. No protótipo, eles são de baixa tensão nominal (25 V a 50 V) e operam abaixo de 5 V, sem risco elevado, mas não devem ser furados, aquecidos ou esmagados, porque contêm eletrólito líquido.
 4. **Não abra a fonte de 5 V.** Dentro dela, o capacitor ligado ao lado da rede elétrica pode manter uma tensão perigosa mesmo depois de a fonte sair da tomada. Entregue-a inteira, com o cabo.
 5. **Apague os dados do cartão microSD.** O cartão guarda o histórico de medições do prédio em arquivo CSV. Antes de reaproveitá-lo ou descartá-lo, copie os dados necessários e formate o cartão. Se ele não for reaproveitado, inutilize-o fisicamente, cortando-o ao meio. Isso evita o acesso indevido aos dados de consumo do cliente.
-6. **Manuseie o LCD com cuidado.** O display tem uma tela de vidro que pode se quebrar e causar cortes. Se quebrar, recolha os fragmentos com luvas e embale-os em papelão antes de enviar o display ao ponto de coleta.
-7. **Separe os componentes por grupo**, conforme a coluna "Método de descarte" da Tabela 6.2, em sacos ou caixas identificados. Não misture eletrônicos com plásticos ou papéis.
+6. **Apague a memória do ESP32 e cancele as senhas do nó.** O programa gravado na placa guarda o nome e a senha do Wi-Fi e o usuário e a senha do broker. Com o cabo de força fora da tomada, ligue a placa ao computador só pelo cabo USB e execute `python -m esptool --port COM5 erase_flash`, trocando `COM5` pela porta do nó (Seção 4.1, passo 5); o comando exige o Python e é instalado com `pip install esptool`. Depois, exclua o usuário do nó no broker (Seção 4.2, passo 3) e peça à TI do prédio que troque a senha do Wi-Fi ou retire o acesso do nó. Cancele as senhas mesmo que a placa não ligue mais, porque a memória ainda pode ser lida. Se o nó for reaproveitado, grave o programa de novo com credenciais novas.
+7. **Manuseie o LCD com cuidado.** O display tem uma tela de vidro que pode se quebrar e causar cortes. Se quebrar, recolha os fragmentos com luvas e embale-os em papelão antes de enviar o display ao ponto de coleta.
+8. **Separe os componentes por grupo**, conforme a coluna "Método de descarte" da Tabela 6.2, em sacos ou caixas identificados. Não misture eletrônicos com plásticos ou papéis.
 
 ### 6.2. Materiais tóxicos e riscos do descarte incorreto
 Alguns componentes do nó contêm substâncias tóxicas ou guardam carga elétrica perigosa. Outros só causam dano quando são manuseados ou descartados de forma errada. A Tabela 6.1 mostra onde está cada material de risco, o que acontece no descarte incorreto e como evitar o problema. Na Tabela 6.2, o risco de cada componente segue esta separação:
@@ -1794,7 +1802,7 @@ Alguns componentes do nó contêm substâncias tóxicas ou guardam carga elétri
 | **Cristal líquido** | Display LCD 16×2 | Os monômeros de cristal líquido são persistentes e bioacumuláveis: não se degradam no ambiente e se acumulam nos seres vivos<sup>[7](#ref-m7)</sup>. Uma tela quebrada também causa cortes. | Entregar o display inteiro. Se quebrar, embalar os cacos em papelão. |
 | **Eletrólito líquido e carga armazenada** | Capacitores eletrolíticos de 10 µF e 2,2 µF e capacitores internos da fonte de 5 V | O eletrólito vaza se o capacitor for furado, aquecido ou esmagado e irrita a pele e os olhos. O capacitor da fonte ligado à rede pode guardar carga perigosa. | Não furar, aquecer nem esmagar capacitores. Não abrir a fonte. |
 | **PVC dos cabos** | Jumpers, cabo USB, cabo de força, cabo da fonte e fios do YF-S201 e do SCT-013-030 | Queimar os cabos para retirar o cobre libera gases tóxicos e corrosivos<sup>[1](#ref-m1)</sup>. | Entregar os cabos inteiros: o ponto de coleta recupera o cobre sem queima. |
-| **Dados de medição** | Cartão microSD | Terceiros podem ler o histórico de consumo do edifício. | Apagar ou inutilizar o cartão (Seção 6.1). |
+| **Dados de medição e senhas** | Cartão microSD e memória do ESP32 | Terceiros podem ler o histórico de consumo do edifício ou usar as senhas do Wi-Fi e do broker. | Apagar ou inutilizar o cartão, apagar a memória do ESP32 e cancelar as senhas (Seção 6.1). |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026), com base nas referências indicadas na tabela.</sup>
@@ -1808,7 +1816,9 @@ A Tabela 6.2 reúne, para cada componente da Tabela 1.1, para a antena, para os 
 - **Método de descarte:** para onde ele vai e o que fazer antes da entrega.
 - **Risco no descarte:** **Alto**, **Médio** ou **Baixo**, conforme a separação da Seção 6.2.
 
-A vida útil considera o nó ligado o tempo todo, dentro da caixa plástica, em uma casa de máquinas a cerca de 35 °C. Os valores vêm dos *datasheets* dos fabricantes ou de cálculos feitos a partir deles. Quando o fabricante não informa a vida útil, a tabela indica "acompanha a vida do nó" e o sinal de desgaste a observar. O detalhamento de cada estimativa está no levantamento técnico do grupo ([`outros/levantamento_materiais_vida_util_descarte.md`](outros/levantamento_materiais_vida_util_descarte.md)). Nesta tabela, "ponto de eletroeletrônicos" é um dos locais de entrega da Seção 6.5.
+A tabela trata só de componentes físicos. Os itens de software e serviços da Tabela 1.1, como a Arduino IDE, o Wokwi, o broker e a aplicação web, ficam de fora porque não geram resíduo.
+
+A vida útil considera o nó ligado o tempo todo, dentro da caixa plástica, em uma casa de máquinas a cerca de 35 °C. Os valores vêm dos *datasheets* dos fabricantes ou de cálculos feitos a partir deles. Quando o fabricante não informa a vida útil, a tabela indica "acompanha a vida do nó" e o sinal de desgaste a observar. **São estimativas, e não uma garantia:** vários módulos são genéricos, sem fabricante identificado, e por isso alguns valores vêm de um componente equivalente; nenhum foi confirmado em ensaio de durabilidade pelo grupo. Para validar uma estimativa, é preciso identificar o fabricante e o modelo da peça, registrar a temperatura e as horas de uso reais e acompanhar várias unidades até a troca. Até lá, decida a troca pelo sinal de desgaste. O detalhamento de cada estimativa está no levantamento técnico do grupo ([`outros/levantamento_materiais_vida_util_descarte.md`](outros/levantamento_materiais_vida_util_descarte.md)). Nesta tabela, "ponto de eletroeletrônicos" é um dos locais de entrega da Seção 6.5.
 
 <div align="center">
 
@@ -1818,8 +1828,8 @@ A vida útil considera o nó ligado o tempo todo, dentro da caixa plástica, em 
 
 | Componente (qtd.) | Materiais utilizados | Vida útil estimada e quando trocar | Método de descarte | Risco no descarte |
 | :--- | :--- | :--- | :--- | :---: |
-| **ESP32-WROOM-32U com antena externa** (1) | Placa de fibra de vidro e resina epóxi (FR-4) com trilhas de cobre, chip de silício, memória, blindagem metálica, conector micro-USB, pinos e soldas; antena com cabo coaxial e conector U.FL. | Acompanha a vida do nó: não tem peças de desgaste além dos conectores. O micro-USB suporta no mínimo 10 mil conexões<sup>[8](#ref-m8)</sup>, e o conector da antena, cerca de 30<sup>[9](#ref-m9)</sup>, por isso a antena não deve ser desconectada sem necessidade. **Trocar se** a placa não ligar, não aceitar gravação ou não conectar ao Wi-Fi com sinal bom (Seção 1.2.3). | Reaproveitar (Tabela 6.3) ou entregar inteiro em ponto de eletroeletrônicos. Guardar a antena para reuso. | **Alto** |
-| **Módulo de temperatura GY-BME/BMP280** (1) | Placa de fibra de vidro (FR-4), sensor de silício em cápsula metálica, peças soldadas na superfície da placa, pinos e soldas. | Acompanha a vida do nó; a leitura de umidade deriva até 0,5 %UR por ano<sup>[10](#ref-m10)</sup>. Conferir uma vez por ano com um termo-higrômetro. **Trocar se** a diferença passar de ±1 °C (ou de ±3 %UR, com o BME280). | Ponto de eletroeletrônicos, junto com as demais placas. | **Alto** |
+| **ESP32-WROOM-32U com antena externa** (1) | Placa de fibra de vidro e resina epóxi (FR-4) com trilhas de cobre, chip de silício, memória, blindagem metálica, conector micro-USB, pinos e soldas; antena com cabo coaxial e conector U.FL. | Acompanha a vida do nó: não tem peças de desgaste além dos conectores. O micro-USB suporta no mínimo 10 mil conexões<sup>[8](#ref-m8)</sup>, e o conector da antena, cerca de 30<sup>[9](#ref-m9)</sup>, por isso a antena não deve ser desconectada sem necessidade. **Trocar se** a placa não ligar, não aceitar gravação ou não conectar ao Wi-Fi com sinal bom (Seção 1.2.3). | Apagar a memória e cancelar as senhas (Seção 6.1). Depois, reaproveitar (Tabela 6.3) ou entregar inteiro em ponto de eletroeletrônicos. Guardar a antena para reuso. | **Alto** |
+| **Módulo de temperatura GY-BME/BMP280** (1) | Placa de fibra de vidro (FR-4), sensor de silício em cápsula metálica, peças soldadas na superfície da placa, pinos e soldas. | Acompanha a vida do nó. Conferir uma vez por ano com um termômetro de referência. **Trocar se** a diferença passar de ±1 °C. Em uma versão futura com o BME280, conferir também a umidade, que deriva até 0,5 %UR por ano<sup>[10](#ref-m10)</sup>. | Ponto de eletroeletrônicos, junto com as demais placas. | **Alto** |
 | **Sensor de vibração HW-072** (1) | Placa de fibra de vidro (FR-4); chave de mola com carcaça plástica, mola de cobre fosforoso, pino de latão dourado e resina epóxi<sup>[11](#ref-m11)</sup>; chip comparador (LM393); LEDs e soldas. | **É o componente de menor vida útil do nó.** A chave de mola suporta 200 mil disparos ou mais de 50 mil horas<sup>[11](#ref-m11)</sup>. A 1 disparo por segundo, com o motor ligado 8 h por dia, os 200 mil disparos garantidos pelo fabricante se esgotam em cerca de uma semana. Conferir toda semana. **Trocar se** a vibração ficar zerada com o motor ligado ou for contada com o motor parado. | Ponto de eletroeletrônicos, junto com as demais placas. | **Alto** |
 | **Sensor de fluxo YF-S201** (1) | Corpo de *nylon*, rotor de plástico rígido (POM), eixo de aço inox, ímã, sensor de efeito Hall em pequena placa e fio de PVC<sup>[12](#ref-m12)</sup>. | No mínimo 300 mil ciclos de abertura e fechamento da água<sup>[13](#ref-m13)</sup>, cerca de 8 anos a 100 ciclos por dia; sedimentos na água reduzem esse tempo. **Trocar se** vazar, travar ou divergir do hidrômetro do prédio mais que a precisão do sensor (±10 %). | Secar, retirar os adaptadores e a fita veda-rosca e entregar inteiro em ponto de eletroeletrônicos. Como tem sensor eletrônico e ímã, não vai para a coleta de plástico. | Médio |
 | **Transformador de corrente SCT-013-030 e conector P2** (1 + 1) | SCT-013-030: carcaça plástica antichama, núcleo de ferrite, bobina de cobre, cabo e plugue P2 metálico<sup>[14](#ref-m14)</sup>. Conector P2: plástico e contatos metálicos. | Acompanham a vida do nó; a garra do SCT-013-030 suporta no mínimo 1.000 aberturas<sup>[14](#ref-m14)</sup>. **Trocar se** a trava não fechar, o núcleo trincar ou a leitura divergir de um alicate amperímetro. | Entregar inteiros em ponto de eletroeletrônicos. Não abrir o sensor nem forçar o núcleo de ferrite, que se quebra em cacos cortantes. | Médio |
@@ -1835,7 +1845,7 @@ A vida útil considera o nó ligado o tempo todo, dentro da caixa plástica, em 
 | **Cartão microSDHC de 32 GB** (1) | Chips de memória e controlador em resina plástica, com contatos dourados. | Acompanha a vida do nó: grava de 4 a 5,5 GB por ano, pouco para a memória. O risco maior é corromper o arquivo em quedas de energia. **Trocar ao** primeiro erro de gravação ou se o arquivo ficar ilegível. | Apagar ou cortar ao meio (Seção 6.1) e entregar junto com os eletrônicos. | Médio (dados) |
 | **Fonte de 5 V / 2 A com cabo** (1) | Carcaça plástica, placa com transformador, capacitores e semicondutores, cabo de cobre com PVC e pinos de latão. | Cerca de 3,7 anos em uso contínuo, limitada pelos capacitores internos, que trabalham mais quentes<sup>[16](#ref-m16)</sup>. **Trocar se** a saída sair da faixa de 4,75 V a 5,25 V no multímetro ou se o ESP32 reiniciar sozinho. | Entregar inteira em ponto de eletroeletrônicos. **Não abrir.** | **Alto** |
 | **Cabo USB micro-USB e cabo de força** (1 + 1) | Condutores de cobre, isolamento de PVC e plugues com contatos metálicos. | Acompanham a vida do nó; o conector micro-USB suporta no mínimo 10 mil conexões<sup>[8](#ref-m8)</sup>. **Trocar se** o isolamento rachar, houver cobre aparente ou mau contato. | Entregar em ponto de eletroeletrônicos, que recupera o cobre. Não queimar. | Médio |
-| **Materiais de instalação e embalagens** (Seção 3.1) | Caixa plástica, abraçadeiras de *nylon*, fitas adesivas, fita veda-rosca, parafusos, adaptadores de rosca, etiquetas, papel e papelão. | Conferir uma vez por ano. **Trocar** abraçadeiras ressecadas e caixa trincada; trocar a fita veda-rosca sempre que a conexão hidráulica for desfeita. | Coleta seletiva, separando plástico, metal e papel. Fitas adesivas, fita veda-rosca e etiquetas vão para o lixo comum, como rejeito. | Baixo |
+| **Materiais de instalação e embalagens** (Seção 3.1) | Caixa plástica, abraçadeiras de *nylon*, fitas adesivas, fita veda-rosca, parafusos, adaptadores de rosca, etiquetas, papel e papelão. | Conferir uma vez por ano. **Trocar** abraçadeiras ressecadas e caixa trincada; trocar a fita veda-rosca sempre que a conexão hidráulica for desfeita. | Coleta seletiva, separando plástico, metal e papel. Antes da entrega, confirmar com quem recebe se aceita as abraçadeiras, os adaptadores de PVC, as fitas e as sobras de material. O que não for aceito vai para o lixo comum, como rejeito, o que costuma ser o caso das fitas e das etiquetas. | Baixo |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026), com base no levantamento de materiais, vida útil e descarte do grupo e nas referências indicadas na tabela.</sup>
@@ -1843,7 +1853,7 @@ A vida útil considera o nó ligado o tempo todo, dentro da caixa plástica, em 
 
 **Rotina de conferência.** Para identificar a hora de trocar cada componente, confira:
 * **toda semana:** o sensor de vibração HW-072;
-* **uma vez por ano:** o módulo de temperatura, comparando-o com um termo-higrômetro; o YF-S201, comparando-o com o hidrômetro do prédio; a tensão de saída da fonte; e, por inspeção visual, os capacitores, os cabos e os materiais de instalação;
+* **uma vez por ano:** o módulo de temperatura, comparando-o com um termômetro de referência; o YF-S201, comparando-o com o hidrômetro do prédio; a tensão de saída da fonte; e, por inspeção visual, os capacitores, os cabos e os materiais de instalação;
 * **a cada manutenção:** o cabo de força e os conectores.
 
 ### 6.4. Reaproveitamento
@@ -1857,7 +1867,7 @@ Antes do descarte, verifique se os componentes ainda funcionam. Os itens listado
 
 | Componente | Como verificar antes de reaproveitar |
 | :--- | :--- |
-| ESP32-WROOM-32U e antena externa | Gravar um programa de teste e verificar o funcionamento do Wi-Fi e da porta serial. |
+| ESP32-WROOM-32U e antena externa | Apagar a memória e cancelar as senhas do uso anterior (Seção 6.1). Depois, gravar um programa de teste e verificar o funcionamento do Wi-Fi e da porta serial. |
 | Sensores YF-S201, SCT-013-030 e ZMPT101B | Comparar as leituras com um medidor de referência, como na calibração do protótipo. |
 | Módulos de temperatura (GY-BME/BMP280) e de vibração (HW-072) | Conferir no Monitor Serial se o sensor de temperatura é encontrado no barramento I²C e se a leitura é próxima à de um termômetro. Tocar levemente o HW-072 e verificar se o LED do módulo pisca e se os disparos são contados. Como a chave de mola do HW-072 tem vida limitada (Tabela 6.2), reaproveitá-lo apenas em bancada ou em ensino. |
 | Display LCD 16×2, módulo MicroSD e conversor de nível lógico | Repetir as telas de diagnóstico da inicialização do firmware. |
@@ -1883,12 +1893,12 @@ Antes do descarte, verifique se os componentes ainda funcionam. Os itens listado
 <a id="ref-m6"></a>[6] LIM, Seong-Rin *et al*. Potential environmental impacts of light-emitting diodes (LEDs): metallic resources, toxicity, and hazardous waste classification. **Environmental Science & Technology**, Washington, DC, v. 45, n. 1, p. 320-327, 2011. Disponível em: https://pubmed.ncbi.nlm.nih.gov/21138290/. Acesso em: 2 dez. 2026.<br>
 <a id="ref-m7"></a>[7] SU, Huijun *et al*. Persistent, bioaccumulative, and toxic properties of liquid crystal monomers and their detection in indoor residential dust. **Proceedings of the National Academy of Sciences of the United States of America**, Washington, DC, v. 116, n. 52, p. 26450-26458, 2019. DOI: 10.1073/pnas.1915322116.<br>
 <a id="ref-m8"></a>[8] USB IMPLEMENTERS FORUM. **Universal Serial Bus Micro-USB Cables and Connectors Specification**: revision 1.01. Beaverton: USB-IF, 2007.<br>
-<a id="ref-m9"></a>[9] HIROSE ELECTRIC. **U.FL series**: ultra small surface mount coaxial connectors. Tóquio: Hirose Electric, [2026]. Disponível em: https://www.hirose.com/product/series/U.FL. Acesso em: 2 dez. 2026.<br>
+<a id="ref-m9"></a>[9] HIROSE ELECTRIC. **U.FL series**: ultra small surface mount coaxial connectors. Tóquio: Hirose Electric, [2026]. Disponível em: https://www.hirose.com/en/product/series/U.FL. Acesso em: 17 dez. 2026.<br>
 <a id="ref-m10"></a>[10] BOSCH SENSORTEC. **BME280**: combined humidity and pressure sensor: data sheet. Documento BST-BME280-DS002-24, revisão 1.24. Reutlingen: Bosch Sensortec, fev. 2024. Disponível em: https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf. Acesso em: 2 dez. 2026. Nota: o arquivo publicado pela Bosch nesse endereço se chama `bst-bme280-ds002.pdf`, mas o documento que ele contém é o BST-BME280-DS001-24, revisão 1.24.<br>
 <a id="ref-m11"></a>[11] BAI LING ELECTRONICS. **Vibration sensor switch SW-18015P/20P**: product details specification. Dongguan: Bai Ling Electronics, 2011. Disponível em: https://cdn.shopify.com/s/files/1/0672/9409/files/vibratio-sensor-datasheet.pdf. Acesso em: 2 dez. 2026.<br>
 <a id="ref-m12"></a>[12] COMPONENTS101. **YF-S201 water flow measurement sensor**: pinout, features, application, working, datasheet. [*S. l.*]: Components101, 2021. Disponível em: https://components101.com/sensors/yf-s201-water-flow-measurement-sensor. Acesso em: 2 dez. 2026.<br>
 <a id="ref-m13"></a>[13] ROBOTER-BAUSATZ.DE. **YF-S201 Halleffekt Wasser-/Durchflusssensor 1-30 l/min G1/2**: Informationsblatt RBS11099. [*S. l.*]: Roboter-Bausatz.de, [2026?]. Disponível em: https://roboter-bausatz.de/datasheet/RBS11099.pdf. Acesso em: 2 dez. 2026.<br>
-<a id="ref-m14"></a>[14] YHDC. **SCT-013-000**: split-core current transformer: datasheet. [*S. l.*]: YHDC, [2016?]. Disponível em: https://cdn.sparkfun.com/assets/d/0/e/9/9/SCT-013-000-2.pdf. Acesso em: 2 dez. 2026. Folha de dados da série SCT-013, que inclui o modelo SCT-013-030.<br>
+<a id="ref-m14"></a>[14] YHDC. **SCT013-030**: current transformer: product specification. [*S. l.*]: YHDC, 7 ago. 2015. Disponível em: https://cdn.eicom.ru/media/PDF/5605856.pdf. Acesso em: 16 dez. 2026. Nota: o mínimo de 1.000 aberturas da garra consta na folha de dados da série SCT-013, que inclui o modelo SCT-013-030, disponível em: https://pdf.direnc.net/upload/sct-013-akim-sensoru-datasheet.pdf.<br>
 <a id="ref-m15"></a>[15] OMRON. **B3F tactile switch**. Kyoto: Omron Electronic Components, [2026]. Disponível em: https://components.omron.com/us-en/products/switches/b3f. Acesso em: 2 dez. 2026.<br>
 <a id="ref-m16"></a>[16] PUHANE, Frank. **Expected lifetime of aluminum electrolytic and aluminum polymer capacitor**. Waldenburg: Würth Elektronik eiSos, 2018. (Support Note SN008a). Disponível em: https://www.we-online.com/components/media/o173043v410%20SN008a%20EN.pdf. Acesso em: 2 dez. 2026.<br>
 <a id="ref-m17"></a>[17] BUSBOARD PROTOTYPE SYSTEMS. **BB830**: solderless plug-in breadboard: datasheet. [*S. l.*]: BusBoard Prototype Systems, [20--]. Disponível em: https://www.mouser.com/datasheet/2/58/BPS_DAT__BB830_KIT__Datasheet-1282386.pdf. Acesso em: 2 dez. 2026.<br>
@@ -1901,70 +1911,128 @@ Antes do descarte, verifique se os componentes ainda funcionam. Os itens listado
 
 ## 7. Troubleshooting
 
-Esta seção reúne os problemas mais prováveis no uso do nó e do painel, com a causa e o que fazer. Comece sempre pelo nó: se ele estiver medindo e com o LED vermelho menor aceso, o problema está no painel ou na aplicação web. As mensagens de falha de cada sensor no visor estão na Tabela 5.3, e as cores dos LEDs, na Tabela 5.4.
+Esta seção mostra como resolver os problemas mais comuns do nó e do painel web, a partir do que aparece no visor, nos LEDs ou na tela do computador. Ela parte das falhas observadas nos testes do protótipo e do funcionamento descrito nas Seções 4 e 5. Os termos técnicos estão explicados na Tabela 1.4.
 
-> **Antes de mexer em qualquer fio**, retire o cabo de força do módulo de tensão da tomada e, depois, desligue a fonte de 5 V (Seção 3.4).
+Para achar o problema mais rápido, olhe primeiro o **LED vermelho menor** do nó (Tabela 5.4):
 
-### 7.1. Problemas no nó
+* **Apagado ou piscando:** o problema está na rede. Comece pela Tabela 7.2.
+* **Aceso, mas o painel não atualiza:** o problema está na aplicação web. Vá para a Tabela 7.4.
+* **Aceso, mas uma medição está errada ou com aviso de erro:** o problema está no nó ou no sensor. Vá para a Tabela 7.1.
 
-A Tabela 7.1 parte do que se vê no equipamento.
+> **⚠️ Antes de mexer em qualquer fio ou no cartão**, retire primeiro o cabo de força do módulo de tensão da tomada e, depois, desligue a fonte de 5 V (Seção 3.4). Só os parafusos azuis do visor e do sensor de vibração são ajustados com o nó ligado, sem tocar nos bornes verdes. O quadro elétrico só pode ser aberto por profissional habilitado.
 
-<div align="center">
+Nas tabelas, **suporte** é a equipe responsável pelo nó e pela aplicação web. Quando o caso for da TI do prédio ou de um eletricista, a tabela indica.
 
-**Tabela 7.1 - Problemas no nó e como resolver**
+### 7.1. Nó, visor e sensores
 
-</div>
-
-| O que acontece | Causa provável | O que fazer |
-| :--- | :--- | :--- |
-| Nada acende ao ligar. | Sem energia, cabo micro-USB com defeito ou curto na montagem. | Teste a tomada, a fonte e o cabo. Se a placa esquentar, desligue tudo e repita o teste de curto (Seção 2.4, passo 2). |
-| O visor acende, mas não mostra texto. | Contraste desajustado ou fio de dados do visor solto. | Gire o parafuso azul atrás do visor; se não resolver, revise a Etapa 7 da Seção 2.3. |
-| Depois de uma queda de energia, o nó voltou, mas não mede nem aparece no painel. | O nó para na conferência inicial e espera o toque no botão. | Dê cinco toques no botão preto, um em cada tela, até o uso normal (Tabela 5.1). Depois de toda queda de energia, confira os nós no local. |
-| O LED vermelho menor fica apagado. | Sem Wi-Fi: rede fora do ar, senha trocada ou sinal fraco. | Aguarde 1 min e veja a Tela 1. Confira se a rede de 2,4 GHz está ativa e se o sinal é de −85 dBm ou mais (Seção 1.2.2). Se a senha mudou, atualize o `secrets.h` e grave o programa de novo (Seção 4.3). |
-| O LED vermelho menor fica piscando por mais de 1 min. | Há Wi-Fi, mas a rede bloqueia o broker ou a credencial está errada. | Teste com outra rede, como a do celular em 2,4 GHz. Se funcionar, peça à TI a liberação da porta 8883; se não, confira o usuário e a senha do broker (Tabela 4.3). |
-| A corrente fica perto de 0 A com o equipamento ligado. | Garra aberta ou em volta da fase e do neutro juntos. | Com o disjuntor desligado e um profissional habilitado, refaça o acoplamento (Seção 3.3.1). |
-| A vazão fica em zero com a água correndo. | Sensor instalado ao contrário, vazão abaixo de 1 L/min ou fio solto. | Confira a seta do sensor e a ligação (Seção 3.3.3). |
-| A vibração fica em `0.0Hz` com o motor ligado. | Sensor solto da carcaça, fio de sinal solto ou sensor gasto. | Com o motor parado, prenda o sensor, confira o fio e faça o teste do toque (Seção 2.4, passo 6). Se não reagir, troque o módulo (Tabela 6.2). |
-| O arquivo do cartão está vazio ou só tem dados recentes. | O nó recria o arquivo toda vez que liga com o cartão encaixado. | O nó não recupera os dados anteriores. Da próxima vez, retire o cartão e copie o arquivo antes de religar (Seção 5.1.4). |
-| O programa não grava no ESP32. | Cabo só de carga, *driver* ausente, porta errada ou em uso por outro programa. | Siga os passos 4 e 5 da Seção 4.1 e, se a gravação parar em `Connecting`, segure o botão **BOOT** (Seção 4.4). |
-
-<div align="center">
-<sup>Fonte: Material produzido pelos autores (2026), com base no comportamento do nó físico.</sup>
-</div>
-
-### 7.2. Problemas no painel e na aplicação web
-
-A Tabela 7.2 reúne os problemas vistos no navegador e ao iniciar a aplicação.
+A Tabela 7.1 reúne os problemas vistos no próprio equipamento. Os avisos de fio solto de cada sensor estão detalhados na Tabela 5.3.
 
 <div align="center">
 
-**Tabela 7.2 - Problemas no painel web e como resolver**
+**Tabela 7.1 - Problemas no nó, no visor e nos sensores**
 
 </div>
 
-| O que acontece | Causa provável | O que fazer |
-| :--- | :--- | :--- |
-| "Login ou senha inválidos". | Senha digitada errada, ou `SEED_DEFAULT_PASSWORD` trocada depois de o banco ter sido criado. | Use a senha definida antes do `db:init`. Para trocar a senha inicial, é preciso recriar o banco, o que apaga as leituras (Seção 4.6.2). |
-| "Muitas consultas seguidas". | Limite de requisições por minuto atingido. | Aguarde o tempo indicado na mensagem e feche abas repetidas do painel. |
-| "Sua sessão expirou por inatividade". | Mais de 30 min sem uso (RNF16). | Entre de novo. |
-| A etiqueta "dados simulados" aparece no Prédio Paulista. | O painel está sem o endereço da API. | Preencha `VITE_API_URL` e reinicie o painel (Seção 4.6.3). Nos outros prédios, a etiqueta é esperada. |
-| O painel abre, mas não carrega dados. | *Backend* parado, endereço errado ou `CORS_ORIGIN` diferente do endereço do painel. | Abra `http://127.0.0.1:3001/health` no servidor. Se não responder `"status":"ok"`, inicie o *backend*; se responder, confira `VITE_API_URL` e `CORS_ORIGIN` (Tabela 4.4). |
-| O nó está com o LED vermelho menor aceso, mas aparece **Sem comunicação** ou **Aguardando**. | O *backend* não está ligado ao broker, ou o identificador do nó é diferente do cadastro. | Confira o usuário do *backend* no broker (Tabela 4.4) e se o `DEVICE_ID` é igual nos três lugares (Seção 4.6.4). |
-| A ciência foi registrada, mas o LED não piscou. | O nó não estava em alerta de água ou de energia, ou o comando não chegou a ele. | A ciência vale no painel. Veja a mensagem exibida e a Seção 5.2.4. |
-| O novo intervalo não foi aplicado. | O comando não chegou ao nó. | Confira a situação em **Últimos comandos** (Tabela 5.10) e envie de novo com o nó **Online**. |
-| Uma mudança na aba **Prédio** não aparece em outro computador. | O painel ainda guarda o perfil só no navegador. | É uma limitação desta versão (Seção 5.2.1). |
-| O *backend* não inicia. | Node.js anterior à versão 22.5 ou porta 3001 em uso. | Confira `node --version` e feche o outro programa que usa a porta (Seção 4.6.1). |
+| Sintoma observado | Causa provável | Como resolver passo a passo | Quando acionar suporte |
+| :--- | :--- | :--- | :--- |
+| Nada acende: visor, LEDs e placa apagados. | Falta de energia ou cabo micro-USB com defeito. | 1. Teste a tomada com outro aparelho.<br>2. Encaixe de novo o cabo micro-USB nas duas pontas.<br>3. Troque o cabo e, depois, a fonte de 5 V. | Se continuar apagado com outro cabo e outra fonte. Se algo esquentar ou cheirar a queimado, desligue tudo e acione na hora. |
+| O nó ligou, mas o visor fica parado em `Ola, Tecnico!` ou em outra tela da partida, depois de mostrar `Modo Diagnostico`. | O botão preto estava apertado quando o nó ligou. Nesse modo, cada tela espera um toque por até 1 min. Na partida normal, cada tela avança sozinha em 2 s, e o nó volta a medir sem ajuda depois de uma queda de energia. | 1. Dê um toque curto no botão em cada tela ou aguarde: o nó segue sozinho.<br>2. Confira se a tampa da caixa não aperta o botão.<br>3. Confirme que a Tela 1 aparece e que o LED vermelho menor acende em cerca de 1 min. | Se a mesma tela da partida ficar por mais de 1 min. |
+| O visor tem texto, mas está sem luz. | A luz foi apagada por um toque longo no botão. | 1. Segure o botão preto, conte até 3 e solte (Seção 5.1.1).<br>2. Se não acender, desligue e religue o nó: ele sempre liga com a luz acesa. | Se a luz não acender depois de religar. |
+| O visor tem luz, mas não mostra texto. | Contraste desajustado ou fio de dados do visor solto (barramento I²C, endereço `0x27`). | 1. Gire aos poucos o parafuso azul atrás do visor até o texto aparecer.<br>2. Se não aparecer, desligue o nó e confira os quatro fios do visor (Etapa 7 da Seção 2.3). | Se o texto não aparecer com o contraste ajustado e os fios firmes. Informe se o Monitor Serial mostra `[ERRO I2C LCD]`. |
+| `ALERTA P32:CURTO` e `Botao Preso GND!`, com o LED maior roxo. | Botão preto apertado por mais de 5 s, pela tampa da caixa ou por sujeira. | 1. Afaste a tampa e solte o botão.<br>2. Limpe em volta dele.<br>3. Aguarde: o visor volta sozinho quando o botão é solto. | Se o aviso continuar com o botão livre: pode haver curto na ligação do botão (Etapa 9 da Seção 2.3). |
+| LED maior roxo e mensagem que começa com `ERRO` nas telas de água ou de energia. | Fio solto ou mau contato no sensor indicado na mensagem. | 1. Anote a mensagem.<br>2. Desligue o nó na ordem segura.<br>3. Siga a linha da mesma mensagem na Tabela 5.3 e religue. | Se a mensagem voltar depois de conferir os fios. |
+| A corrente fica perto de 0 A com o equipamento ligado. | A garra do sensor está aberta ou abraça a fase e o neutro juntos. | 1. Confirme na Tela 3 que não há mensagem de erro.<br>2. Peça a um profissional habilitado que desligue o disjuntor e refaça o acoplamento, com a garra travada só em volta da fase (Seção 3.3.1). | Eletricista do prédio, para abrir o quadro. Suporte, se a corrente continuar em 0 A com a garra correta. |
+| A vazão fica em zero com a água correndo. | Sensor instalado ao contrário, vazão abaixo de 1 L/min ou fio solto. | 1. Abra mais uma torneira e veja se a vazão aparece na Tela 2.<br>2. Confira se a seta do sensor aponta no sentido da água (Seção 3.3.3).<br>3. Desligue o nó e confira os três fios do sensor (Etapa 4 da Seção 2.3). | Se a vazão continuar em zero com a seta e os fios corretos. |
+| A Tela 3 mostra `---V` e `---W`, e o cartão **Tensão** do painel mostra "Sem leitura no momento". | O cabo de força do módulo de tensão está fora da tomada, ou a tomada está sem energia. Os traços indicam que não há tensão medida; enquanto isso, a potência não é calculada e o consumo em Wh não aumenta. A corrente continua sendo medida. | 1. Confira se o cabo de força está na tomada, sem tocar nos bornes verdes.<br>2. Teste a tomada com outro aparelho.<br>3. Confirme que os traços da Tela 3 deram lugar a números, perto de 127 V ou 220 V, conforme a rede do local. | Se os traços continuarem com a tomada energizada. Não abra nem ajuste o módulo: ele está ligado à rede elétrica. |
+| A umidade aparece como `U:--.-%` no visor e "Sem leitura no momento" no painel. | O sensor instalado (BMP280) mede só a temperatura. A umidade fica como indisponível, e nunca como zero (RN12). | Não há o que corrigir: é o comportamento esperado nesta versão (Seção 5.2.7). | Somente se a temperatura também sumir (`T:--.-C`) depois de conferir os fios do sensor (Tabela 5.3). |
+| `Vib:LEVE` ou `Vib:ALTA` com o equipamento parado. | O sensor de vibração (HW-072) está captando tremores do entorno ou está sensível demais. | 1. Confira se o sensor está firme na carcaça e longe de outras máquinas.<br>2. Com o equipamento parado, gire aos poucos o parafuso azul do sensor até aparecer `Vib:NORM` (Seção 3.3.5).<br>3. Ligue o equipamento e confirme que o estado muda. | Se não houver ajuste que mostre `NORM` parado e `LEVE` ou `ALTA` em funcionamento. |
+| A vibração fica em `0.0Hz` com o equipamento ligado. | Sensor solto da carcaça, fio de sinal solto ou sensor gasto. | 1. Peça para desligar e bloquear o equipamento (Seção 3.4).<br>2. Prenda o sensor rente à carcaça e confira o fio de sinal.<br>3. Toque de leve no sensor: o estado deve mudar para `LEVE` ou `ALTA` (Seção 2.4, passo 6). | Se o sensor não reagir ao toque: é preciso trocar o módulo (Tabela 6.2). |
+| `Vib:ERRO (P27)!` | Fio solto ou ruído elétrico no sensor de vibração. | 1. Desligue o nó.<br>2. Confira os três fios do sensor (Etapa 6 da Seção 2.3).<br>3. Afaste esses fios dos cabos de energia do equipamento e religue. | Se o erro voltar com os fios firmes e afastados. |
+| O programa não grava no ESP32. | Cabo só de carga, *driver* ausente, porta errada ou em uso por outro programa. | 1. Troque o cabo micro-USB por um de dados.<br>2. Confira o *driver* e a porta (Seção 4.1, passos 4 e 5) e feche outros programas que usem a porta.<br>3. Se a gravação parar em `Connecting`, segure o botão **BOOT** da placa até ela começar (Seção 4.4). | Se a placa não aparecer em nenhuma porta com outro cabo. |
 
 <div align="center">
-<sup>Fonte: Material produzido pelos autores (2026), com base no código do <i>backend</i> e do <i>frontend</i>.</sup>
+<sup>Fonte: Material produzido pelos autores (2026), com base nos testes e nas mensagens do firmware do protótipo físico.</sup>
 </div>
 
-### 7.3. Se o problema continuar
+### 7.2. Wi-Fi e conexão com a nuvem
 
-Anote as informações abaixo e encaminhe ao responsável pela aplicação web ou pela manutenção do nó. Nunca envie senhas nem o conteúdo do `secrets.h` ou do `.env`.
+Sem rede, o nó continua medindo e gravando no cartão MicroSD. Por isso, uma falha de conexão não exige desligar o equipamento. A Tabela 7.2 parte do LED vermelho menor e da Tela 1 do visor.
 
-* Identificador do nó (por exemplo, `ESP32-T26-G05`), prédio e local.
+<div align="center">
+
+**Tabela 7.2 - Problemas de Wi-Fi e de conexão com a nuvem**
+
+</div>
+
+| Sintoma observado | Causa provável | Como resolver passo a passo | Quando acionar suporte |
+| :--- | :--- | :--- | :--- |
+| LED vermelho menor apagado e Tela 1 com `WiFi Desconect.`, ou `4.WiFi: SEM REDE` na partida. | Rede demorando a conectar, fora do ar, com senha trocada ou só em 5 GHz. | 1. **Não reinicie o nó.** Na partida, ele segue sozinho para a Tela 1.<br>2. Aguarde cerca de 1 min: ele tenta de novo a cada 15 s (Seção 5.1.1).<br>3. Veja no celular se a rede do prédio aparece e funciona no local.<br>4. Confirme com a TI se a senha mudou e se a faixa de 2,4 GHz está ativa. | TI do prédio, se a rede estiver fora do ar. Suporte, se a rede ou a senha mudou: é preciso atualizar o `secrets.h` e gravar o programa de novo (Seções 4.3 e 4.4). |
+| `4.WiFi SEM SSID` na partida. | O nome da rede (SSID) não foi configurado no nó. | 1. Aguarde: o nó segue sozinho, e as medições locais funcionam.<br>2. Preencha o `secrets.h` e grave o programa (Seções 4.3 e 4.4). | Se você não tiver acesso ao computador de configuração. |
+| `WiFi:Crit` na Tela 1 (sinal pior que −85 dBm), com quedas ou alertas de sinal repetidos no painel. | Sinal fraco no ponto do nó (RSSI baixo), comum em subsolos e casas de máquinas. | 1. Afaste a antena de partes metálicas.<br>2. Mude o nó de lugar e aguarde 1 min em cada ponto.<br>3. Fique com o ponto em que a Tela 1 mostre −85 dBm ou mais, de preferência −67 dBm ou mais (Tabela 1.2.2). | TI do prédio, se nenhum ponto servir: peça um repetidor ou ponto de acesso no local. |
+| LED vermelho menor piscando por mais de 1 min e Tela 1 com `MQTT:OFF S/Pub` ou `MQTT:OFF P:`. | Há Wi-Fi, mas o nó não entra no servidor de mensagens (broker EMQX Cloud). A rede bloqueia a porta 8883, ou o usuário e a senha do nó estão errados. | 1. Aguarde: o nó tenta de novo sozinho, com espera de até 60 s.<br>2. Veja se a internet funciona na mesma rede.<br>3. Com um computador, abra o Monitor Serial (Seção 4.4, passo 5) e procure `[MQTT] Falha na conexao`:<br>- `estado=4` ou `estado=5`: usuário, senha ou permissão errados no broker;<br>- `estado=-2`: rede bloqueada, endereço ou certificado errado (Tabela 4.3). | TI do prédio, com `estado=-2`: peça a liberação da porta 8883. Suporte, com `estado=4` ou `estado=5`: é preciso corrigir a credencial e gravar o programa de novo. |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026), com base nos testes e nas mensagens do firmware do protótipo físico.</sup>
+</div>
+
+### 7.3. Cartão MicroSD
+
+A Tabela 7.3 trata da gravação local. Só retire ou encaixe o cartão com o nó desligado.
+
+<div align="center">
+
+**Tabela 7.3 - Problemas no cartão MicroSD**
+
+</div>
+
+| Sintoma observado | Causa provável | Como resolver passo a passo | Quando acionar suporte |
+| :--- | :--- | :--- | :--- |
+| `1.SD: NAO DETECT` na partida ou `SD:ERRO SemCabo!` na Tela 4. | Cartão ausente ou mal encaixado, cartão em formato exFAT ou fio solto no leitor. O nó segue medindo e enviando pela rede, mas guarda na memória só as últimas 16 linhas (cerca de 16 s) para gravar quando o cartão voltar. | 1. Desligue o nó e encaixe o cartão até o clique.<br>2. Religue e veja se aparece `1.Cartao SD: OK!`.<br>3. Se não aparecer, abra o cartão no computador e copie os arquivos que quiser manter.<br>4. Formate em **FAT32**, o que apaga o conteúdo. Cartões acima de 32 GB costumam vir em exFAT, que o nó não lê.<br>5. Confira os seis fios do leitor (Tabela 2.3). | Se um segundo cartão, em FAT32, também não for reconhecido. |
+| O arquivo `dados_sensores.csv` só tem dados recentes ou tem um intervalo sem linhas. | O nó continua o mesmo arquivo cada vez que liga e só cria outro quando não encontra nenhum no cartão. Por isso, o cartão foi trocado, formatado ou teve o arquivo apagado. O intervalo sem linhas é o tempo em que o nó ficou desligado ou sem cartão. | 1. Procure os dados antigos no cartão anterior ou na cópia feita no computador.<br>2. Se o nó estava ligado e com rede, consulte o período na aba **Histórico** do painel.<br>3. Antes de trocar ou formatar o cartão, copie o arquivo com o nó desligado (Seção 5.1.4). | Se o arquivo recomeçar sem o cartão ter sido trocado, formatado ou esvaziado. |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026), com base no comportamento do firmware do protótipo físico.</sup>
+</div>
+
+### 7.4. Painel e aplicação web
+
+A Tabela 7.4 reúne os problemas vistos no navegador e na inicialização da aplicação. As linhas sobre o `.env` são para quem instala e mantém o servidor.
+
+<div align="center">
+
+**Tabela 7.4 - Problemas no painel e na aplicação web**
+
+</div>
+
+| Sintoma observado | Causa provável | Como resolver passo a passo | Quando acionar suporte |
+| :--- | :--- | :--- | :--- |
+| `npm run db:init` ou `npm start` termina com o erro `SEED_DEFAULT_PASSWORD não configurada`. | A senha inicial dos usuários não foi preenchida na configuração do servidor (*backend*). | 1. Abra o arquivo `src/backend/.env`. Se ele não existir, copie o `.env.example` (Seção 4.6.2).<br>2. Preencha `SEED_DEFAULT_PASSWORD` com uma senha própria.<br>3. Execute `npm run db:init` e, depois, `npm start`. | Se a mensagem continuar com a senha preenchida. |
+| O *backend* não inicia por outro motivo. | Node.js anterior à versão 22.13 ou porta 3001 em uso por outro programa. | 1. Execute `node --version` e atualize o Node.js, se preciso (Seção 4.6.1).<br>2. Feche o outro programa que usa a porta 3001 e execute `npm start` de novo. | Se o erro continuar. Envie o texto que aparece no terminal. |
+| "Login ou senha inválidos." | Login ou senha digitados errados, ou senha do `.env` trocada depois de o banco ter sido criado. | 1. Confira o login na Tabela 4.5 e digite a senha de novo.<br>2. Use a senha que estava no `.env` quando o banco foi criado: mudar o `.env` depois não muda a senha. | Se a senha inicial foi perdida. Recriar o banco apaga as leituras gravadas (Seção 4.6.2). |
+| "Sua sessão expirou por inatividade. Entre novamente." | Mais de 30 min sem uso (RNF16). | Entre de novo com o mesmo login. Nenhuma leitura é perdida. | Se a mensagem aparecer com o painel em uso. |
+| "Muitas consultas seguidas." | Limite de consultas por minuto atingido. | 1. Aguarde o tempo indicado na mensagem.<br>2. Feche as abas repetidas do painel. | Se a mensagem voltar com uma única aba aberta. |
+| A etiqueta "dados simulados" aparece no Prédio Paulista. | O painel está sem o endereço da API. Nos outros prédios, a etiqueta é esperada. | 1. Preencha `VITE_API_URL` no `.env` do *frontend*.<br>2. Reinicie o painel (Seção 4.6.3). | Se a etiqueta continuar depois de reiniciar o painel. |
+| Aviso "Exibindo os últimos dados recebidos" no topo do painel. O nó pode aparecer como **Sem comunicação** mesmo com o LED vermelho menor aceso. | O navegador perdeu a conexão com o servidor, que traz as leituras em tempo real (SSE). | 1. Aguarde 30 s: o painel tenta se reconectar sozinho.<br>2. Recarregue a página.<br>3. No computador do servidor, abra `http://127.0.0.1:3001/health`. Sem a resposta `"status":"ok"`, inicie o *backend* (Seção 4.6.2).<br>4. Se ele responder, confira se `CORS_ORIGIN` é igual ao endereço do painel e se `VITE_API_URL` está certa (Tabela 4.4). | Se o *backend* responder, a configuração estiver certa e o painel continuar sem atualizar. |
+| Nó **Offline** ou **Sem comunicação** no painel. | O nó está desligado ou sem rede. Os números da tela são os últimos recebidos. | 1. Se a energia acabou de voltar, aguarde cerca de 1 min: o nó liga e se reconecta sozinho.<br>2. Vá até o nó e veja se está ligado.<br>3. Se o LED vermelho menor estiver apagado ou piscando, siga a Tabela 7.2. | Se não for possível ir até o nó ou se ele não religar. |
+| O LED vermelho menor está aceso, mas o painel mostra **Sem comunicação** ou **Aguardando**. | O *backend* não está ligado ao broker, ou o identificador do nó é diferente do cadastro. | 1. Aguarde 1 min e recarregue a página.<br>2. Confira o usuário e a senha do *backend* no broker (Tabela 4.4).<br>3. Confira se o `DEVICE_ID` é igual no nó, no cadastro e no painel (Seção 4.6.4). | Se a situação continuar com o broker e o identificador corretos. |
+| Na aba **Comandos**, o envio está bloqueado com "Nó sem comunicação: o comando não seria entregue". | O nó não está **Online**. O painel bloqueia o envio porque o nó não recebe depois os comandos enviados enquanto estava desconectado. | 1. Recupere a conexão do nó (linhas **Offline** e **Sem comunicação** desta tabela).<br>2. Espere a etiqueta voltar para **Online**.<br>3. Envie o comando de novo. | Se o bloqueio continuar com o nó **Online**. |
+| "O comando foi enviado, mas o nó não mudou a cadência." | O comando não chegou ao nó ou foi recusado por ele. | 1. Confira a situação do comando em **Últimos comandos** (Tabela 5.10).<br>2. Com o nó **Online**, envie de novo.<br>3. Confira a Tela 1 do nó: ela deve mostrar `MQTT:OK`. | Se o segundo envio também não for confirmado. |
+| A ciência foi registrada no painel, mas o visor do nó não mostrou `CIENCIA ALERTA`. | A água ou a corrente já tinha voltado ao normal, ou o alerta é de Wi-Fi ou de comunicação. O nó só aceita a ciência enquanto ele mesmo está em alerta de água ou de energia. | 1. Confira no chamado se aparece "Ciente:" com o seu login: a ciência vale no painel.<br>2. Veja nas Telas 2 e 3 do nó se o alerta ainda existe (Seção 5.2.4). | Se a mensagem do painel for "falha no broker", ou se o nó ainda estiver em alerta. |
+| Uma mudança na aba **Prédio** não aparece em outro computador. | No Prédio Paulista, a mudança fica guardada no servidor, mas a outra tela só a busca quando é aberta. Nos prédios com a etiqueta "dados simulados", ela fica só no navegador em que foi feita. | 1. Recarregue a página no outro computador.<br>2. Nos prédios com a etiqueta, repita a mudança: é uma limitação da demonstração. | Se a mudança no Prédio Paulista não aparecer depois de recarregar. |
+
+<div align="center">
+<sup>Fonte: Material produzido pelos autores (2026), com base nos testes do protótipo online e nas mensagens do <i>backend</i> e do <i>frontend</i>.</sup>
+</div>
+
+### 7.5. O que informar ao acionar o suporte
+
+Com as informações abaixo, o suporte consegue começar sem precisar voltar ao local. **Nunca envie senhas nem o conteúdo dos arquivos `secrets.h` e `.env`.**
+
+* Identificador do nó (por exemplo, `ESP32-T26-G05`), prédio e local de instalação.
 * Data e hora em que o problema começou.
-* Texto exato do visor ou do painel, de preferência com foto.
-* Cor do LED maior e estado do LED vermelho menor (aceso, piscando ou apagado).
-* O que já foi tentado.
+* Foto do visor ou da tela do painel, com o texto completo da mensagem.
+* Cor do LED maior e situação do LED vermelho menor (aceso, piscando ou apagado).
+* Sinal Wi-Fi mostrado na Tela 1, em dBm.
+* Passos desta seção que já foram feitos.
+
+<br><br>

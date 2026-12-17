@@ -11,6 +11,8 @@
 .acesso-logos .logos-divisor { width: 1px; align-self: stretch; background: var(--borda); }
 
 .acesso-form { display: grid; gap: 14px; }
+.acesso-passos { display: grid; gap: 8px; padding-left: 20px; line-height: 1.5; }
+.acesso-passos code, .acesso code { overflow-wrap: anywhere; }
 .perfil-nome { font-weight: 700; color: var(--texto); }
 
 .acesso-entrar { justify-self: stretch; min-height: 44px; font-size: 1rem; }

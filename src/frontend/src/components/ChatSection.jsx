@@ -41,9 +41,10 @@ export function ChatSection({ usuario, predios }) {
     setMensagens((atuais) => [...atuais, nova])
   }
 
-  const aviso = canal.id === CANAL_GERAL
-    ? 'Visível para todas as pessoas do painel.'
-    : `Visível só para quem trabalha no ${canal.nome}.`
+  // Sem rota de chat no backend, as mensagens ficam no localStorage: só aparecem neste navegador.
+  const aviso = (canal.id === CANAL_GERAL
+    ? 'Canal de todas as pessoas do painel.'
+    : `Canal de quem trabalha no ${canal.nome}.`) + ' Por enquanto, as mensagens ficam salvas só neste navegador.'
 
   return (
     <section className="painel chat" aria-labelledby={tituloId}>

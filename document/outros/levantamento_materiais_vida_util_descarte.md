@@ -10,7 +10,7 @@
 
 &ensp;Este levantamento registra, para cada componente do protótipo físico da Sprint 4, **de que materiais ele é feito**, **quais substâncias exigem atenção no descarte**, **por quanto tempo se espera que ele funcione** (vida útil, com a fonte da estimativa) e **como descartá-lo**, conforme a Política Nacional de Resíduos Sólidos (PNRS)<sup>[1](#ref-l1)</sup> e o Decreto nº 10.240/2020, que regulamenta a logística reversa de eletroeletrônicos<sup>[2](#ref-l2)</sup>.
 
-&ensp;O escopo é a Tabela 1.1 do Manual, atualizada na Sprint 4 com o sensor de temperatura (módulo GY-BME/BMP280) e o sensor de vibração (HW-072). As 23 linhas de componentes físicos da tabela correspondem aos itens 1 a 23 deste levantamento, na mesma ordem. Foram incluídos também três grupos que aparecem nas Seções 1 a 3 do Manual, mas não têm linha própria na Tabela 1.1: a antena externa (item 24), citada na linha do ESP32 e no Quadro 3 da documentação como ANT1; o cabo de força do módulo de tensão (item 25), citado na Figura 1.1 e nas Seções 2.1, 3.3.2 e 3.4; e os materiais de instalação (item 26), listados na Seção 3.1. As cinco linhas de software e serviços da Tabela 1.1 não geram resíduo físico e ficam fora do levantamento (Seção 6).
+&ensp;O escopo é a Tabela 1.1 do Manual, atualizada na Sprint 4 com o sensor de temperatura (módulo GY-BME/BMP280) e o sensor de vibração (HW-072). As 23 linhas de componentes físicos da tabela correspondem aos itens 1 a 23 deste levantamento, na mesma ordem. Foram incluídos também três grupos que aparecem nas Seções 1 a 3 do Manual, mas não têm linha própria na Tabela 1.1: a antena externa (item 24), citada na linha do ESP32 e no Quadro 3 da documentação como ANT1; o cabo de força do módulo de tensão (item 25), citado na Figura 1.1 e nas Seções 2.1, 3.3.2 e 3.4; e os materiais de instalação (item 26), listados na Seção 3.1. São, portanto, 26 componentes físicos analisados. As linhas de software e serviços da Tabela 1.1 não geram resíduo físico, ficam fora do levantamento e não entram nessa conta (Seção 6).
 
 ---
 
@@ -19,6 +19,7 @@
 - **Vida útil** é o momento em que o item deve ser substituído e descartado. Para cada item, o Quadro 2 traz a estimativa e o **sinal de fim de vida**, isto é, o que o técnico consegue observar para decidir a troca.
 - **Condição de uso considerada:** operação contínua (24 h por dia, 8.760 h por ano), com o nó dentro de uma caixa plástica em casa de máquinas, a uma temperatura de referência de 35 °C. Essa temperatura é uma hipótese do grupo, dentro da faixa exigida na Tabela 3.1 do Manual.
 - **Base da estimativa:** segue os três níveis da coluna "Base" do Quadro 18 da documentação (Seção 3.3.3.9), com nomes abreviados. **Datasheet** é o valor publicado pelo fabricante do componente ou de um componente de referência equivalente. **Cálculo** é uma conta feita a partir de um valor de *datasheet* e de uma condição de uso do projeto. **Estimativa** é usada quando o fabricante não publica vida útil: o valor vem do modo de desgaste do item e deve ser confirmado com o uso.
+- **Limites das estimativas:** vários módulos do protótipo são genéricos, sem fabricante identificado. Nesses casos, o valor é o de um componente equivalente, e a peça instalada pode durar menos. Nenhum valor foi confirmado em ensaio de durabilidade pelo grupo. Para validar uma estimativa, é preciso identificar o fabricante e o modelo da peça, registrar a temperatura e as horas (ou ciclos) de uso reais e acompanhar várias unidades até o fim de vida. Até lá, a troca deve ser decidida pelo sinal de fim de vida do Quadro 2, e não pela data estimada.
 - **Nível de atenção no descarte:**
   - **Alto:** contém substâncias tóxicas ou de risco ambiental imediato, como chumbo de solda, retardantes de chama bromados, metais dos LEDs, cristal líquido ou capacitores que guardam carga.
   - **Médio:** oferece risco quando manuseado da forma errada, como dados no cartão, PVC queimado, eletrólito que vaza ou cacos.
@@ -35,9 +36,9 @@
 
 | Item | Componente (Tabela 1.1) | Qtd. | Materiais utilizados | Substâncias de atenção | Atenção |
 | :---: | :--- | :---: | :--- | :--- | :---: |
-| 1 | ESP32-WROOM-32U DevKitC V4 | 1 | Placa de circuito impresso de fibra de vidro e resina epóxi (FR-4) com trilhas de cobre; módulo com chip de silício, memória *flash* e blindagem metálica; regulador de tensão, conversor USB-serial e capacitores cerâmicos; conector micro-USB e barras de pinos de liga de cobre estanhada em base plástica; soldas de estanho. | Possível chumbo nas soldas; retardantes de chama bromados no laminado FR-4<sup>[4](#ref-l4)</sup>; metais preciosos recuperáveis (ouro, prata e cobre). | Alto |
+| 1 | ESP32-WROOM-32U DevKitC V4 | 1 | Placa de circuito impresso de fibra de vidro e resina epóxi (FR-4) com trilhas de cobre; módulo com chip de silício, memória *flash* e blindagem metálica; regulador de tensão, conversor USB-serial e capacitores cerâmicos; conector micro-USB e barras de pinos de liga de cobre estanhada em base plástica; soldas de estanho. | Possível chumbo nas soldas; retardantes de chama bromados no laminado FR-4<sup>[4](#ref-l4)</sup>; metais preciosos recuperáveis (ouro, prata e cobre). Guarda na memória *flash* as credenciais do Wi-Fi e do broker. | Alto |
 | 2 | Protoboard de 830 pontos | 1 | Corpo de plástico ABS; molas de contato de bronze fosforoso niqueladas<sup>[5](#ref-l5)</sup>; fita adesiva dupla face no fundo. | Nenhuma substância tóxica relevante; os contatos metálicos impedem a reciclagem como plástico comum. | Baixo |
-| 3 | Sensor de temperatura e umidade (módulo GY-BME/BMP280) | 1 | Placa FR-4 com trilhas de cobre; sensor de silício em encapsulamento metálico com furo de ventilação<sup>[6](#ref-l6)</sup>; resistores e capacitores de montagem em superfície; barra de pinos; soldas. | Possível chumbo nas soldas; retardantes de chama bromados no laminado. | Alto |
+| 3 | Sensor de temperatura BMP280 (módulo GY-BME/BMP280) | 1 | Placa FR-4 com trilhas de cobre; sensor de silício em encapsulamento metálico com furo de ventilação<sup>[6](#ref-l6)</sup>; resistores e capacitores de montagem em superfície; barra de pinos; soldas. | Possível chumbo nas soldas; retardantes de chama bromados no laminado. | Alto |
 | 4 | Sensor de vibração HW-072 | 1 | Placa FR-4; chave de vibração de mola com carcaça de ABS, pino-guia de latão dourado, mola de fio de cobre fosforoso, vedação de resina epóxi e tubo termorretrátil de PET<sup>[7](#ref-l7)</sup>; comparador LM393; potenciômetro; LEDs e resistores de montagem em superfície; barra de pinos; soldas. | Possível chumbo nas soldas da placa; metais dos LEDs<sup>[8](#ref-l8)</sup>; retardantes de chama bromados. | Alto |
 | 5 | Sensor de fluxo YF-S201 | 1 | Corpo e tampa de poliamida (*nylon*), rotor de POM, eixo de aço inox 304, parafusos zincados e fio de PVC<sup>[9](#ref-l9)</sup>; ímã no rotor e sensor de efeito Hall em pequena placa eletrônica; anel de vedação de borracha. | Placa eletrônica do sensor Hall; PVC do fio, que libera gases tóxicos se queimado; água e sedimentos retidos no corpo. | Médio |
 | 6 | Transformador de corrente SCT-013-030 | 1 | Carcaça plástica antichama (UL94-V0), núcleo de ferrite bipartido, bobina de fio de cobre esmaltado, resistor de carga interno, cabo com isolamento plástico e plugue P2 metálico<sup>[10](#ref-l10)</sup>. | A ferrite é uma cerâmica frágil que se quebra em cacos cortantes; retardante de chama na carcaça. | Médio |
@@ -113,7 +114,7 @@
 
 $$\text{vida (h)} = \frac{200.000\ \text{disparos}}{\text{taxa (pulsos/s)} \times 3.600\ \text{s/h}}$$
 
-&ensp;A 1 pulso por segundo, por exemplo, os 200.000 disparos equivalem a cerca de 56 h de vibração. Em um motor que fica ligado 8 h por dia, isso daria cerca de uma semana. O valor real depende da taxa medida pelo próprio nó (em pulsos/s) e do tempo em que o equipamento fica ligado. Além disso, o número de disparos do fabricante vem de um ensaio padronizado, e a chave pode durar mais que isso, mas o *datasheet* não dá base para contar com essa folga. Por isso, o HW-072 é tratado como o item de menor vida útil do nó e deve ser conferido todo mês. Para a implantação, o GY-521 (MPU-6050), listado como alternativa para a vibração no Quadro 26 da documentação (Seção 3.3.6), mede vibração sem partes móveis e não tem esse desgaste.
+&ensp;A 1 pulso por segundo, por exemplo, os 200.000 disparos equivalem a cerca de 56 h de vibração. Em um motor que fica ligado 8 h por dia, isso daria cerca de uma semana. O valor real depende da taxa medida pelo próprio nó (em pulsos/s) e do tempo em que o equipamento fica ligado. Além disso, o número de disparos do fabricante vem de um ensaio padronizado, e a chave pode durar mais que isso, mas o *datasheet* não dá base para contar com essa folga. Por isso, o HW-072 é tratado como o item de menor vida útil do nó e deve ser conferido toda semana. Para a implantação, o GY-521 (MPU-6050), listado como alternativa para a vibração no Quadro 26 da documentação (Seção 3.3.6), mede vibração sem partes móveis e não tem esse desgaste.
 
 ### 4.2. Vida útil dos capacitores eletrolíticos
 
@@ -143,7 +144,7 @@ $$L_x = L_{\text{nom}} \times 2^{\frac{T_0 - T_a}{10}}$$
 
 | Item | Componente | Destino | Preparação antes da entrega | Nunca fazer |
 | :---: | :--- | :---: | :--- | :--- |
-| 1 | ESP32-WROOM-32U DevKitC V4 | Reaproveitar ou D1 | Retirar a antena (item 24) e guardá-la; embalar em saco antiestático ou caixa. | Jogar no lixo comum; queimar; quebrar a placa para retirar metais. |
+| 1 | ESP32-WROOM-32U DevKitC V4 | Reaproveitar ou D1 | Apagar a memória *flash* (`esptool erase_flash`) e revogar as credenciais do Wi-Fi e do broker (Seção 6.1 do Manual); retirar a antena (item 24) e guardá-la; embalar em saco antiestático ou caixa. | Repassar ou descartar com as credenciais ainda válidas; jogar no lixo comum; queimar; quebrar a placa para retirar metais. |
 | 2 | Protoboard | Reaproveitar ou D1 | Retirar todos os componentes e jumpers. | Colocar na coleta de plástico comum, porque os contatos são metálicos. |
 | 3 | Módulo GY-BME/BMP280 | Reaproveitar ou D1 | Embalar junto com as demais placas. | Lixo comum; remover componentes soldados. |
 | 4 | Sensor de vibração HW-072 | D1 | Embalar junto com as demais placas. | Lixo comum; remover componentes soldados. |
@@ -168,7 +169,7 @@ $$L_x = L_{\text{nom}} \times 2^{\frac{T_0 - T_a}{10}}$$
 | 23 | Cabo USB | Reaproveitar ou D1 | Enrolar sem dobrar o conector. | Queimar para retirar o cobre. |
 | 24 | Antena externa | Reaproveitar ou D1 | Proteger o conector U.FL. | Lixo comum. |
 | 25 | Cabo de força | D1 | Inutilizar o cabo se o isolamento estiver danificado (cortar o plugue). | Reaproveitar com isolamento danificado; queimar para retirar o cobre. |
-| 26 | Materiais de instalação e embalagens | D2 e D3 | Caixa, abraçadeiras e adaptadores de PVC: D2 (plástico). Parafusos e adaptadores de latão: D2 (metal). Embalagens: D2 (papel e plástico). Fitas adesivas, fita veda-rosca e etiquetas: D3. | Misturar os eletrônicos com estes materiais. |
+| 26 | Materiais de instalação e embalagens | D2 e D3 | Caixa, abraçadeiras e adaptadores de PVC: D2 (plástico). Parafusos e adaptadores de latão: D2 (metal). Embalagens: D2 (papel e plástico). Fitas adesivas, fita veda-rosca e etiquetas: D3. Antes da entrega, confirmar com o recebedor se ele aceita as abraçadeiras, os adaptadores de PVC, as fitas e as sobras de material; o que for recusado vai para D3. | Misturar os eletrônicos com estes materiais; entregar sem confirmar a aceitação. |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026), com base na Lei nº 12.305/2010, no Decreto nº 10.240/2020, na Portaria MMA nº 280/2020 e na ABNT NBR 16156:2013.</sup>
@@ -181,16 +182,15 @@ $$L_x = L_{\text{nom}} \times 2^{\frac{T_0 - T_a}{10}}$$
 ## 6. Conferência de cobertura
 
 <div align="center">
-<sup>Quadro 4 — Conferência das linhas da Tabela 1.1 do Manual</sup>
+<sup>Quadro 4 — Componentes físicos analisados e itens de software excluídos</sup>
 </div>
 
-| Linhas da Tabela 1.1 | Qtd. de linhas | Situação neste levantamento |
-| :--- | :---: | :--- |
-| Do ESP32-WROOM-32U ao cabo USB (componentes físicos) | 23 | Itens 1 a 23, na mesma ordem da tabela |
-| Arduino IDE e bibliotecas, Wokwi, broker EMQX Cloud, painel web de bancada e *dashboard* / *backend* | 5 | Fora do escopo: software e serviços, sem resíduo físico |
-| **Subtotal: linhas da Tabela 1.1** | **28** | **100 % das linhas conferidas** |
-| Itens extras, citados nas Seções 1 a 3 do Manual sem linha própria na Tabela 1.1 | 3 | Itens 24 (antena), 25 (cabo de força) e 26 (materiais de instalação) |
-| **Total analisado** | **31** | **28 linhas da Tabela 1.1 + 3 itens extras: 26 itens no levantamento e 5 fora do escopo** |
+| Grupo | Origem | Componentes físicos | Situação neste levantamento |
+| :--- | :--- | :---: | :--- |
+| Físicos com linha na Tabela 1.1 | Do ESP32-WROOM-32U ao cabo USB | 23 | Analisados: itens 1 a 23, na mesma ordem da tabela |
+| Físicos sem linha na Tabela 1.1 | Citados nas Seções 1 a 3 do Manual | 3 | Analisados: itens 24 (antena), 25 (cabo de força) e 26 (materiais de instalação) |
+| **Total de componentes físicos** | | **26** | **Todos com materiais, vida útil e descarte (Quadros 1 a 3)** |
+| Software e serviços | Demais linhas da Tabela 1.1: Arduino IDE e bibliotecas, Wokwi, broker EMQX Cloud, *backend* e painel web | — | Excluídos do escopo: não geram resíduo físico e não entram no total |
 
 <div align="center">
 <sup>Fonte: Material produzido pelos autores (2026).</sup>
@@ -200,7 +200,7 @@ $$L_x = L_{\text{nom}} \times 2^{\frac{T_0 - T_a}{10}}$$
 
 ## 7. Pontos de atenção para a Seção 6 e para a equipe
 
-1. **O HW-072 é o item de menor vida útil** (Seção 4.1). A Seção 6 do Manual deve orientar uma conferência mensal do sensor, e a equipe pode avaliar o GY-521 para a implantação.
+1. **O HW-072 é o item de menor vida útil** (Seção 4.1). A Seção 6 do Manual orienta uma conferência semanal do sensor, e a equipe pode avaliar o GY-521 para a implantação.
 2. **A fonte de 5 V não deve ser aberta**, porque o capacitor do lado da rede elétrica pode guardar carga perigosa mesmo com ela desligada.
 3. **Os módulos genéricos não declaram conformidade com a RoHS.** Por precaução, são tratados como se contivessem chumbo. Na compra para a implantação, vale exigir essa declaração do fornecedor.
 4. **Divergências encontradas na documentação, que não foram corrigidas neste levantamento:** a antena externa e o cabo de força não têm linha própria na Tabela 1.1. Além disso, o Quadro 3 da documentação registra 13 jumpers macho-fêmea, enquanto a Tabela 1.1 registra 20, porque inclui os 7 dos sensores da Sprint 4.
@@ -218,7 +218,7 @@ $$L_x = L_{\text{nom}} \times 2^{\frac{T_0 - T_a}{10}}$$
 <a id="ref-l7"></a>[7] BAI LING ELECTRONICS. **Vibration sensor switch SW-18015P/20P**: product details specification. Dongguan: Bai Ling Electronics, 2011. Disponível em: https://cdn.shopify.com/s/files/1/0672/9409/files/vibratio-sensor-datasheet.pdf. Acesso em: 2 dez. 2026.<br>
 <a id="ref-l8"></a>[8] LIM, Seong-Rin *et al*. Potential environmental impacts of light-emitting diodes (LEDs): metallic resources, toxicity, and hazardous waste classification. **Environmental Science & Technology**, Washington, DC, v. 45, n. 1, p. 320-327, 2011. Disponível em: https://pubmed.ncbi.nlm.nih.gov/21138290/. Acesso em: 2 dez. 2026.<br>
 <a id="ref-l9"></a>[9] COMPONENTS101. **YF-S201 water flow measurement sensor**: pinout, features, application, working, datasheet. [*S. l.*]: Components101, 2021. Disponível em: https://components101.com/sensors/yf-s201-water-flow-measurement-sensor. Acesso em: 2 dez. 2026.<br>
-<a id="ref-l10"></a>[10] YHDC. **SCT-013-000**: split-core current transformer: datasheet. [*S. l.*]: YHDC, [2016?]. Disponível em: https://cdn.sparkfun.com/assets/d/0/e/9/9/SCT-013-000-2.pdf. Acesso em: 2 dez. 2026.<br>
+<a id="ref-l10"></a>[10] YHDC. **SCT013-030**: current transformer: product specification. [*S. l.*]: YHDC, 7 ago. 2015. Disponível em: https://cdn.eicom.ru/media/PDF/5605856.pdf. Acesso em: 16 dez. 2026. Nota: o mínimo de 1.000 aberturas da garra consta na folha de dados da série SCT-013, que inclui o modelo SCT-013-030, disponível em: https://pdf.direnc.net/upload/sct-013-akim-sensoru-datasheet.pdf.<br>
 <a id="ref-l11"></a>[11] SU, Huijun *et al*. Persistent, bioaccumulative, and toxic properties of liquid crystal monomers and their detection in indoor residential dust. **Proceedings of the National Academy of Sciences of the United States of America**, Washington, DC, v. 116, n. 52, p. 26450-26458, 2019. DOI: 10.1073/pnas.1915322116.<br>
 <a id="ref-l12"></a>[12] ESPRESSIF SYSTEMS. **ESP32-WROOM-32**: datasheet, versão 3.8. Xangai: Espressif Systems, 2026. Disponível em: https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf. Acesso em: 23 out. 2026.<br>
 <a id="ref-l13"></a>[13] ESPRESSIF SYSTEMS. **Product longevity commitment**. Xangai: Espressif Systems, [2026]. Disponível em: https://www.espressif.com/en/products/longevity-commitment. Acesso em: 2 dez. 2026.<br>
@@ -226,7 +226,7 @@ $$L_x = L_{\text{nom}} \times 2^{\frac{T_0 - T_a}{10}}$$
 <a id="ref-l15"></a>[15] ROBOTER-BAUSATZ.DE. **YF-S201 Halleffekt Wasser-/Durchflusssensor 1-30 l/min G1/2**: Informationsblatt RBS11099. [*S. l.*]: Roboter-Bausatz.de, [2026?]. Disponível em: https://roboter-bausatz.de/datasheet/RBS11099.pdf. Acesso em: 2 dez. 2026.<br>
 <a id="ref-l16"></a>[16] OMRON. **B3F tactile switch**. Kyoto: Omron Electronic Components, [2026]. Disponível em: https://components.omron.com/us-en/products/switches/b3f. Acesso em: 2 dez. 2026.<br>
 <a id="ref-l17"></a>[17] PUHANE, Frank. **Expected lifetime of aluminum electrolytic and aluminum polymer capacitor**. Waldenburg: Würth Elektronik eiSos, 2018. (Support Note SN008a). Disponível em: https://www.we-online.com/components/media/o173043v410%20SN008a%20EN.pdf. Acesso em: 2 dez. 2026.<br>
-<a id="ref-l18"></a>[18] HIROSE ELECTRIC. **U.FL series**: ultra small surface mount coaxial connectors. Tóquio: Hirose Electric, [2026]. Disponível em: https://www.hirose.com/product/series/U.FL. Acesso em: 2 dez. 2026.<br>
+<a id="ref-l18"></a>[18] HIROSE ELECTRIC. **U.FL series**: ultra small surface mount coaxial connectors. Tóquio: Hirose Electric, [2026]. Disponível em: https://www.hirose.com/en/product/series/U.FL. Acesso em: 17 dez. 2026.<br>
 <a id="ref-l19"></a>[19] BRASIL. Ministério do Meio Ambiente. Portaria nº 280, de 29 de junho de 2020. Institui o Manifesto de Transporte de Resíduos – MTR nacional, como ferramenta de gestão e documento declaratório de implantação e operacionalização do plano de gerenciamento de resíduos, e dá outras providências. Brasília, DF: MMA, 2020. Disponível em: https://www.normasbrasil.com.br/norma/portaria-280-2020_397699.html. Acesso em: 2 dez. 2026.<br>
 <a id="ref-l20"></a>[20] ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 16156**: resíduos de equipamentos eletroeletrônicos: requisitos para atividade de manufatura reversa. Rio de Janeiro: ABNT, 2013.<br>
 <a id="ref-l21"></a>[21] CONSELHO NACIONAL DO MEIO AMBIENTE (Brasil). Resolução nº 401, de 4 de novembro de 2008. Estabelece os limites máximos de chumbo, cádmio e mercúrio para pilhas e baterias comercializadas no território nacional e os critérios e padrões para o seu gerenciamento ambientalmente adequado, e dá outras providências. **Diário Oficial da União**: seção 1, Brasília, DF, 5 nov. 2008. Disponível em: https://www.poli.usp.br/wp-content/uploads/2018/10/CONAMA_RES_CONS_2008_401.pdf. Acesso em: 2 dez. 2026.

@@ -1,0 +1,7 @@
+# Wokwi Library List (simulação no Wokwi: src/firmware/simulacao_wokwi/simulacao_wokwi.ino)
+# See https://docs.wokwi.com/guides/libraries
+#
+# Só as bibliotecas externas usadas por este sketch. WiFi, Wire, SPI e SD já vêm no pacote do ESP32.
+# As bibliotecas do firmware físico (src/firmware/teste_agua_lcd_rgb/) estão na Tabela 4.1 do manual.
+
+LiquidCrystal I2C

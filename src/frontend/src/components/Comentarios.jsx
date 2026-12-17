@@ -28,6 +28,7 @@ export function Comentarios({ alertaId, usuario }) {
       <summary className={comentarios.length ? 'tem-comentarios' : undefined}>
         Comentários ({comentarios.length})
       </summary>
+      <p className="discreto">Por enquanto, os comentários ficam salvos só neste navegador.</p>
       {erro && <p className="feedback erro" role="alert">{erro}</p>}
       <ListaMensagens mensagens={comentarios} loginAtual={usuario.login} vazio="Nenhum comentário ainda." />
       <FormMensagem rotulo="Escreva um comentário sobre o chamado" botao="Comentar" aoEnviar={comentar} />

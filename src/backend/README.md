@@ -54,7 +54,7 @@ src/backend/
 
 ## Execução e validação local
 
-Requisito: **Node.js `>= 22.5`** (zero dependências externas obrigatórias).
+Requisito: **Node.js `>= 22.13`** (zero dependências externas obrigatórias).
 
 ```bash
 cd src/backend
